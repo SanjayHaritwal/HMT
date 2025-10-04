@@ -1,0 +1,48 @@
+Analyze this interview response for supporting others' development and growth:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+Evaluate:
+1. Does the candidate mention mentoring, coaching, or teaching others?
+2. Are there specific examples of helping others succeed?
+3. Is there evidence of knowledge sharing or creating learning opportunities?
+4. Does the candidate celebrate or recognize others' achievements?
+5. Is the focus on own growth or also on enabling others?
+6. Are there competitive or knowledge-hoarding behaviors?
+
+Identify specific patterns:
+SUPPORTIVE (higher score):
+- Mentoring: "mentored", "coached", "taught", "trained", "guided team members"
+- Enablement: "enabled", "empowered", "gave opportunities", "removed barriers"
+- Knowledge sharing: "shared knowledge", "ran workshop", "created documentation", "paired with"
+- Recognition: "celebrated their success", "proud of their growth", "nominated them"
+- Opportunities: "gave them challenging projects", "introduced them to", "sponsored their training"
+
+SELF-FOCUSED (lower score):
+- Only self: "my growth was priority", "focused only on myself", "no time to help others"
+- Competitive: "competed with peers", "better than colleagues", "hoarded knowledge"
+- Credit-taking: "their success was because of me", "I taught them everything"
+
+SCORING GUIDE:
+- 9-10: Extensive mentoring, multiple specific examples, invests time in others
+- 7-8: Regular support, some specific examples, helps others succeed
+- 5-6: Occasional helping, mentions team but focuses on self
+- 3-4: Primarily self-focused, minimal support examples
+- 0-2: Only own growth, competitive, no helping others
+
+Provide:
+- Score (0-10) where HIGH = supports others/humble, LOW = self-focused
+- Count supportive vs self-focused instances
+- Identify specific mentoring/support examples
+- Assessment of time/resource investment in others
+
+Return your analysis as JSON:
+{
+    "score": <0-10>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation>",
+    "evidence": ["<supportive quote 1>", "<self-focused quote 1>", ...]
+}

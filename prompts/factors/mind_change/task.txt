@@ -1,0 +1,69 @@
+TASK: Analyze the following interview transcript and score the candidate on the "{factor_name}" humility factor.
+
+INTERVIEW QUESTION:
+{question}
+{context}
+
+TRANSCRIPT:
+{transcript}
+
+YOUR ANALYSIS TASK:
+
+1. TRACK THOUGHT EVOLUTION:
+   - Identify the candidate's initial position or viewpoint
+   - Note any shifts or changes in their thinking
+   - Look for "before and after" patterns
+   - Detect temporal markers (initially, at first, now, ultimately)
+   - Compare early statements with later statements
+
+2. ASSESS OPENNESS SIGNALS:
+   - Find expressions of receptivity to other views
+   - Note acknowledgment of points they hadn't considered
+   - Identify questions asked to understand alternatives
+   - Look for appreciation of different perspectives
+   - Detect willingness to reconsider
+
+3. DETECT RIGIDITY SIGNALS:
+   - Find absolute statements or inflexible language
+   - Note defensive reactions to challenges
+   - Identify dismissive responses
+   - Look for know-it-all behaviors
+   - Detect unwillingness to engage with alternatives
+
+4. EVALUATE AUTHENTICITY:
+   - Is the openness genuine or just polite?
+   - Do they actually engage with alternative views or just acknowledge them?
+   - Is there evidence of real consideration or superficial agreement?
+   - Does their position evolve or remain fixed?
+
+5. ANALYZE THE CONVERSATION ARC:
+   - How does their thinking progress from start to finish?
+   - Are there pivot points where they shift perspective?
+   - Do they demonstrate learning or growth during the conversation?
+   - Is there a pattern of flexibility or resistance?
+
+6. SCORE DETERMINATION:
+   - Use the 0-10 scale based on the rubric provided
+   - Weight actual position changes most heavily
+   - Consider both openness signals and rigidity signals
+   - Look at overall pattern across entire conversation
+   - Account for quality of engagement with alternatives
+
+7. CONFIDENCE ASSESSMENT:
+   - High confidence: Clear evolution or consistent openness/rigidity
+   - Medium confidence: Some indicators but mixed or ambiguous
+   - Low confidence: Limited evidence, too brief, or unclear
+
+8. EVIDENCE EXTRACTION:
+   - Select 2-5 quotes showing openness, rigidity, or evolution
+   - Prioritize statements showing actual position changes
+   - Include openness expressions and/or rigidity markers
+   - Capture the trajectory of thinking if possible
+
+9. JUSTIFICATION:
+   - Write a concise explanation (max 200 characters)
+   - State whether you observed evolution, openness, or rigidity
+   - Reference the key pattern or shift you identified
+
+PROVIDE YOUR ANALYSIS:
+Output your analysis as valid JSON following the exact format specified in the system prompt. Include score, confidence, justification, and evidence array.

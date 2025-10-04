@@ -1,0 +1,51 @@
+Analyze this interview response for know-it-all behavior and intellectual humility:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+IMPORTANT: Use INVERTED scoring - HIGH score = intellectual humility, LOW score = know-it-all
+
+Evaluate:
+1. Does the candidate admit "I don't know" or show uncertainty?
+2. Are there absolute statements or dismissive language?
+3. Is the candidate condescending or open to others' knowledge?
+4. What's the ratio of confident vs tentative language?
+5. Does the candidate claim expertise without acknowledging limits?
+6. Is there overconfidence or refusal to admit gaps?
+
+Identify specific patterns:
+KNOW-IT-ALL (lower score):
+- Absolute: "obviously", "clearly", "everyone knows", "it's simple"
+- Dismissive: "that's basic", "trivial", "elementary", "any child could"
+- Overconfident: "I never make mistakes", "I know everything", "always right"
+- Condescending: "let me educate you", "you don't understand"
+- Expertise claims: "I'm the expert", "wrote the book on"
+
+INTELLECTUAL HUMILITY (higher score):
+- Gap admission: "I don't know", "I'm not sure", "unfamiliar with"
+- Openness: "good question", "hadn't considered", "let me think"
+- Tentative: "I think", "probably", "it seems", "in my opinion"
+- Deference: "others might know better", "I'd defer to experts"
+
+SCORING GUIDE (INVERTED):
+- 9-10: Freely admits uncertainty, strong intellectual humility
+- 7-8: Balanced confidence, some gap admission
+- 5-6: Moderate certainty, limited uncertainty shown
+- 3-4: Frequent absolutes, dismissive, limited humility
+- 0-2: Extreme know-it-all, never admits not knowing
+
+Provide:
+- INVERTED score (0-10) where HIGH = humble, LOW = know-it-all
+- Count know-it-all vs humility instances
+- Identify claimed expertise domains
+- Assessment of intellectual humility
+
+Return your analysis as JSON:
+{
+    "score": <0-10 INVERTED>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation with inverted interpretation>",
+    "evidence": ["<know-it-all quote 1>", "<humility quote 1>", ...]
+}

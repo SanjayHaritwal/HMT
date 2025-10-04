@@ -1,0 +1,50 @@
+Analyze this interview response for blame-shifting and accountability:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+IMPORTANT: Use INVERTED scoring - HIGH score = accountable, LOW score = blames others
+
+Evaluate:
+1. Does the candidate take ownership of failures/problems?
+2. Are there instances of blaming others (people, circumstances, systems)?
+3. What accountability language is used ("my responsibility" vs "their fault")?
+4. Is there deflection of responsibility?
+5. Are explanations contextual or excuse-making?
+6. Does the candidate show learning from failures vs blaming?
+
+Identify specific patterns:
+BLAME-SHIFTING (lower score):
+- Direct: "their fault", "they screwed up", "because of them"
+- Circumstantial: "impossible situation", "unfair", "set up to fail"
+- Deflection: "not my responsibility", "wasn't told", "out of my control"
+- Excuses: "had no choice", "if only they had", "didn't have enough time"
+- Victim: "always blamed", "scapegoat", "unfairly treated"
+
+ACCOUNTABILITY (higher score):
+- Ownership: "my responsibility", "I should have", "my mistake"
+- Proactive: "I own this", "I'll fix it", "the buck stops with me"
+- Learning: "taught me", "next time I'll", "I grew from this"
+
+SCORING GUIDE (INVERTED):
+- 9-10: Full accountability, no blame-shifting
+- 7-8: Mostly accountable, minimal external attribution
+- 5-6: Balanced, some ownership and some blame
+- 3-4: Frequent blame, minimal accountability
+- 0-2: Constant deflection, refuses ownership
+
+Provide:
+- INVERTED score (0-10) where HIGH = accountable, LOW = blames
+- Count blame vs accountability instances
+- Identify blame targets
+- Assessment of responsibility ownership
+
+Return your analysis as JSON:
+{
+    "score": <0-10 INVERTED>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation with inverted interpretation>",
+    "evidence": ["<blame quote 1>", "<accountability quote 1>", ...]
+}

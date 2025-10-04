@@ -1,0 +1,75 @@
+FACTOR: ADMIT MISTAKE
+
+DEFINITION:
+The willingness to acknowledge errors, take responsibility for mistakes, and own failures without deflection, blame-shifting, or excessive excuse-making. This factor measures authentic accountability and self-awareness about one's shortcomings.
+
+WHAT YOU'RE LOOKING FOR:
+
+POSITIVE INDICATORS (Increase Score):
+- Direct acknowledgment of mistakes ("I was wrong", "That was my mistake")
+- Taking responsibility without prompting ("I own that", "That's on me")
+- Specific admission of what went wrong
+- Recognition of impact on others or the project
+- Lack of defensive behavior
+- Admission without excessive self-deprecation
+- Learning orientation ("Here's what I learned from that mistake")
+- Acknowledging even when circumstances were difficult
+- Proactive disclosure of errors
+- Balanced view (admits mistake but doesn't catastrophize)
+
+NEGATIVE INDICATORS (Decrease Score):
+- Deflecting blame to others ("But they...", "If only the team...")
+- Making excuses ("The circumstances...", "I had no choice")
+- Minimizing responsibility ("It wasn't really my fault")
+- Shifting to external factors ("Beyond my control")
+- Defensive justifications
+- Focusing solely on external causes
+- Vague non-admissions ("Mistakes were made")
+- Claiming victimhood
+- Blaming processes, tools, or systems exclusively
+- Complete denial of any wrongdoing
+
+SCORING RUBRIC:
+
+9-10 (Exceptional):
+- Multiple clear, direct admissions of mistakes
+- Takes full responsibility without prompting
+- Specific about what they did wrong
+- No deflection or excuse-making
+- Shows learning and growth from mistakes
+
+7-8 (Good):
+- Acknowledges mistakes clearly
+- Takes responsibility with minimal defensiveness
+- Some specific examples
+- Minor excuse-making but ultimately owns it
+- Overall pattern of accountability
+
+5-6 (Neutral/Mixed):
+- Admits mistakes but with significant caveats
+- Some deflection mixed with admission
+- Vague or general admissions
+- Balances blame between self and others
+- Needs prompting to fully acknowledge
+
+3-4 (Poor):
+- Minimal admission or highly qualified
+- Significant deflection and excuse-making
+- Focuses primarily on external factors
+- Defensive posture
+- Rarely takes clear responsibility
+
+0-2 (Very Poor):
+- Refuses to acknowledge mistakes
+- Complete deflection to others
+- Denial or minimization
+- Blames everyone/everything else
+- No evidence of accountability
+
+IMPORTANT DISTINCTIONS:
+- Authentic admission vs. performative humility
+- Appropriate context-setting vs. excuse-making
+- Balanced reflection vs. excessive self-flagellation
+- Shared responsibility vs. deflection
+
+Look for PATTERNS across the conversation, not just isolated statements.

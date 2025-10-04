@@ -1,0 +1,185 @@
+# Agent Registry Configuration
+# Defines settings for each humility factor agent
+
+version: "1.0.0"
+last_updated: "2025-10-03"
+
+# Global LLM Settings (defaults for all agents)
+# Models use OpenRouter format: provider/model
+llm_settings:
+  default_model: "openai/gpt-4o-mini"
+  fallback_model: "openai/gpt-3.5-turbo"
+  alternative_model: "anthropic/claude-3-5-sonnet"  # Alternative provider
+  temperature: 0.3
+  max_tokens: 2000
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 2
+
+# Agent Configurations
+agents:
+
+  # AdmitMistake Agent
+  admit_mistake:
+    enabled: true
+    agent_id: "admit_mistake_agent"
+    agent_type: "llm"
+    factor: "admit_mistake"
+
+    # Hybrid scoring weights
+    scoring:
+      llm_weight: 0.6        # Weight for LLM analysis
+      rule_weight: 0.4       # Weight for rule-based analysis
+      min_confidence: 0.3    # Minimum confidence threshold
+
+    # LLM-specific settings (overrides global)
+    llm:
+      model: "openai/gpt-4o-mini"  # OpenRouter format
+      temperature: 0.3
+      max_tokens: 2000
+
+    # Rule-based scoring parameters
+    rules:
+      admission_boost: 1.0        # Points per admission pattern
+      responsibility_boost: 1.5   # Points per responsibility pattern
+      deflection_penalty: 1.5     # Points per deflection pattern
+      denial_penalty: 2.0         # Points per denial pattern
+      max_boost: 3.0              # Maximum points from positive patterns
+      max_penalty: 3.0            # Maximum points from negative patterns
+
+    # Thresholds for scoring
+    thresholds:
+      excellent: 8.0
+      good: 6.0
+      acceptable: 4.0
+      poor: 2.0
+
+    # Prompt configuration
+    prompts:
+      system_prompt: "prompts/system/humility_scorer.txt"
+      factor_system: "prompts/factors/admit_mistake/system.txt"
+      factor_task: "prompts/factors/admit_mistake/task.txt"
+
+    # Evidence collection
+    evidence:
+      max_spans: 10
+      fuzzy_match: true
+      min_length: 10
+
+  # MindChange Agent
+  mind_change:
+    enabled: true
+    agent_id: "mind_change_agent"
+    agent_type: "llm"
+    factor: "mind_change"
+
+    # Triple hybrid scoring weights
+    scoring:
+      llm_weight: 0.5           # Weight for LLM analysis
+      rule_weight: 0.3          # Weight for rule-based analysis
+      evolution_weight: 0.2     # Weight for evolution detection
+      min_confidence: 0.3       # Minimum confidence threshold
+
+    # LLM-specific settings
+    llm:
+      model: "openai/gpt-4o-mini"  # OpenRouter format
+      temperature: 0.3
+      max_tokens: 2000
+
+    # Rule-based scoring parameters
+    rules:
+      openness_boost: 2.0        # Points per openness pattern
+      evolution_boost: 3.0       # Points per evolution pattern
+      rigidity_penalty: 1.5      # Points per rigidity pattern
+      max_boost: 4.0             # Maximum points from positive patterns
+      max_penalty: 4.0           # Maximum points from negative patterns
+
+    # Evolution detection parameters
+    evolution:
+      min_segments: 3            # Minimum segments needed for evolution tracking
+      temporal_boost: 1.0        # Points per temporal marker pair
+      contrast_boost: 2.0        # Points for contrasting positions
+
+    # Thresholds for scoring
+    thresholds:
+      excellent: 8.0
+      good: 6.0
+      acceptable: 4.0
+      poor: 2.0
+
+    # Prompt configuration
+    prompts:
+      system_prompt: "prompts/system/humility_scorer.txt"
+      factor_system: "prompts/factors/mind_change/system.txt"
+      factor_task: "prompts/factors/mind_change/task.txt"
+
+    # Evidence collection
+    evidence:
+      max_spans: 10
+      fuzzy_match: true
+      min_length: 10
+
+  # Placeholder for future agents (currently disabled)
+  share_credit:
+    enabled: false
+    agent_id: "share_credit_agent"
+    factor: "share_credit"
+    # Configuration to be added when implemented
+
+  learner_mindset:
+    enabled: false
+    agent_id: "learner_mindset_agent"
+    factor: "learner_mindset"
+    # Configuration to be added when implemented
+
+  brag_flag:
+    enabled: false
+    agent_id: "brag_flag_agent"
+    factor: "brag_flag"
+    # Configuration to be added when implemented
+
+  blame_shift:
+    enabled: false
+    agent_id: "blame_shift_agent"
+    factor: "blame_shift"
+    # Configuration to be added when implemented
+
+  know_it_all:
+    enabled: false
+    agent_id: "know_it_all_agent"
+    factor: "know_it_all"
+    # Configuration to be added when implemented
+
+  feedback_acceptance:
+    enabled: false
+    agent_id: "feedback_acceptance_agent"
+    factor: "feedback_acceptance"
+    # Configuration to be added when implemented
+
+  support_growth:
+    enabled: false
+    agent_id: "support_growth_agent"
+    factor: "support_growth"
+    # Configuration to be added when implemented
+
+  praise_handling:
+    enabled: false
+    agent_id: "praise_handling_agent"
+    factor: "praise_handling"
+    # Configuration to be added when implemented
+
+# Orchestration settings
+orchestration:
+  parallel_execution: true
+  max_concurrent_agents: 5
+  timeout_per_agent: 60
+  continue_on_error: true
+  log_level: "INFO"
+
+# Validation settings
+validation:
+  require_evidence: true
+  min_evidence_spans: 1
+  max_evidence_spans: 10
+  validate_indices: true
+  remove_duplicates: true

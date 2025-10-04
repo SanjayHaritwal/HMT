@@ -1,0 +1,49 @@
+Analyze this interview response for receptiveness to constructive criticism and feedback:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+Evaluate:
+1. Does the candidate mention seeking or receiving feedback?
+2. What is their emotional response to criticism (grateful vs defensive)?
+3. Is there evidence of implementing feedback?
+4. Are there defensive patterns or justifications?
+5. Does the candidate blame feedback givers?
+6. Is feedback viewed as learning opportunity or threat?
+
+Identify specific patterns:
+RECEPTIVE (higher score):
+- Seeking: "asked for feedback", "reached out for input", "wanted their opinion"
+- Gratitude: "thank you", "appreciated", "grateful for", "valuable feedback"
+- Integration: "implemented their suggestion", "changed based on", "took their advice"
+- Learning: "taught me", "helped me see", "made me better", "valuable lesson"
+- Non-defensive: "they were right", "fair point", "should have done differently"
+
+DEFENSIVE (lower score):
+- Dismissive: "didn't agree", "ignored it", "wrong", "unfair feedback"
+- Justification: "but they don't understand", "had to", "were forced to"
+- Blame giver: "personal agenda", "jealous", "biased", "out to get me"
+- Refusal: "won't change based on that", "stuck to my guns", "refused to accept"
+
+SCORING GUIDE:
+- 9-10: Actively seeks feedback, grateful, implements criticism
+- 7-8: Generally receptive, some integration of feedback
+- 5-6: Accepts feedback politely but limited action
+- 3-4: Defensive with justifications, limited receptivity
+- 0-2: Dismissive, blames feedback givers, refuses criticism
+
+Provide:
+- Score (0-10) where HIGH = receptive/humble, LOW = defensive
+- Count receptive vs defensive instances
+- Identify specific feedback examples mentioned
+- Assessment of integration and learning
+
+Return your analysis as JSON:
+{
+    "score": <0-10>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation>",
+    "evidence": ["<receptive quote 1>", "<defensive quote 1>", ...]
+}

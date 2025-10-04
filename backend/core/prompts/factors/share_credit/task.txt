@@ -1,0 +1,27 @@
+Analyze this interview response for credit-sharing and team acknowledgment:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+Evaluate:
+1. How does the candidate attribute success/achievements?
+2. Are specific individuals or team members acknowledged?
+3. What is the balance between "I" and "we" language?
+4. Is credit-sharing genuine or token/superficial?
+5. Are there claims of exclusive/solo achievement?
+
+Provide:
+- Score (0-10)
+- Specific evidence of credit-sharing or lack thereof
+- Key phrases showing acknowledgment patterns
+- Assessment of genuineness vs performative team mentions
+
+Return your analysis as JSON:
+{{
+    "score": <0-10>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation>",
+    "evidence": ["<quote 1>", "<quote 2>", ...]
+}}

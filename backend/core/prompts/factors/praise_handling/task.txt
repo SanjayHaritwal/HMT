@@ -1,0 +1,49 @@
+Analyze this interview response for how gracefully the candidate handles compliments and praise:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+Evaluate:
+1. Does the candidate mention receiving praise or recognition?
+2. How do they respond to compliments (deflect, accept, inflate)?
+3. Do they share credit with team or take it all?
+4. Is there acknowledgment of context, support, or luck?
+5. Is the response genuine or false modesty?
+6. Do they fish for more compliments?
+
+Identify specific patterns:
+GRACEFUL (higher score):
+- Team deflection: "it was the team", "couldn't have done it without them", "they deserve credit"
+- Context: "had great support", "fortunate circumstances", "right place/time"
+- Humble perspective: "still learning", "just did my part", "small contribution"
+- Growth focus: "learned a lot from this", "helped me grow"
+- Appropriate acceptance: "thank you", "appreciate it", "proud of what we achieved"
+
+NEGATIVE (lower score):
+- Credit grabbing: "yes I did", "I single-handedly", "only I could have"
+- Inflation: "not just that, I also", "actually I did even more", "forgot to mention I also"
+- False modesty: "I'm terrible", "don't deserve this", "I just got lucky" (pure luck, no skill)
+- Fishing: "was it really good?", "you think so?", "tell me more about what you liked"
+
+SCORING GUIDE:
+- 9-10: Deflects to team, acknowledges context, maintains humility, appropriate acceptance
+- 7-8: Shares credit, some context acknowledgment, balanced response
+- 5-6: Accepts praise, mentions team briefly, moderate humility
+- 3-4: Takes most credit, minimal deflection, or false modesty
+- 0-2: Grabs all credit and inflates, OR excessive false modesty, fishing for compliments
+
+Provide:
+- Score (0-10) where HIGH = graceful/humble, LOW = poor handling
+- Count graceful vs negative instances
+- Identify specific praise contexts mentioned
+- Assessment of credit-sharing and humility balance
+
+Return your analysis as JSON:
+{
+    "score": <0-10>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation>",
+    "evidence": ["<graceful quote 1>", "<negative quote 1>", ...]
+}

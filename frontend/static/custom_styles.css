@@ -1,0 +1,497 @@
+/*
+ * AHP Humility Interview Assistant - Custom Styles
+ * Dark theme with orange accent matching screenshot
+ */
+
+/* ============================================================================
+   Theme Variables
+   ============================================================================ */
+
+:root {
+    --primary-orange: #FF6B35;
+    --primary-orange-hover: #F7931E;
+    --dark-bg: #0F172A;
+    --dark-panel: #1E293B;
+    --dark-border: #374151;
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --success-green: #10B981;
+    --error-red: #EF4444;
+}
+
+/* ============================================================================
+   Main Container
+   ============================================================================ */
+
+.gradio-container {
+    background-color: var(--dark-bg) !important;
+    color: var(--text-primary) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.gradio-container * {
+    color: var(--text-primary) !important;
+}
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+
+/* Orange Start Interview Button */
+.start-interview-btn,
+.orange-button {
+    background: linear-gradient(90deg, var(--primary-orange) 0%, var(--primary-orange-hover) 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-transform: none !important;
+}
+
+.start-interview-btn:hover,
+.orange-button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4) !important;
+}
+
+/* Stop Recording Button */
+.stop-recording-btn {
+    background-color: #6B7280 !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 12px 24px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.stop-recording-btn:hover {
+    background-color: #4B5563 !important;
+}
+
+/* Next Question Button */
+.next-question-btn {
+    background-color: var(--dark-panel) !important;
+    border: 1px solid var(--dark-border) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    padding: 12px 24px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.next-question-btn:hover {
+    border-color: var(--primary-orange) !important;
+    background-color: #2D3748 !important;
+}
+
+/* ============================================================================
+   Progress Display
+   ============================================================================ */
+
+.cumulative-score,
+.progress-display {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: var(--success-green) !important;
+    margin: 16px 0 !important;
+    text-align: center !important;
+}
+
+/* ============================================================================
+   Tables
+   ============================================================================ */
+
+.factor-table,
+.score-table {
+    background-color: var(--dark-panel) !important;
+    border: 1px solid var(--dark-border) !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.factor-table th,
+.score-table th {
+    background-color: #2D3748 !important;
+    color: var(--text-primary) !important;
+    padding: 8px 12px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid var(--dark-border) !important;
+}
+
+.factor-table td,
+.score-table td {
+    padding: 8px 12px !important;
+    border-top: 1px solid var(--dark-border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.factor-table tr:hover,
+.score-table tr:hover {
+    background-color: #2D3748 !important;
+}
+
+/* ============================================================================
+   Question Display
+   ============================================================================ */
+
+.question-box {
+    background-color: var(--dark-panel) !important;
+    border: 1px solid var(--dark-border) !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    margin: 16px 0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.question-box h3 {
+    color: var(--primary-orange) !important;
+    margin-bottom: 12px !important;
+    font-weight: 600 !important;
+}
+
+.question-box p {
+    color: var(--text-primary) !important;
+    line-height: 1.6 !important;
+    font-size: 16px !important;
+}
+
+/* ============================================================================
+   Audio Player
+   ============================================================================ */
+
+.audio-player {
+    background-color: #2D3748 !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    margin: 12px 0 !important;
+}
+
+.audio-player audio {
+    width: 100% !important;
+    outline: none !important;
+}
+
+/* ============================================================================
+   Microphone Interface
+   ============================================================================ */
+
+.microphone-interface {
+    background-color: var(--dark-panel) !important;
+    border: 2px dashed var(--dark-border) !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.microphone-interface:hover {
+    border-color: var(--primary-orange) !important;
+}
+
+.record-btn {
+    background-color: var(--error-red) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 24px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.record-btn:hover {
+    background-color: #DC2626 !important;
+}
+
+.record-btn.recording {
+    animation: pulse 1.5s infinite !important;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ============================================================================
+   Download Section
+   ============================================================================ */
+
+.download-section {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 16px !important;
+    margin-top: 24px !important;
+}
+
+.download-card {
+    background-color: var(--dark-panel) !important;
+    border: 1px solid var(--dark-border) !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.download-card:hover {
+    border-color: var(--primary-orange) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.download-card h4 {
+    color: var(--text-primary) !important;
+    margin-bottom: 8px !important;
+    font-weight: 600 !important;
+}
+
+.download-card .icon {
+    font-size: 32px !important;
+    margin-bottom: 12px !important;
+    color: var(--primary-orange) !important;
+}
+
+/* ============================================================================
+   Header
+   ============================================================================ */
+
+.app-header {
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important;
+    padding: 24px !important;
+    border-radius: 8px !important;
+    margin-bottom: 24px !important;
+    text-align: center !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+.app-header h1 {
+    color: var(--text-primary) !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+.app-header p {
+    color: var(--text-secondary) !important;
+    font-size: 14px !important;
+    margin: 8px 0 0 0 !important;
+}
+
+/* ============================================================================
+   Panels
+   ============================================================================ */
+
+.interview-panel,
+.progress-panel {
+    background-color: var(--dark-panel) !important;
+    border: 1px solid var(--dark-border) !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+}
+
+.panel-header {
+    color: var(--text-primary) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid var(--dark-border) !important;
+}
+
+/* ============================================================================
+   Input Fields
+   ============================================================================ */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    background-color: #2D3748 !important;
+    border: 1px solid var(--dark-border) !important;
+    border-radius: 6px !important;
+    color: var(--text-primary) !important;
+    padding: 10px 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-orange) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1) !important;
+}
+
+/* ============================================================================
+   Custom Scrollbar
+   ============================================================================ */
+
+::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-panel) !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dark-border) !important;
+    border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4B5563 !important;
+}
+
+/* ============================================================================
+   Status Indicators
+   ============================================================================ */
+
+.status-active {
+    color: var(--success-green) !important;
+}
+
+.status-inactive {
+    color: var(--text-secondary) !important;
+}
+
+.status-error {
+    color: var(--error-red) !important;
+}
+
+/* ============================================================================
+   Badges
+   ============================================================================ */
+
+.badge {
+    display: inline-block !important;
+    padding: 4px 12px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.badge-success {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: var(--success-green) !important;
+}
+
+.badge-warning {
+    background-color: rgba(251, 191, 36, 0.2) !important;
+    color: #FBBF24 !important;
+}
+
+.badge-error {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: var(--error-red) !important;
+}
+
+/* ============================================================================
+   Loading Spinner
+   ============================================================================ */
+
+.loading-spinner {
+    border: 3px solid var(--dark-border) !important;
+    border-top: 3px solid var(--primary-orange) !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    animation: spin 1s linear infinite !important;
+    margin: 20px auto !important;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   Gradio-specific Overrides
+   ============================================================================ */
+
+.gr-button {
+    transition: all 0.3s ease !important;
+}
+
+.gr-box {
+    background-color: var(--dark-panel) !important;
+    border-color: var(--dark-border) !important;
+}
+
+.gr-input,
+.gr-textarea {
+    background-color: #2D3748 !important;
+    border-color: var(--dark-border) !important;
+    color: var(--text-primary) !important;
+}
+
+.gr-form {
+    background-color: transparent !important;
+}
+
+.gr-panel {
+    background-color: var(--dark-panel) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+/* ============================================================================
+   Responsive Design
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    .download-section {
+        grid-template-columns: 1fr !important;
+    }
+
+    .app-header h1 {
+        font-size: 22px !important;
+    }
+
+    .cumulative-score {
+        font-size: 24px !important;
+    }
+}
+
+/* ============================================================================
+   Utility Classes
+   ============================================================================ */
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.mt-1 { margin-top: 8px !important; }
+.mt-2 { margin-top: 16px !important; }
+.mt-3 { margin-top: 24px !important; }
+.mt-4 { margin-top: 32px !important; }
+
+.mb-1 { margin-bottom: 8px !important; }
+.mb-2 { margin-bottom: 16px !important; }
+.mb-3 { margin-bottom: 24px !important; }
+.mb-4 { margin-bottom: 32px !important; }
+
+.p-1 { padding: 8px !important; }
+.p-2 { padding: 16px !important; }
+.p-3 { padding: 24px !important; }
+.p-4 { padding: 32px !important; }

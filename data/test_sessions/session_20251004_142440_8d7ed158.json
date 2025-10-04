@@ -1,0 +1,47 @@
+{
+  "session_id": "session_20251004_142440_8d7ed158",
+  "candidate_name": "Test Candidate - Basic Pipeline",
+  "start_time": "2025-10-04T14:24:40.087693",
+  "end_time": null,
+  "status": "active",
+  "current_question_num": 0,
+  "questions": [
+    {
+      "question_num": 0,
+      "question": {
+        "question_id": "q1",
+        "question_text": "Tell me about a time when you made a mistake at work. How did you handle it?",
+        "context": "Behavioral interview - mistake handling",
+        "factors_targeted": [
+          "admit_mistake",
+          "learner_mindset"
+        ]
+      },
+      "transcript": [
+        {
+          "speaker": "interviewer",
+          "text": "Tell me about a time when you made a mistake at work. How did you handle it?",
+          "segment_id": null,
+          "timestamp": null,
+          "confidence": null
+        },
+        {
+          "speaker": "candidate",
+          "text": "Last year, I made a significant error in a project deadline estimate. I completely underestimated the complexity and told the client we could deliver in 2 weeks when it actually needed 4 weeks. When I realized my mistake, I immediately informed my manager and the client. I took full responsibility and apologized for the miscommunication. I worked extra hours to minimize the delay and implemented a new estimation process with peer review to prevent similar mistakes. It was a hard lesson, but I'm grateful for what I learned about better project scoping.",
+          "segment_id": null,
+          "timestamp": null,
+          "confidence": null
+        }
+      ],
+      "audio_file": null,
+      "response_text": "Last year, I made a significant error in a project deadline estimate. I completely underestimated the complexity and told the client we could deliver in 2 weeks when it actually needed 4 weeks. When I realized my mistake, I immediately informed my manager and the client. I took full responsibility and apologized for the miscommunication. I worked extra hours to minimize the delay and implemented a new estimation process with peer review to prevent similar mistakes. It was a hard lesson, but I'm grateful for what I learned about better project scoping.",
+      "factor_scores": {},
+      "timestamp": "2025-10-04T14:24:40.088160"
+    }
+  ],
+  "cumulative_scores": {},
+  "metadata": {
+    "test_type": "basic_pipeline",
+    "interviewer": "Automated Test"
+  }
+}

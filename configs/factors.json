@@ -1,0 +1,378 @@
+{
+  "factors": {
+    "admit_mistake": {
+      "name": "Admit Mistake",
+      "description": "Willingness to acknowledge errors and take responsibility without deflection",
+      "enabled": true,
+      "weight": 1.5,
+      "category": "accountability",
+      "keywords": [
+        "mistake",
+        "error",
+        "wrong",
+        "fault",
+        "responsibility",
+        "blame",
+        "accountability",
+        "admission",
+        "ownership"
+      ],
+      "positive_indicators": [
+        "i was wrong",
+        "my mistake",
+        "i take responsibility",
+        "that was my fault",
+        "i own that",
+        "i should have",
+        "i failed to"
+      ],
+      "negative_indicators": [
+        "not my fault",
+        "they should have",
+        "beyond my control",
+        "i had no choice",
+        "circumstances",
+        "but they"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "mind_change": {
+      "name": "Mind Change",
+      "description": "Openness to new perspectives and willingness to change opinions",
+      "enabled": true,
+      "weight": 1.3,
+      "category": "intellectual_humility",
+      "keywords": [
+        "perspective",
+        "opinion",
+        "change",
+        "reconsider",
+        "open",
+        "flexible",
+        "rigid",
+        "stubborn",
+        "evolution"
+      ],
+      "positive_indicators": [
+        "good point",
+        "i see what you mean",
+        "changed my mind",
+        "i hadn't thought about that",
+        "willing to consider",
+        "you're right",
+        "initially i thought but now"
+      ],
+      "negative_indicators": [
+        "never change my mind",
+        "absolutely not",
+        "obviously",
+        "no way",
+        "i refuse to",
+        "won't budge"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "share_credit": {
+      "name": "Share Credit",
+      "description": "Willingness to acknowledge others' contributions and share credit for success",
+      "enabled": false,
+      "weight": 1.2,
+      "category": "collaboration",
+      "keywords": [
+        "team",
+        "credit",
+        "contribution",
+        "collaboration",
+        "together",
+        "helped",
+        "supported"
+      ],
+      "positive_indicators": [
+        "team effort",
+        "couldn't have done it without",
+        "thanks to",
+        "they helped me",
+        "we accomplished",
+        "their contribution"
+      ],
+      "negative_indicators": [
+        "i did it all",
+        "single-handedly",
+        "by myself",
+        "without help",
+        "all me"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "learner_mindset": {
+      "name": "Learner Mindset",
+      "description": "Eagerness to learn, grow, and acknowledge gaps in knowledge",
+      "enabled": false,
+      "weight": 1.4,
+      "category": "growth",
+      "keywords": [
+        "learn",
+        "growth",
+        "development",
+        "improve",
+        "skill",
+        "knowledge",
+        "expertise"
+      ],
+      "positive_indicators": [
+        "i learned",
+        "i don't know but",
+        "still learning",
+        "want to improve",
+        "seek feedback",
+        "growth opportunity"
+      ],
+      "negative_indicators": [
+        "know everything",
+        "nothing to learn",
+        "expert in all",
+        "never needed training"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "brag_flag": {
+      "name": "Brag Flag",
+      "description": "Tendency to boast or overstate accomplishments (negative factor)",
+      "enabled": false,
+      "weight": -1.2,
+      "category": "self_awareness",
+      "keywords": [
+        "best",
+        "greatest",
+        "only one",
+        "superior",
+        "exceptional",
+        "unmatched"
+      ],
+      "positive_indicators": [
+        "modest about",
+        "fortunate to",
+        "lucky that",
+        "team success"
+      ],
+      "negative_indicators": [
+        "i'm the best",
+        "better than everyone",
+        "only i could",
+        "single-handedly saved",
+        "obviously superior"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "blame_shift": {
+      "name": "Blame Shift",
+      "description": "Tendency to deflect blame to others (negative factor)",
+      "enabled": false,
+      "weight": -1.3,
+      "category": "accountability",
+      "keywords": [
+        "blame",
+        "fault",
+        "their fault",
+        "not me",
+        "they failed"
+      ],
+      "positive_indicators": [
+        "my responsibility",
+        "i could have",
+        "on me",
+        "i should have"
+      ],
+      "negative_indicators": [
+        "their fault",
+        "they messed up",
+        "not my problem",
+        "blame them",
+        "if only they"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "know_it_all": {
+      "name": "Know It All",
+      "description": "Acting as if one knows everything (negative factor)",
+      "enabled": false,
+      "weight": -1.4,
+      "category": "intellectual_humility",
+      "keywords": [
+        "obviously",
+        "clearly",
+        "everyone knows",
+        "basic knowledge",
+        "simple"
+      ],
+      "positive_indicators": [
+        "i don't know",
+        "unsure about",
+        "need to research",
+        "could be wrong"
+      ],
+      "negative_indicators": [
+        "obviously",
+        "everyone knows",
+        "basic fact",
+        "clearly the answer",
+        "no other way"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "feedback_acceptance": {
+      "name": "Feedback Acceptance",
+      "description": "Receptivity to feedback and constructive criticism",
+      "enabled": false,
+      "weight": 1.3,
+      "category": "growth",
+      "keywords": [
+        "feedback",
+        "criticism",
+        "input",
+        "suggestion",
+        "advice",
+        "recommendation"
+      ],
+      "positive_indicators": [
+        "appreciate the feedback",
+        "thank you for",
+        "that's helpful",
+        "i'll work on that",
+        "good suggestion"
+      ],
+      "negative_indicators": [
+        "don't need feedback",
+        "disagree with that",
+        "wrong about me",
+        "defensive",
+        "but actually"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "support_growth": {
+      "name": "Support Growth",
+      "description": "Supporting and encouraging growth in others",
+      "enabled": false,
+      "weight": 1.1,
+      "category": "collaboration",
+      "keywords": [
+        "mentor",
+        "teach",
+        "help",
+        "support",
+        "encourage",
+        "develop"
+      ],
+      "positive_indicators": [
+        "helped them grow",
+        "mentored",
+        "taught",
+        "supported their development",
+        "encouraged them"
+      ],
+      "negative_indicators": [
+        "kept knowledge to myself",
+        "didn't share",
+        "competition",
+        "threat to me"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    },
+    "praise_handling": {
+      "name": "Praise Handling",
+      "description": "How gracefully one handles praise and recognition",
+      "enabled": false,
+      "weight": 1.0,
+      "category": "self_awareness",
+      "keywords": [
+        "praise",
+        "recognition",
+        "award",
+        "compliment",
+        "credit"
+      ],
+      "positive_indicators": [
+        "team effort",
+        "fortunate",
+        "grateful",
+        "others contributed",
+        "couldn't have done it alone"
+      ],
+      "negative_indicators": [
+        "deserved it",
+        "obviously earned",
+        "best in",
+        "superior to"
+      ],
+      "scoring_scale": {
+        "min": 0,
+        "max": 10,
+        "excellent_threshold": 8.0,
+        "good_threshold": 6.0,
+        "acceptable_threshold": 4.0
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2025-10-03",
+    "total_factors": 10,
+    "enabled_factors": 2,
+    "description": "Humility factor definitions and configuration for AHP assessment system"
+  }
+}

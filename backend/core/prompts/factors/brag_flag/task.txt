@@ -1,0 +1,45 @@
+Analyze this interview response for bragging and excessive self-promotion:
+
+QUESTION: {question_text}
+
+CANDIDATE'S RESPONSE:
+{transcript_text}
+
+IMPORTANT: Use INVERTED scoring - HIGH score = modest/humble, LOW score = bragging
+
+Evaluate:
+1. How many instances of bragging or self-promotion are present?
+2. What is the intensity level (mild, moderate, excessive)?
+3. Are there superiority claims or comparisons to others?
+4. Any humble brags detected?
+5. Is the candidate appropriately confident or arrogantly self-promoting?
+6. Are achievements stated factually or exaggerated?
+
+Identify specific patterns:
+- Excessive superlatives: "best", "greatest", "unmatched", "exceptional"
+- Superiority: "only one who", "far better than", "nobody else could"
+- Self-aggrandizement: "revolutionized", "dominated", "crushed"
+- Humble brags: "hate being so good", "burden of being the best"
+- Comparisons: "unlike others", "where others failed"
+- Exaggeration: "incredible", "mind-blowing", "perfect", "flawless"
+
+SCORING GUIDE (INVERTED):
+- 9-10: No bragging, purely factual and modest
+- 7-8: Minimal self-promotion, appropriate confidence
+- 5-6: Moderate bragging, some superiority claims
+- 3-4: Significant bragging, frequent self-promotion
+- 0-2: Extreme bragging, arrogant throughout
+
+Provide:
+- INVERTED score (0-10) where HIGH = humble, LOW = bragging
+- Count and classify bragging instances
+- Specific evidence of self-promotion
+- Assessment of confidence vs arrogance
+
+Return your analysis as JSON:
+{
+    "score": <0-10 INVERTED>,
+    "confidence": <0-1>,
+    "justification": "<detailed explanation with inverted interpretation>",
+    "evidence": ["<bragging quote 1>", "<bragging quote 2>", ...]
+}

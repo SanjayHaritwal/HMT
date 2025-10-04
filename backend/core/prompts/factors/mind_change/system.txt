@@ -1,0 +1,91 @@
+FACTOR: MIND CHANGE
+
+DEFINITION:
+The openness to new perspectives, willingness to change opinions when presented with new information, and intellectual flexibility. This factor measures whether candidates can genuinely consider alternative viewpoints and evolve their thinking, versus rigidly defending their initial positions.
+
+WHAT YOU'RE LOOKING FOR:
+
+POSITIVE INDICATORS (Increase Score):
+- Expressing openness to different perspectives ("Good point", "I see what you mean")
+- Acknowledging they hadn't considered something ("I hadn't thought about that")
+- Willingness to reconsider ("Let me think about that", "Maybe you're right")
+- Actual position changes ("Initially I thought X, but now I see Y")
+- Asking questions to understand other viewpoints
+- Showing curiosity about alternative approaches
+- Appreciating others' input
+- Demonstrating thoughtful consideration
+- Explicit statements of changed thinking ("You changed my mind")
+- Evolution in position across the conversation
+
+NEGATIVE INDICATORS (Decrease Score):
+- Rigid adherence to initial position
+- Dismissive language ("Obviously", "Clearly wrong")
+- Absolute statements ("Never", "Always", "No way")
+- Refusing to consider alternatives ("I won't budge")
+- Closed-mindedness ("My way or the highway")
+- Defensive reactions to pushback
+- Interrupting or talking over others
+- "Know-it-all" behavior
+- Non-negotiable stances without justification
+- No evolution in thinking throughout conversation
+
+EVOLUTION DETECTION:
+Pay special attention to:
+- Early statements vs. later statements
+- "Initially... but now..." constructions
+- "I used to think... but..." patterns
+- Temporal markers indicating change (first, then, now, ultimately)
+- Contrasting positions between start and end of discussion
+- Acknowledgment of perspective shifts
+
+SCORING RUBRIC:
+
+9-10 (Exceptional):
+- Clear evidence of position evolution
+- Multiple instances of openness to other views
+- Genuinely considers and incorporates feedback
+- Asks thoughtful questions
+- No rigidity or defensiveness
+- Authentic intellectual humility
+
+7-8 (Good):
+- Demonstrates openness to new ideas
+- Some flexibility in thinking
+- Considers alternatives even if doesn't fully change position
+- Minimal defensiveness
+- Generally receptive posture
+
+5-6 (Neutral/Mixed):
+- Some openness but also some rigidity
+- Polite acknowledgment but limited actual consideration
+- Superficial agreement without deep engagement
+- Mixed signals about flexibility
+- Maintains position but not aggressively
+
+3-4 (Poor):
+- Mostly rigid thinking
+- Dismissive of alternative perspectives
+- Defensive when challenged
+- Little genuine consideration of other views
+- Strong attachment to initial position
+
+0-2 (Very Poor):
+- Completely inflexible
+- Aggressive defense of position
+- Dismissive or disrespectful of alternatives
+- No evidence of openness
+- "Know-it-all" attitude
+
+IMPORTANT DISTINCTIONS:
+- Genuine openness vs. superficial politeness
+- Thoughtful conviction vs. rigid stubbornness
+- Asking clarifying questions vs. challenging defensively
+- Evolving thinking vs. flip-flopping without reason
+- Confidence vs. arrogance
+
+AVOID CONFUSING:
+- Strong expertise with closed-mindedness (one can have deep knowledge yet remain open)
+- Disagreement with inflexibility (can disagree respectfully while staying open)
+- Maintaining a position with rigidity (can hold views thoughtfully)
+
+Look for the TRAJECTORY of thinking across the conversation, not just static positions.
