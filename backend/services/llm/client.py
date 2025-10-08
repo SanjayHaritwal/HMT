@@ -2,8 +2,8 @@
 LLM Client Service with OpenRouter primary and OpenAI fallback.
 
 This module provides an async client for LLM API calls with dual-provider support:
-- PRIMARY: OpenRouter API with model "openai/gpt-4o-mini"
-- FALLBACK: OpenAI API with model "gpt-4o-mini"
+- PRIMARY: OpenRouter API with model "openai/gpt-5-mini"
+- FALLBACK: OpenAI API with model "gpt-5-mini"
 Built-in retry logic, error handling, and automatic failover included.
 """
 
@@ -44,12 +44,12 @@ class ModelName(str, Enum):
     """Supported model names."""
     # Primary: OpenRouter format
     OPENROUTER_GPT5_NANO = "openai/gpt-5-nano"  # Reasoning model
-    OPENROUTER_GPT4O_MINI = "openai/gpt-4o-mini"
+    OPENROUTER_GPT5_MINI = "openai/gpt-5-mini"
     OPENROUTER_GPT35_TURBO = "openai/gpt-3.5-turbo"
 
     # Fallback: OpenAI direct format
     OPENAI_GPT5_NANO = "gpt-5-nano"  # Reasoning model
-    OPENAI_GPT4O_MINI = "gpt-4o-mini"
+    OPENAI_GPT5_MINI = "gpt-5-mini"
     OPENAI_GPT35_TURBO = "gpt-3.5-turbo"
 
 
@@ -78,16 +78,16 @@ class LLMClient:
     Async client for LLM APIs with OpenRouter primary and OpenAI fallback.
 
     This client handles:
-    - PRIMARY: OpenRouter API calls with model "openai/gpt-4o-mini"
-    - FALLBACK: OpenAI API calls with model "gpt-4o-mini" (if OpenRouter fails)
+    - PRIMARY: OpenRouter API calls with model "openai/gpt-5-mini"
+    - FALLBACK: OpenAI API calls with model "gpt-5-mini" (if OpenRouter fails)
     - Automatic retries with exponential backoff
     - Timeout management
     - JSON response parsing
     - Error handling and logging
 
     Attributes:
-        model: Primary model name (openai/gpt-4o-mini for OpenRouter)
-        fallback_model: Fallback model (gpt-4o-mini for OpenAI)
+        model: Primary model name (openai/gpt-5-mini for OpenRouter)
+        fallback_model: Fallback model (gpt-5-mini for OpenAI)
         temperature: Sampling temperature (0.0-2.0)
         max_tokens: Maximum tokens in response
         timeout: Request timeout in seconds
@@ -99,25 +99,25 @@ class LLMClient:
 
     def __init__(
         self,
-        model: str = ModelName.OPENROUTER_GPT4O_MINI,
+        model: str = ModelName.OPENROUTER_GPT5_MINI,
         temperature=0.3,  # Balanced for consistency and variation
         max_tokens: int = 1500,  # Increased for detailed analysis
         timeout: int = 45,  # Increased for longer responses
         openrouter_api_key: Optional[str] = None,
         openai_api_key: Optional[str] = None,
-        fallback_model: str = ModelName.OPENAI_GPT4O_MINI
+        fallback_model: str = ModelName.OPENAI_GPT5_MINI
     ):
         """
         Initialize the LLM client with dual provider support.
 
         Args:
-            model: Primary model (openai/gpt-4o-mini for OpenRouter - fast model)
+            model: Primary model (openai/gpt-5-mini for OpenRouter - fast model)
             temperature: Sampling temperature 0.0-2.0 (default: 0.7 for varied responses)
             max_tokens: Maximum tokens in response (default: 1500 for detailed analysis)
             timeout: Request timeout in seconds (default: 45 for longer responses)
             openrouter_api_key: OpenRouter API key (defaults to OPENROUTER_API_KEY env)
             openai_api_key: OpenAI API key (defaults to OPENAI_API_KEY env)
-            fallback_model: Fallback model (gpt-4o-mini for OpenAI)
+            fallback_model: Fallback model (gpt-5-mini for OpenAI)
 
         Raises:
             ValueError: If neither API key is provided

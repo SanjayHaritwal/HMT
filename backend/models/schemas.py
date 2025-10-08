@@ -111,7 +111,7 @@ class FactorScore(BaseModel):
                 }
             ],
             "agent_id": "llm_agent_admit_mistake",
-            "metadata": {"model": "gpt-4", "tokens_used": 450}
+            "metadata": {"model": "gpt-5-mini", "tokens_used": 450}
         }
     })
 

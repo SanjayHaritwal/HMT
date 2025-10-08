@@ -1,0 +1,92 @@
+# ============================================================================
+# Local Whisper STT - Optional Dependencies
+# ============================================================================
+# Install these ONLY if you want to use local Whisper instead of OpenAI API
+#
+# Installation:
+#   pip install -r requirements-whisper.txt
+#
+# System Requirements:
+#   - ffmpeg must be installed on your system
+#     Ubuntu/Debian: sudo apt-get install ffmpeg
+#     macOS: brew install ffmpeg
+#     Windows: Download from https://ffmpeg.org/download.html
+#
+# Why Local Whisper:
+#   - Zero API costs after initial setup
+#   - No quota limits (429 errors)
+#   - Privacy - audio stays on your server
+#   - Works offline
+#   - Can be faster with GPU
+#
+# ============================================================================
+
+# Primary Package - faster-whisper (RECOMMENDED)
+# - 4x faster than openai-whisper
+# - Lower memory usage
+# - Same accuracy as original Whisper
+# - Production-ready
+faster-whisper>=0.10.0
+
+# Audio Processing
+# - Required for audio format conversion
+# - Handles mp3, wav, webm, m4a, etc.
+ffmpeg-python>=0.2.0
+
+# Optional: For audio utilities
+pydub>=0.25.1  # Already in main requirements, but listed here for completeness
+
+# ============================================================================
+# Alternative Packages (NOT RECOMMENDED - for reference only)
+# ============================================================================
+# openai-whisper>=20231117  # Original implementation - slower but stable
+# whisperx>=3.1.1           # Most accurate but heavier dependencies
+# ============================================================================
+
+# ============================================================================
+# Model Size Guide
+# ============================================================================
+# Models download automatically on first use to ~/.cache/huggingface/
+#
+# tiny    - ~75MB  - Fastest, 32x real-time on CPU, ~70% accuracy
+# base    - ~142MB - Good balance, 16x real-time, ~75% accuracy [RECOMMENDED]
+# small   - ~466MB - Better quality, 6x real-time, ~80% accuracy
+# medium  - ~1.5GB - High quality, 2x real-time, ~85% accuracy
+# large-v2- ~2.9GB - Best quality, 1x real-time, ~90% accuracy [PRODUCTION]
+# large-v3- ~2.9GB - Latest model, best for English
+#
+# For MVP/Development: Use 'base' model (fast + good accuracy)
+# For Production: Use 'large-v3' with GPU (best accuracy)
+# ============================================================================
+
+# ============================================================================
+# Hardware Requirements
+# ============================================================================
+# CPU-Only Setup:
+#   - 'base' model works well on any modern CPU
+#   - 16x faster than real-time
+#   - 2-4GB RAM recommended
+#
+# GPU Setup (Recommended for Production):
+#   - CUDA-capable NVIDIA GPU
+#   - Install CUDA toolkit: https://developer.nvidia.com/cuda-downloads
+#   - 'large-v3' model runs 30x+ faster than real-time
+#   - 4-8GB VRAM recommended
+#
+# To check GPU availability:
+#   python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')"
+# ============================================================================
+
+# ============================================================================
+# Installation Verification
+# ============================================================================
+# After installing, verify with:
+#   python tests/test_local_whisper_stt.py
+#
+# This will:
+#   1. Check if faster-whisper is installed
+#   2. Check if ffmpeg is available
+#   3. Load a Whisper model
+#   4. Test transcription with sample audio
+#   5. Report performance metrics
+# ============================================================================

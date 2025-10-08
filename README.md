@@ -67,7 +67,15 @@ ahp-humility/
 ### 1. Install Dependencies
 
 ```bash
+# Core dependencies
 pip install -r requirements.txt
+
+# Optional: Local Whisper STT (recommended - saves API costs)
+pip install -r requirements-whisper.txt
+
+# System requirement for audio processing
+# Ubuntu/Debian: sudo apt-get install ffmpeg
+# macOS: brew install ffmpeg
 ```
 
 ### 2. Set Environment Variables
@@ -78,9 +86,43 @@ export OPENAI_API_KEY="your_openai_api_key"
 
 # Optional for TTS
 export ELEVEN_API_KEY="your_elevenlabs_api_key"
+
+# Speech-to-Text Configuration (NEW - Local Whisper Support)
+export STT_PROVIDER="local"  # local (free), openai (costs), or hybrid
+export WHISPER_MODEL_SIZE="base"  # base recommended for CPU
 ```
 
 Alternatively, copy `.env.example` to `.env` and fill in your API keys.
+
+### 2.5. Speech-to-Text Configuration (NEW)
+
+The system now supports **local Whisper** for zero-cost, private speech-to-text:
+
+```bash
+# Quick setup for local STT
+pip install -r requirements-whisper.txt
+
+# Edit .env:
+STT_PROVIDER=local              # Use local Whisper (zero cost!)
+STT_FALLBACK_ENABLED=true       # Fallback to OpenAI if local fails
+WHISPER_MODEL_SIZE=base         # base = fast, large-v3 = best accuracy
+WHISPER_DEVICE=auto             # Auto-detect GPU/CPU
+
+# Test it works
+python tests/test_stt_integration.py
+```
+
+**Benefits:**
+- ✅ **Zero API costs** - No more OpenAI charges for transcription
+- ✅ **No quota limits** - Eliminates 429 errors
+- ✅ **Better privacy** - Audio never leaves your server
+- ✅ **Fast with GPU** - 20-30x faster than real-time
+- ✅ **Drop-in replacement** - No code changes needed
+
+**Documentation:**
+- Full guide: `docs/LOCAL_WHISPER_PRODUCTION_INTEGRATION.md`
+- Setup guide: `LOCAL_WHISPER_SETUP_COMPLETE.md`
+- Test page: `tests/gradio_whisper_test.py` (web UI for testing)
 
 ### 3. Run Tests
 
