@@ -1,0 +1,69 @@
+{
+  "proctoring_summary": {
+    "monitoring_duration": "45.4 seconds",
+    "suspicion_score": 50.4,
+    "verdict": "MINOR CONCERNS - Generally Acceptable",
+    "face_visibility_rate": "100.0%",
+    "attention_rate": "96.3%",
+    "total_frames_analyzed": 81,
+    "analysis_timestamp": "2025-10-06T11:37:10",
+    "session_locked": false,
+    "termination_reason": null
+  },
+  "violation_analysis": {
+    "total_violations": 14,
+    "critical_violations": 0,
+    "high_violations": 14,
+    "medium_violations": 0,
+    "violation_breakdown": {
+      "speech_no_mouth_motion": 14
+    }
+  },
+  "detection_summary": {
+    "phone_detections": {
+      "total_frames": 0,
+      "gesture_fallback_used": 1,
+      "evidence_dir": "evidence"
+    },
+    "face_tracking": {
+      "no_face_violations": 0,
+      "multiple_face_violations": 0,
+      "presence_consistency": 100.0
+    },
+    "behavioral_analysis": {
+      "excessive_movement": 0,
+      "looking_away_incidents": 2,
+      "background_activity": 0
+    },
+    "audio_vad": {
+      "speech_frames": 2274,
+      "speech_no_face_frames": 96,
+      "lip_sync_suspect_frames": 0
+    }
+  },
+  "detailed_events": [],
+  "recommendations": [
+    "Audio\u2013visual mismatch \u2014 check for remote assistance or playback"
+  ],
+  "technical_statistics": {
+    "monitoring_duration_seconds": 45.352773904800415,
+    "total_frames_processed": 81,
+    "face_presence_rate": 100.0,
+    "looking_away_rate": 3.7037037037037033,
+    "total_events": 14,
+    "events_by_type": {
+      "speech_no_mouth_motion": 14
+    },
+    "events_by_severity": {
+      "high": 14
+    },
+    "suspicion_score": 50.4,
+    "violation_summary": {
+      "no_face_violations": 0,
+      "multiple_face_violations": 0,
+      "excessive_movement_violations": 0,
+      "phone_detection_violations": 0,
+      "background_person_violations": 0
+    }
+  }
+}

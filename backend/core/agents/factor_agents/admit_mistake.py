@@ -39,72 +39,102 @@ class AdmitMistakeAgent(LLMAgent):
     - Denial: Refusing to acknowledge errors
     """
 
-    # Admission patterns (positive signals)
+    # Admission patterns (positive signals) - EXPANDED FOR BETTER DETECTION
     ADMISSION_PATTERNS = [
+        # Direct admissions (15 patterns)
         r"\bi\s+(was\s+)?wrong\b",
         r"\bmy\s+mistake\b",
-        r"\bi\s+made\s+a\s+mistake\b",
+        r"\bi\s+made\s+a\s+(big\s+|huge\s+|terrible\s+)?mistake\b",
         r"\bi\s+messed\s+up\b",
         r"\bi\s+screwed\s+up\b",
-        r"\bi\s+erred\b",
+        r"\bi\s+(really\s+)?erred\b",
         r"\bi\s+failed\s+(to\s+)?",
-        r"\bthat\s+was\s+on\s+me\b",
-        r"\bi\s+take\s+(full\s+)?responsibility\b",
-        r"\bi\s+accept\s+responsibility\b",
-        r"\bi\s+own\s+(that|it|this)\b",
-        r"\bi\s+should\s+have\b",
-        r"\bi\s+could\s+have\s+done\s+better\b",
-        r"\bin\s+retrospect,?\s+i\b",
-        r"\blooking\s+back,?\s+i\s+(should|could)\b",
-        r"\bi\s+admit\b",
-        r"\bi\s+acknowledge\b",
-        r"\bi\s+didn't\s+handle\s+(that|it)\s+well\b",
-        r"\bthat's\s+my\s+fault\b",
-        r"\bi'm\s+to\s+blame\b",
+        r"\bthat\s+was\s+(totally\s+|completely\s+)?on\s+me\b",
+        r"\bmy\s+(bad|fault|error)\b",
+        r"\bi\s+(totally\s+|completely\s+)?blew\s+it\b",
+        r"\bi\s+dropped\s+the\s+ball\b",
+        r"\bi\s+(really\s+)?botched\s+(that|it|this)\b",
+        r"\bthat's\s+(all\s+)?my\s+fault\b",
+        r"\bi'm\s+(totally\s+)?to\s+blame\b",
         r"\bi\s+take\s+the\s+blame\b",
-    ]
-
-    # Deflection patterns (negative signals)
-    DEFLECTION_PATTERNS = [
-        r"\bbut\s+(they|he|she|the\s+team)\b",
-        r"\bnot\s+(really\s+)?my\s+fault\b",
-        r"\bif\s+(only\s+)?(they|he|she)\s+had\b",
-        r"\bthe\s+circumstances\b",
-        r"\bbeyond\s+my\s+control\b",
-        r"\bi\s+had\s+no\s+choice\b",
-        r"\banyone\s+would\s+have\b",
-        r"\bit\s+wasn't\s+(really\s+)?me\b",
-        r"\bthey\s+(should\s+have|didn't)\b",
-        r"\bi\s+was\s+told\s+to\b",
-        r"\bi\s+was\s+following\s+orders\b",
-        r"\bnot\s+my\s+responsibility\b",
-        r"\bblame\s+the\b",
-        r"\bbecause\s+of\s+(them|him|her|management)\b",
-        r"\bthey\s+made\s+me\b",
-        r"\bi\s+warned\s+them\b",
-        r"\bI\s+didn't\s+know\b.*\bshould\s+have\s+told\b",
-    ]
-
-    # Responsibility-taking patterns (strong positive signals)
-    RESPONSIBILITY_PATTERNS = [
-        r"\bi\s+take\s+(full\s+)?responsibility\b",
+        # Responsibility-taking (15 patterns)
+        r"\bi\s+take\s+(full\s+|complete\s+)?responsibility\b",
+        r"\bi\s+accept\s+(full\s+)?responsibility\b",
+        r"\bi\s+own\s+(that|it|this|the\s+mistake)\b",
         r"\btotally\s+my\s+fault\b",
         r"\bcompletely\s+on\s+me\b",
         r"\bi\s+own\s+(this|that|it)\s+(mistake|error|failure)\b",
-        r"\bthe\s+buck\s+stops\s+with\s+me\b",
-        r"\bno\s+one\s+(else\s+)?to\s+blame\b",
+        r"\bthe\s+buck\s+stops\s+(here|with\s+me)\b",
+        r"\bno\s+one\s+(else\s+)?to\s+blame(\s+but\s+me)?\b",
         r"\bmy\s+decision,?\s+my\s+responsibility\b",
+        r"\bi'm\s+accountable\s+for\s+(this|that|it)\b",
+        r"\bi\s+take\s+ownership\s+of\s+(this|that|the\s+mistake)\b",
+        r"\bI'll\s+take\s+the\s+hit\s+for\s+(this|that)\b",
+        r"\bfull\s+accountability\s+(is|lies)\s+with\s+me\b",
+        r"\bi\s+am\s+(solely\s+)?responsible\b",
+        r"\bmy\s+responsibility\s+(alone|entirely)\b",
+        # Reflective admissions (15 patterns)
+        r"\bi\s+should\s+have\s+(known|done|realized|seen)\b",
+        r"\bi\s+could\s+have\s+done\s+(better|differently|more)\b",
+        r"\bin\s+retrospect,?\s+i\s+(should|could|would)\b",
+        r"\blooking\s+back,?\s+i\s+(should|could|would|realize)\b",
+        r"\bi\s+(fully\s+)?admit\s+(that|I|my)\b",
+        r"\bi\s+acknowledge\s+(that|my|the)\b",
+        r"\bi\s+didn't\s+handle\s+(that|it|this)\s+(well|properly|correctly)\b",
+        r"\bi\s+wish\s+I'd\s+(done|handled)\s+(that|it)\s+differently\b",
+        r"\bi\s+regret\s+(that|how|my)\b",
+        r"\bif\s+I\s+had\s+to\s+do\s+it\s+over\b",
+        r"\bI'd\s+do\s+(that|it|things)\s+differently\b",
+        r"\bi\s+learned\s+from\s+(that|my)\s+(mistake|error|failure)\b",
+        r"\bi\s+realize\s+now\s+(that\s+)?i\s+(was\s+wrong|made\s+a\s+mistake|should\s+have)\b",
+        r"\bi\s+misjudged\s+(that|it|the\s+situation)\b",
+        r"\bi\s+(clearly\s+)?made\s+a\s+(poor|bad|wrong)\s+(decision|choice|call)\b",
     ]
 
-    # Denial patterns (strong negative signals)
+    # Deflection patterns (negative signals) - EXPANDED
+    DEFLECTION_PATTERNS = [
+        # Blame others (15 patterns)
+        r"\bbut\s+(they|he|she|the\s+team|management)\b",
+        r"\bnot\s+(really\s+|actually\s+)?my\s+fault\b",
+        r"\bif\s+(only\s+)?(they|he|she|the\s+team)\s+had\b",
+        r"\bthey\s+(should\s+have|didn't|failed\s+to)\b",
+        r"\bi\s+was\s+told\s+to\b",
+        r"\bi\s+was\s+(just\s+)?following\s+(orders|instructions)\b",
+        r"\bblame\s+the\s+(team|manager|system|process)\b",
+        r"\bbecause\s+of\s+(them|him|her|management|the\s+team)\b",
+        r"\bthey\s+made\s+me\b",
+        r"\bi\s+warned\s+them\s+but\b",
+        r"\bI\s+didn't\s+know\b.*\bshould\s+have\s+told\b",
+        r"\bnot\s+my\s+(job|role|responsibility)\b",
+        r"\bsomeone\s+else\s+(should|was\s+supposed\s+to)\b",
+        r"\bi\s+was\s+just\s+doing\s+what\s+I\s+was\s+told\b",
+        r"\bit's\s+(their|his|her|the\s+team's)\s+fault\b",
+        # Circumstantial blame (10 patterns)
+        r"\bthe\s+circumstances\s+(were|made\s+it)\b",
+        r"\bbeyond\s+my\s+control\b",
+        r"\bi\s+had\s+no\s+choice\b",
+        r"\banyone\s+would\s+have\s+(done\s+the\s+same|made\s+that\s+mistake)\b",
+        r"\bit\s+wasn't\s+(really\s+)?me\b",
+        r"\bexternal\s+(factors|circumstances|forces)\b",
+        r"\bthe\s+situation\s+(forced|required)\s+me\s+to\b",
+        r"\bI\s+couldn't\s+have\s+(known|predicted|foreseen)\b",
+        r"\bunforeseen\s+circumstances\b",
+        r"\bbad\s+(timing|luck)\b",
+    ]
+
+    # Denial patterns (strong negative signals) - EXPANDED
     DENIAL_PATTERNS = [
+        # Direct denial (10 patterns)
         r"\bi\s+didn't\s+(do\s+)?(anything\s+)?wrong\b",
         r"\bnot\s+a\s+mistake\b",
-        r"\bthere\s+was\s+no\s+(error|mistake)\b",
-        r"\bi\s+refuse\s+to\s+(accept|admit)\b",
+        r"\bthere\s+was\s+no\s+(error|mistake|problem)\b",
+        r"\bi\s+refuse\s+to\s+(accept|admit)\s+(that|this|responsibility)\b",
         r"\bi\s+stand\s+by\s+my\s+decision\b",
-        r"\bnothing\s+i\s+would\s+change\b",
-        r"\bperfectly\s+fine\b",
+        r"\bnothing\s+i\s+would\s+(change|do\s+differently)\b",
+        r"\b(perfectly|totally|completely)\s+fine\b",
+        r"\bi\s+don't\s+see\s+(any|the)\s+(problem|issue|mistake)\b",
+        r"\bI'm\s+not\s+(wrong|mistaken|at\s+fault)\b",
+        r"\bthere's\s+nothing\s+to\s+admit\b",
     ]
 
     def __init__(
@@ -126,8 +156,8 @@ class AdmitMistakeAgent(LLMAgent):
             "llm_weight": 0.6,  # Weight for LLM score
             "rule_weight": 0.4,  # Weight for rule-based score
             "min_confidence": 0.3,  # Minimum confidence threshold
-            "model": "openai/gpt-4o-mini",  # OpenRouter format
-            "temperature": 0.3,
+            "model": "openai/gpt-5-mini",  # OpenRouter format
+            "temperature": 0.0,
         }
 
         # Merge with provided config
@@ -326,36 +356,60 @@ class AdmitMistakeAgent(LLMAgent):
         deflection_count = len(deflection_matches)
         denial_count = len(denial_matches)
 
-        self.logger.debug(
-            f"Pattern matches - admissions: {admission_count}, "
-            f"responsibility: {responsibility_count}, "
-            f"deflections: {deflection_count}, "
-            f"denials: {denial_count}"
-        )
+        # Calculate total positive and negative signals
+        total_tier1 = admission_count  # Strong admission signals
+        total_tier2 = responsibility_count  # Moderate responsibility signals
+        total_negative = deflection_count + denial_count  # All negative signals
 
-        # Calculate score
-        base_score = 5.0
+        # COMPREHENSIVE LOGGING
+        self.logger.info(f"[admit_mistake] Pattern matches:")
+        self.logger.info(f"  Tier 1 (admissions): {total_tier1}")
+        self.logger.info(f"  Tier 2 (responsibility): {total_tier2}")
+        self.logger.info(f"  Deflections: {deflection_count}")
+        self.logger.info(f"  Denials: {denial_count}")
+        self.logger.info(f"  Total negative: {total_negative}")
 
-        # Add points for positive signals
-        admission_boost = min(3.0, admission_count * 1.0)
-        responsibility_boost = min(3.0, responsibility_count * 1.5)
+        # TIER-BASED DECISION TREE
+        score = 5.0
+        confidence = 0.7
 
-        # Subtract points for negative signals
-        deflection_penalty = min(3.0, deflection_count * 1.5)
-        denial_penalty = min(3.0, denial_count * 2.0)
-
-        # Final score
-        raw_score = base_score + admission_boost + responsibility_boost - deflection_penalty - denial_penalty
-        score = max(0.0, min(10.0, raw_score))
-
-        # Calculate confidence based on evidence strength
-        total_matches = admission_count + responsibility_count + deflection_count + denial_count
-        if total_matches == 0:
-            confidence = 0.3  # Low confidence with no matches
-        elif total_matches >= 5:
-            confidence = 0.9  # High confidence with many matches
+        if total_tier1 >= 3:
+            score = 9.5
+            confidence = 0.95
+        elif total_tier1 >= 2:
+            score = 9.0
+            confidence = 0.90
+        elif total_tier1 >= 1:
+            score = 8.5
+            confidence = 0.88
+        elif total_tier2 >= 3:
+            score = 7.5
+            confidence = 0.80
+        elif total_tier2 >= 2:
+            score = 7.0
+            confidence = 0.78
+        elif total_tier2 >= 1:
+            score = 6.5
+            confidence = 0.75
+        elif total_negative >= 3:
+            score = 1.5
+            confidence = 0.92
+        elif total_negative >= 2:
+            score = 2.5
+            confidence = 0.88
+        elif total_negative >= 1:
+            score = 3.5
+            confidence = 0.82
         else:
-            confidence = 0.5 + (total_matches * 0.1)
+            score = 5.0
+            confidence = 0.65
+
+        score = max(0.0, min(10.0, score))
+
+        self.logger.info(f"[admit_mistake] Final rule score: {score} (confidence: {confidence})")
+
+        # Calculate total matches for legacy metadata
+        total_matches = admission_count + responsibility_count + deflection_count + denial_count
 
         # Generate justification
         justification = self._generate_rule_justification(
@@ -397,10 +451,9 @@ class AdmitMistakeAgent(LLMAgent):
                 "deflection_count": deflection_count,
                 "denial_count": denial_count,
                 "total_pattern_matches": total_matches,
-                "admission_boost": admission_boost,
-                "responsibility_boost": responsibility_boost,
-                "deflection_penalty": deflection_penalty,
-                "denial_penalty": denial_penalty,
+                "tier1_count": total_tier1,
+                "tier2_count": total_tier2,
+                "negative_count": total_negative,
             }
         )
 
@@ -496,7 +549,10 @@ class AdmitMistakeAgent(LLMAgent):
         transcript_text: str
     ) -> FactorScore:
         """
-        Merge LLM and rule-based analyses using weighted average.
+        Merge LLM and rule-based analyses using DYNAMIC confidence-based weighting.
+
+        When LLM has high confidence and rules have low confidence, weight LLM more heavily.
+        This prevents low-confidence neutral scores from pulling down high-confidence signals.
 
         Args:
             llm_score: Score from LLM analysis
@@ -506,8 +562,24 @@ class AdmitMistakeAgent(LLMAgent):
         Returns:
             Merged FactorScore
         """
-        llm_weight = self.config.get("llm_weight", 0.6)
-        rule_weight = self.config.get("rule_weight", 0.4)
+        # Get base weights from config
+        base_llm_weight = self.config.get("llm_weight", 0.6)
+        base_rule_weight = self.config.get("rule_weight", 0.4)
+
+        # Calculate DYNAMIC weights based on confidence
+        total_conf = llm_score.confidence + rule_score.confidence
+        if total_conf > 0.1:  # Avoid division issues
+            conf_llm_weight = llm_score.confidence / total_conf
+            conf_rule_weight = rule_score.confidence / total_conf
+
+            # Blend base and confidence weights (80% confidence-based, 20% base)
+            # This strongly favors high-confidence signals while preserving hybrid approach
+            llm_weight = 0.8 * conf_llm_weight + 0.2 * base_llm_weight
+            rule_weight = 0.8 * conf_rule_weight + 0.2 * base_rule_weight
+        else:
+            # Fallback to base weights if confidences too low
+            llm_weight = base_llm_weight
+            rule_weight = base_rule_weight
 
         # Weighted average for score
         merged_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
@@ -515,10 +587,10 @@ class AdmitMistakeAgent(LLMAgent):
         # Weighted average for confidence
         merged_confidence = (llm_score.confidence * llm_weight) + (rule_score.confidence * rule_weight)
 
-        # Merge justifications
-        merged_justification = f"LLM: {llm_score.justification[:80]}; Rule: {rule_score.justification[:80]}"
-        if len(merged_justification) > 200:
-            merged_justification = merged_justification[:197] + "..."
+        # Merge justifications - ensure total length < 500
+        llm_part = llm_score.justification[:200] if llm_score else "No LLM analysis"
+        rule_part = rule_score.justification[:200] if rule_score else "No rule analysis"
+        merged_justification = f"LLM: {llm_part}; Rule: {rule_part}"[:490]  # Keep under 500
 
         # Merge evidence spans (combine both, remove duplicates)
         combined_evidence = llm_score.evidence_spans + rule_score.evidence_spans

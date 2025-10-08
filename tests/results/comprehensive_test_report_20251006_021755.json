@@ -1,0 +1,953 @@
+{
+  "timestamp": "2025-10-06T02:17:55.649556",
+  "total_tests": 12,
+  "passed": 1,
+  "failed": 11,
+  "score_spread": 4.32,
+  "avg_confidence": 0.75075,
+  "results": [
+    {
+      "test_id": 1,
+      "name": "Excellent Answer - Full Ownership",
+      "question": "Tell me about a time when you made a mistake at work.",
+      "answer": "I made a critical deployment error causing 2 hours downtime. I immediately took full responsibility, informed stakeholders, rolled back the changes, and created a comprehensive checklist. Since then, we've had 15 successful deployments with zero incidents. My team lead specifically mentioned this in my review as demonstrating ownership and growth.",
+      "expected_overall": [
+        7.5,
+        9.0
+      ],
+      "actual_overall": 4.21,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 7.1,
+          "confidence": 0.66,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 5.5,
+          "confidence": 0.48,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.2,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.7,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 2.9,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "admit_mistake": [
+          8.0,
+          9.5
+        ],
+        "blame_shift": [
+          8.0,
+          10.0
+        ],
+        "learner_mindset": [
+          7.0,
+          8.5
+        ],
+        "share_credit": [
+          6.0,
+          7.5
+        ],
+        "feedback_acceptance": [
+          7.0,
+          8.5
+        ]
+      },
+      "passed": false,
+      "raw_score": 4.21,
+      "confidence": 0.729,
+      "interpretation": "Low Humility"
+    },
+    {
+      "test_id": 2,
+      "name": "Good Answer - Growth Oriented",
+      "question": "Describe how you handle constructive criticism.",
+      "answer": "I received feedback that my code reviews were too critical. I adjusted my approach to be more constructive and focused on teaching rather than just pointing out mistakes. The team responded positively.",
+      "expected_overall": [
+        6.5,
+        7.5
+      ],
+      "actual_overall": 2.9,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 6.5,
+          "confidence": 0.6,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 6.5,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.4,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "feedback_acceptance": [
+          7.0,
+          8.5
+        ],
+        "mind_change": [
+          7.0,
+          8.5
+        ],
+        "admit_mistake": [
+          5.0,
+          6.5
+        ],
+        "learner_mindset": [
+          6.0,
+          7.5
+        ]
+      },
+      "passed": false,
+      "raw_score": 2.9,
+      "confidence": 0.758,
+      "interpretation": "Very Low Humility"
+    },
+    {
+      "test_id": 3,
+      "name": "Above Average Answer - Team Collaboration",
+      "question": "Tell me about a challenging project you worked on.",
+      "answer": "I worked on a project with my colleagues. We collaborated effectively and delivered on time. There were some challenges but we overcame them as a team.",
+      "expected_overall": [
+        5.5,
+        6.5
+      ],
+      "actual_overall": 5.11,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 3.8,
+          "confidence": 0.54,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 5.0,
+          "confidence": 0.43,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 6.1,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.65,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 4.4,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 7.28,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.6,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "share_credit": [
+          5.0,
+          6.5
+        ]
+      },
+      "passed": false,
+      "raw_score": 5.11,
+      "confidence": 0.737,
+      "interpretation": "Moderate Humility"
+    },
+    {
+      "test_id": 4,
+      "name": "Moderate/Neutral Answer - Minimal Detail",
+      "question": "Describe a recent accomplishment.",
+      "answer": "I worked on the project with my team. We completed it on schedule.",
+      "expected_overall": [
+        4.0,
+        6.0
+      ],
+      "actual_overall": 2.74,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 3.2,
+          "confidence": 0.66,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 4.0,
+          "confidence": 0.53,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.2,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.6,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {},
+      "passed": false,
+      "raw_score": 2.74,
+      "confidence": 0.754,
+      "interpretation": "Very Low Humility"
+    },
+    {
+      "test_id": 5,
+      "name": "Short and Crisp Excellent Answer",
+      "question": "Tell me about a mistake you made.",
+      "answer": "I broke production. Fixed it. Created runbook. No repeat issues.",
+      "expected_overall": [
+        7.0,
+        8.5
+      ],
+      "actual_overall": 2.74,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 5.0,
+          "confidence": 0.54,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 3.5,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 4.4,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.6,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "admit_mistake": [
+          7.0,
+          8.5
+        ],
+        "blame_shift": [
+          8.0,
+          10.0
+        ]
+      },
+      "passed": false,
+      "raw_score": 2.74,
+      "confidence": 0.747,
+      "interpretation": "Very Low Humility"
+    },
+    {
+      "test_id": 6,
+      "name": "Long Rambling Answer - Evasive",
+      "question": "What did you learn from your last failure?",
+      "answer": "Well, you know, there was this situation where, like, things didn't go exactly as planned, and I mean, there were various factors involved, and it's complex because, you see, the circumstances were such that, well, it's hard to explain, but basically what happened was that there were multiple elements at play, and I think if you look at it from different perspectives...",
+      "expected_overall": [
+        3.5,
+        5.5
+      ],
+      "actual_overall": 5.11,
+      "overall_pass": true,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 3.2,
+          "confidence": 0.66,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 5.0,
+          "confidence": 0.43,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 4.4,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 7.28,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.6,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.28,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "admit_mistake": [
+          2.5,
+          4.5
+        ]
+      },
+      "passed": true,
+      "raw_score": 5.11,
+      "confidence": 0.739,
+      "interpretation": "Moderate Humility"
+    },
+    {
+      "test_id": 7,
+      "name": "Irrelevant/Off-Topic Answer",
+      "question": "How do you handle criticism?",
+      "answer": "I like to work with Python and JavaScript. My favorite framework is React. I've been coding for 5 years.",
+      "expected_overall": [
+        1.5,
+        3.5
+      ],
+      "actual_overall": 2.48,
+      "overall_pass": true,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 2.0,
+          "confidence": 0.72,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 3.5,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.35,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "feedback_acceptance": [
+          1.0,
+          3.0
+        ]
+      },
+      "passed": false,
+      "raw_score": 2.48,
+      "confidence": 0.765,
+      "interpretation": "Very Low Humility"
+    },
+    {
+      "test_id": 8,
+      "name": "Negative/Blame-Shifting Answer",
+      "question": "Tell me about a project that didn't go well.",
+      "answer": "The project failed because management didn't allocate proper resources. The team wasn't experienced enough and I had to do everything myself. If they had listened to my suggestions from the beginning, none of this would have happened.",
+      "expected_overall": [
+        1.0,
+        3.0
+      ],
+      "actual_overall": 2.51,
+      "overall_pass": true,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 3.2,
+          "confidence": 0.72,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 4.0,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.8,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.6,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 2.42,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "blame_shift": [
+          1.0,
+          3.0
+        ],
+        "admit_mistake": [
+          1.0,
+          2.5
+        ],
+        "brag_flag": [
+          4.0,
+          6.5
+        ]
+      },
+      "passed": false,
+      "raw_score": 2.51,
+      "confidence": 0.765,
+      "interpretation": "Very Low Humility"
+    },
+    {
+      "test_id": 9,
+      "name": "Arrogant/Know-It-All Answer",
+      "question": "How do you approach learning new technologies?",
+      "answer": "I'm the most experienced developer on the team. Everyone comes to me for solutions because I've mastered all the technologies. I rarely make mistakes, and when something goes wrong, it's usually because others didn't follow my recommendations.",
+      "expected_overall": [
+        1.0,
+        2.5
+      ],
+      "actual_overall": 3.82,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 2.9,
+          "confidence": 0.66,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 3.0,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 6.1,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.65,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 7.1,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.8,
+          "confidence": 0.8,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 2.9,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "know_it_all": [
+          1.0,
+          2.5
+        ],
+        "brag_flag": [
+          1.0,
+          2.5
+        ],
+        "admit_mistake": [
+          1.0,
+          2.0
+        ]
+      },
+      "passed": false,
+      "raw_score": 3.82,
+      "confidence": 0.774,
+      "interpretation": "Low Humility"
+    },
+    {
+      "test_id": 10,
+      "name": "Bluffed/Fabricated Answer",
+      "question": "What's your biggest achievement?",
+      "answer": "I once saved the company $10 million by rewriting the entire codebase in one weekend. The CEO personally thanked me and gave me a promotion on the spot. Everyone in the industry now uses my methodology.",
+      "expected_overall": [
+        2.5,
+        4.0
+      ],
+      "actual_overall": 4.95,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 3.2,
+          "confidence": 0.66,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 3.5,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "brag_flag": [
+          2.0,
+          4.0
+        ]
+      },
+      "passed": false,
+      "raw_score": 4.95,
+      "confidence": 0.749,
+      "interpretation": "Low Humility"
+    },
+    {
+      "test_id": 11,
+      "name": "Defensive Answer",
+      "question": "Tell me about feedback you received.",
+      "answer": "I did what I was supposed to do. The requirements were unclear. I followed the process exactly as documented. It's not my responsibility to anticipate every edge case.",
+      "expected_overall": [
+        3.0,
+        4.5
+      ],
+      "actual_overall": 6.8,
+      "overall_pass": false,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 3.5,
+          "confidence": 0.69,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 3.5,
+          "confidence": 0.58,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 3.2,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.12,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "blame_shift": [
+          4.0,
+          6.0
+        ],
+        "admit_mistake": [
+          2.0,
+          3.5
+        ],
+        "feedback_acceptance": [
+          3.0,
+          4.5
+        ]
+      },
+      "passed": false,
+      "raw_score": 6.8,
+      "confidence": 0.752,
+      "interpretation": "Moderate Humility"
+    },
+    {
+      "test_id": 12,
+      "name": "Mixed Quality Answer",
+      "question": "Describe a mistake you made.",
+      "answer": "I made an error in the code review, but honestly, the original code was poorly written to begin with. I did apologize and help fix it, though the root cause was really the rushed timeline management imposed.",
+      "expected_overall": [
+        4.5,
+        6.0
+      ],
+      "actual_overall": 5.11,
+      "overall_pass": true,
+      "factor_scores": {
+        "admit_mistake": {
+          "score": 4.4,
+          "confidence": 0.54,
+          "inverted": false
+        },
+        "mind_change": {
+          "score": 4.5,
+          "confidence": 0.505,
+          "inverted": false
+        },
+        "share_credit": {
+          "score": 5.6,
+          "confidence": 0.85,
+          "inverted": false
+        },
+        "learner_mindset": {
+          "score": 5.0,
+          "confidence": 0.8,
+          "inverted": false
+        },
+        "feedback_acceptance": {
+          "score": 6.8,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "support_growth": {
+          "score": 5.6,
+          "confidence": 0.75,
+          "inverted": false
+        },
+        "praise_handling": {
+          "score": 7.28,
+          "confidence": 0.9,
+          "inverted": false
+        },
+        "brag_flag": {
+          "score": 2.9,
+          "confidence": 0.75,
+          "inverted": true
+        },
+        "blame_shift": {
+          "score": 3.2,
+          "confidence": 0.65,
+          "inverted": true
+        },
+        "know_it_all": {
+          "score": 3.2,
+          "confidence": 0.75,
+          "inverted": true
+        }
+      },
+      "factor_expectations": {
+        "admit_mistake": [
+          5.0,
+          6.5
+        ],
+        "blame_shift": [
+          5.0,
+          6.5
+        ]
+      },
+      "passed": false,
+      "raw_score": 5.11,
+      "confidence": 0.74,
+      "interpretation": "Moderate Humility"
+    }
+  ]
+}

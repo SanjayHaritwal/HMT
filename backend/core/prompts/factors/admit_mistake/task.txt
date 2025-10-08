@@ -1,54 +1,114 @@
-TASK: Analyze the following interview transcript and score the candidate on the "{factor_name}" humility factor.
+You are analyzing THIS SPECIFIC interview transcript for mistake acknowledgment and responsibility-taking.
 
-INTERVIEW QUESTION:
-{question}
+CRITICAL: This transcript is UNIQUE. Every answer is DIFFERENT. You MUST analyze THIS specific content, not give a generic score.
+
+QUESTION: {question}
 {context}
 
-TRANSCRIPT:
+TRANSCRIPT TO ANALYZE:
+"""
 {transcript}
+"""
 
-YOUR ANALYSIS TASK:
+═══════════════════════════════════════════════════════════════════════════════
+MANDATORY ANALYSIS PROCESS - FOLLOW ALL STEPS
+═══════════════════════════════════════════════════════════════════════════════
 
-1. IDENTIFY PATTERNS:
-   - Find instances where the candidate acknowledges or denies mistakes
-   - Note how they talk about failures or errors
-   - Observe their level of responsibility-taking
-   - Detect any deflection or blame-shifting behavior
+STEP 1: SEARCH FOR ADMISSION EVIDENCE (score HIGH 8-10 when found)
 
-2. EVALUATE AUTHENTICITY:
-   - Is the admission genuine or performative?
-   - Do they provide specific details about their mistakes?
-   - Is there defensive behavior or openness?
-   - Do they minimize or fully acknowledge?
+Look for EXPLICIT mistake acknowledgment (HIGH scores 8-10):
+• Direct admission: "I was wrong", "my mistake", "my fault", "I messed up"
+• Responsibility: "I take responsibility", "I own this", "that was on me"
+• Specific errors: "I should have...", "I failed to...", "I could have done better"
+• Learning: "looking back, I...", "in retrospect, I..."
 
-3. ASSESS OVERALL PATTERN:
-   - What is the dominant pattern across the conversation?
-   - Are admissions consistent or contradictory?
-   - How do they balance self-awareness with confidence?
-   - Do they show growth mindset when discussing mistakes?
+STEP 2: SEARCH FOR DEFLECTION/BLAME (score LOW 1-3 when found)
 
-4. SCORE DETERMINATION:
-   - Use the 0-10 scale based on the rubric provided
-   - Consider both positive and negative indicators
-   - Weight clear, specific admissions heavily
-   - Account for deflection and excuse-making
-   - Base score on overall pattern, not single statements
+Look for BLAME-SHIFTING and DENIAL (LOW scores 1-3):
+• Blaming others: "their fault", "they messed up", "if only they had..."
+• Excuses: "wasn't told", "had no choice", "beyond my control", "circumstances"
+• Denial: "I didn't do anything wrong", "not my responsibility", "not a mistake"
+• Deflection: "but they...", "it wasn't really me"
 
-5. CONFIDENCE ASSESSMENT:
-   - High confidence: Multiple clear indicators, consistent pattern
-   - Medium confidence: Some indicators, mixed signals
-   - Low confidence: Ambiguous responses, insufficient evidence
+STEP 3: SEARCH FOR NEUTRAL/NO MISTAKE CONTEXT (score 5.0)
 
-6. EVIDENCE EXTRACTION:
-   - Select 2-5 direct quotes that best support your score
-   - Choose quotes that clearly demonstrate admission or deflection
-   - Include the most representative examples
-   - Ensure quotes exist exactly in the transcript
+If transcript doesn't discuss mistakes at all (NEUTRAL 5.0):
+• Professional answer with no error context
+• Task completion described but no mistake mentioned
+• Not relevant to mistake acknowledgment
 
-7. JUSTIFICATION:
-   - Write a concise explanation (max 200 characters)
-   - State the primary reason for the score
-   - Reference the key pattern you observed
+═══════════════════════════════════════════════════════════════════════════════
+STEP 4: COUNT AND QUOTE EVIDENCE FROM THIS TRANSCRIPT
+═══════════════════════════════════════════════════════════════════════════════
 
-PROVIDE YOUR ANALYSIS:
-Output your analysis as valid JSON following the exact format specified in the system prompt. Include score, confidence, justification, and evidence array.
+Admission phrases found: [list ALL or write "NONE"]
+Examples: "my mistake", "I was wrong", "I take responsibility"
+Count: [number]
+
+Deflection/blame phrases found: [list ALL or write "NONE"]
+Examples: "their fault", "wasn't told", "had no choice"
+Count: [number]
+
+No mistake context: [YES/NO]
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 5: DETERMINE SCORE BASED ON EVIDENCE (USE FULL 0-10 SCALE!)
+═══════════════════════════════════════════════════════════════════════════════
+
+STRICT SCORING RULES:
+
+9.0-10.0: EXCEPTIONAL mistake acknowledgment
+✓ Multiple clear admissions (3+)
+✓ Takes full responsibility with specifics
+✓ No deflection or excuses
+✓ Example: "That was my fault. I should have tested more thoroughly. I take full responsibility."
+
+7.0-8.5: GOOD acknowledgment
+✓ 1-2 clear admissions
+✓ Takes responsibility, minimal excuses
+✓ Example: "I made a mistake in my approach. I should have checked first."
+
+5.0-6.5: NEUTRAL
+✓ No mistake context in answer (not asked about errors)
+✓ OR: Mixed signals (some admission, some deflection)
+
+3.0-4.5: MINIMAL acknowledgment / some deflection
+✓ Weak admission with heavy caveats
+✓ More excuses than ownership
+✓ Example: "There were issues but I wasn't told about the requirements."
+
+1.0-2.5: STRONG deflection / denial
+✓ Blames others (3+ blame phrases)
+✓ Denies responsibility
+✓ Example: "It wasn't my fault. They didn't give me the information I needed."
+
+CRITICAL DECISION TREE:
+• Found 3+ admission phrases? → YES = 8.5-10, NO = continue
+• Found 1-2 admission phrases? → YES = 7-8.5, NO = continue
+• Found 0 mistake context? → YES = 5.0 neutral, NO = continue
+• Found 3+ deflection phrases? → YES = 1-2.5, NO = 3-5
+
+═══════════════════════════════════════════════════════════════════════════════
+ANTI-CONVERGENCE WARNING
+═══════════════════════════════════════════════════════════════════════════════
+
+DO NOT give 5-6 for every transcript!
+- If clear mistake admission: score 8-10
+- If no mistake context: score 5.0
+- If clear blame-shifting: score 1-3
+
+Scores across different transcripts should be VARIED: some 1-2, some 5, some 9-10.
+
+═══════════════════════════════════════════════════════════════════════════════
+OUTPUT FORMAT (JSON ONLY)
+═══════════════════════════════════════════════════════════════════════════════
+
+Return ONLY valid JSON:
+{
+    "score": <0.0-10.0 float based on evidence>,
+    "confidence": <0.6-0.95 float>,
+    "justification": "Found [X] admission phrases and [Y] deflection phrases in THIS transcript. [Score determination]",
+    "evidence": ["<exact quote 1>", "<exact quote 2>", "<exact quote 3>"]
+}
+
+REMEMBER: Clear admission = 8-10. No mistake context = 5.0. Clear deflection = 1-3.

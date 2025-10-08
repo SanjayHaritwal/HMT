@@ -18,8 +18,9 @@ An AI-powered system to evaluate humility in interview candidates using behavior
 - ✅ BlameShift - Detecting responsibility avoidance
 - ✅ KnowItAll - Detecting closed-mindedness
 
-**Recent Fixes (2025-10-04):**
-- ✅ All agents loading prompts correctly
+**Recent Updates:**
+- ✅ **2025-10-06**: Switched to OpenAI GPT-5 nano for cost-efficiency and speed
+- ✅ **2025-10-04**: All agents loading prompts correctly
 - ✅ Session manager type handling fixed
 - ✅ Question loading from config working
 - ✅ All 10 agents returning valid scores
@@ -28,7 +29,7 @@ An AI-powered system to evaluate humility in interview candidates using behavior
 ## 🏗️ Architecture
 
 ### Hybrid Scoring Approach
-- **LLM Analysis**: Multi-provider LLM support via OpenRouter (OpenAI, Anthropic, Google)
+- **LLM Analysis**: OpenAI GPT-5 nano (primary) with GPT-4o mini fallback for cost-efficiency
 - **Rule-Based**: Pattern matching for explicit signals
 - **Evolution Tracking**: Detects actual thought changes across conversation
 
@@ -72,12 +73,14 @@ pip install -r requirements.txt
 ### 2. Set Environment Variables
 
 ```bash
-# Required for LLM analysis
-export OPENROUTER_API_KEY="your_openrouter_api_key"
+# Required for LLM analysis (OpenAI GPT-5 nano)
+export OPENAI_API_KEY="your_openai_api_key"
 
 # Optional for TTS
 export ELEVEN_API_KEY="your_elevenlabs_api_key"
 ```
+
+Alternatively, copy `.env.example` to `.env` and fill in your API keys.
 
 ### 3. Run Tests
 
@@ -180,4 +183,5 @@ ERROR: catching classes that do not inherit from BaseException is not allowed
 ## 📄 License
 
 See LICENSE file for details.
+# AHP_humility
 # AHP_humility

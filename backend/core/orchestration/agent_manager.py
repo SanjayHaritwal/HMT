@@ -241,37 +241,50 @@ class AgentManager:
         """
         start_time = time.time()
         self.total_analyses += 1
-        
-        logger.info(f"Starting analysis with {len(self.agents)} agents")
-        
+
+        logger.info(f"="*60)
+        logger.info(f"AGENT MANAGER: Starting analysis #{self.total_analyses}")
+        logger.info(f"   Agents: {len(self.agents)}")
+        logger.info(f"   Question: {question[:60]}...")
+        logger.info(f"   Transcript: {transcript[:100]}...")
+        logger.info(f"   Use cache: {use_cache}")
+
         # Check cache
         cache_key = None
         if self.enable_caching and use_cache:
             cache_key = self._generate_cache_key(question, transcript)
             cached = self.cache.get(cache_key)
             if cached:
-                logger.info("✓ Returning cached results")
+                logger.info("✓ Cache hit - returning cached results")
                 return cached
-        
+            else:
+                logger.info("✗ Cache miss - running full analysis")
+
         # Execute agents in groups for optimal parallelization
+        logger.info(f"Executing {len(self.agents)} agents in parallel...")
         results = await self._execute_agents_grouped(
             question, transcript, max_retries
         )
-        
+        logger.info(f"✓ Agent execution complete: {len(results)} results")
+
         # Validate results
+        logger.info("Validating agent results...")
         validated_results = self._validate_results(results)
-        
+        logger.info(f"✓ Validation complete: {len(validated_results)} valid results")
+
         # Cache results
         if self.enable_caching and cache_key:
             self.cache.put(cache_key, validated_results)
-        
+            logger.info("✓ Results cached for future use")
+
         # Track performance
         elapsed = time.time() - start_time
         self.total_time += elapsed
-        
-        logger.info(f"Analysis complete in {elapsed:.2f}s, "
-                   f"{len(validated_results)}/{len(self.agents)} agents succeeded")
-        
+
+        logger.info(f"✓ Analysis complete in {elapsed:.2f}s")
+        logger.info(f"   Success rate: {len(validated_results)}/{len(self.agents)} agents")
+        logger.info(f"="*60)
+
         return validated_results
     
     async def _execute_agents_grouped(
@@ -281,44 +294,43 @@ class AgentManager:
         max_retries: int
     ) -> Dict[str, Dict]:
         """
-        Execute agents in groups for optimal parallel performance.
-        
-        Groups are executed sequentially, but agents within groups run in parallel.
-        This prevents overwhelming the LLM API with too many concurrent requests.
+        Execute ALL agents in parallel for maximum speed.
+
+        With gpt-4o-mini (fast model), we can run all agents simultaneously
+        instead of grouping them. This reduces total time from ~6s to ~2-3s.
         """
         all_results = {}
-        
-        # Execute each group
-        for group_name, agent_names in self.AGENT_GROUPS.items():
-            # Filter to available agents
-            available_agents = [
-                name for name in agent_names if name in self.agents
-            ]
-            
-            if not available_agents:
-                continue
-            
-            logger.info(f"Executing {group_name} group: {len(available_agents)} agents")
-            
-            # Create tasks for this group
-            tasks = [
-                self._execute_agent_with_retry(
-                    agent_name, question, transcript, max_retries
-                )
-                for agent_name in available_agents
-            ]
-            
-            # Execute group in parallel
-            group_results = await asyncio.gather(*tasks, return_exceptions=True)
-            
-            # Collect results
-            for agent_name, result in zip(available_agents, group_results):
-                if isinstance(result, Exception):
-                    logger.error(f"Agent {agent_name} failed: {result}")
-                    self.health_monitor.record_failure(agent_name)
-                elif isinstance(result, dict):
-                    all_results[agent_name] = result
-        
+
+        # Get all available agents
+        available_agents = list(self.agents.keys())
+
+        if not available_agents:
+            logger.warning("No agents available for execution")
+            return all_results
+
+        logger.info(f"Executing ALL {len(available_agents)} agents in parallel...")
+
+        # Create tasks for ALL agents at once
+        tasks = [
+            self._execute_agent_with_retry(
+                agent_name, question, transcript, max_retries
+            )
+            for agent_name in available_agents
+        ]
+
+        # Execute ALL agents in parallel simultaneously
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+
+        # Collect results
+        for agent_name, result in zip(available_agents, results):
+            if isinstance(result, Exception):
+                logger.error(f"Agent {agent_name} failed: {result}")
+                self.health_monitor.record_failure(agent_name)
+            elif isinstance(result, dict):
+                all_results[agent_name] = result
+                logger.info(f"✓ {agent_name} completed successfully")
+
+        logger.info(f"✓ Parallel execution complete: {len(all_results)}/{len(available_agents)} agents succeeded")
         return all_results
     
     async def _execute_agent_with_retry(

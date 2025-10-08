@@ -234,12 +234,12 @@ class STTService:
         api_key: Optional[str] = None,
         model: str = "whisper-1",
         language: str = "en",
-        enable_preprocessing: bool = True,
+        enable_preprocessing: bool = False,  # Disabled by default - causes issues with some formats
         enable_fallback: bool = True
     ):
         """
         Initialize STT service.
-        
+
         Args:
             api_key: OpenAI API key (defaults to OPENAI_API_KEY env var)
             model: Whisper model to use
@@ -250,26 +250,53 @@ class STTService:
         # Get API key
         self.api_key = api_key or os.getenv("OPENAI_API_KEY")
         self.has_api_key = bool(self.api_key)
-        
+
+        # Detailed API key diagnostics
+        logger.info("=" * 80)
+        logger.info("STT SERVICE API KEY DIAGNOSTICS")
+        logger.info("=" * 80)
+        if self.api_key:
+            key_length = len(self.api_key)
+            key_prefix = self.api_key[:15] if key_length >= 15 else self.api_key
+            key_suffix = self.api_key[-10:] if key_length >= 10 else ""
+            key_starts_correct = self.api_key.startswith("sk-")
+
+            logger.info(f"✓ API Key loaded")
+            logger.info(f"  Prefix: {key_prefix}...")
+            logger.info(f"  Suffix: ...{key_suffix}")
+            logger.info(f"  Length: {key_length} chars")
+            logger.info(f"  Format: {'✓ Valid (starts with sk-)' if key_starts_correct else '✗ Invalid (should start with sk-)'}")
+            logger.info(f"  Full key for verification: {self.api_key[:20]}...{self.api_key[-15:]}")
+
+            if not key_starts_correct:
+                logger.error("⚠️ API KEY FORMAT ERROR: Key should start with 'sk-'")
+            if key_length < 40:
+                logger.warning(f"⚠️ API KEY TOO SHORT: Expected ~50-60 chars, got {key_length}")
+        else:
+            logger.warning("✗ No API key loaded")
+            logger.warning("  OPENAI_API_KEY environment variable is not set")
+            logger.warning("  STT service will use fallback only")
+        logger.info("=" * 80)
+
         if not self.has_api_key:
             logger.warning(
                 "No OpenAI API key found. Service will use fallback STT only. "
                 "Set OPENAI_API_KEY environment variable to enable Whisper."
             )
-        
+
         # Configuration
         self.model = model
         self.language = language
         self.enable_preprocessing = enable_preprocessing
         self.enable_fallback = enable_fallback
-        
+
         # Preprocessor
         self.preprocessor = AudioPreprocessor()
-        
+
         # Statistics
         self.total_transcriptions = 0
         self.failed_transcriptions = 0
-        
+
         logger.info(
             f"Initialized STT service: "
             f"api_enabled={self.has_api_key}, "
@@ -353,8 +380,10 @@ class STTService:
                     data.add_field('timestamp_granularities[]', granularity)
             
             # Make API request
-            logger.debug(f"Sending transcription request (size={len(processed_audio)} bytes)")
-            
+            logger.info(f"STT API: Sending request to Whisper API...")
+            logger.info(f"STT API: Audio size: {len(processed_audio)} bytes ({len(processed_audio)/1024:.2f} KB)")
+            logger.info(f"STT API: Format: {final_format}, Model: {self.model}, Language: {self.language}")
+
             async with aiohttp.ClientSession() as session:
                 async with session.post(
                     self.WHISPER_API_URL,
@@ -362,9 +391,12 @@ class STTService:
                     data=data,
                     timeout=aiohttp.ClientTimeout(total=60)
                 ) as response:
+                    logger.info(f"STT API: Received response with status: {response.status}")
+
                     if response.status == 200:
                         result = await response.json()
-                        
+                        logger.info(f"STT API: Response parsed successfully")
+
                         # Extract transcription
                         transcription = {
                             'text': result.get('text', ''),
@@ -372,29 +404,54 @@ class STTService:
                             'duration': result.get('duration', 0.0),
                             'status': TranscriptionStatus.COMPLETE.value,
                         }
-                        
+
                         # Add timestamps if available
                         if 'words' in result:
                             transcription['words'] = result['words']
                         if 'segments' in result:
                             transcription['segments'] = result['segments']
-                        
+
                         logger.info(
-                            f"Transcription successful: {len(transcription['text'])} chars, "
+                            f"✓ STT API: Transcription successful - {len(transcription['text'])} chars, "
                             f"{transcription['duration']:.2f}s"
                         )
-                        
+                        logger.info(f"STT API: Text preview: {transcription['text'][:100]}...")
+
                         return transcription
-                    
+
                     elif response.status == 401:
                         error_text = await response.text()
-                        raise STTAPIError(f"Authentication failed: {error_text}")
-                    
+                        logger.error("=" * 80)
+                        logger.error("STT AUTHENTICATION FAILED (401 Unauthorized)")
+                        logger.error("=" * 80)
+                        logger.error(f"API Response: {error_text}")
+                        logger.error(f"API Key Used: {self.api_key[:20] if self.api_key else 'NONE'}...{self.api_key[-15:] if self.api_key else ''}")
+                        logger.error(f"API Key Length: {len(self.api_key) if self.api_key else 0}")
+                        logger.error("")
+                        logger.error("POSSIBLE CAUSES:")
+                        logger.error("1. API key is invalid or expired")
+                        logger.error("2. API key has insufficient permissions for Whisper API")
+                        logger.error("3. OpenAI account has no credits/quota")
+                        logger.error("4. Wrong API key loaded from .env file")
+                        logger.error("5. API key contains extra spaces or quotes")
+                        logger.error("")
+                        logger.error("VERIFICATION STEPS:")
+                        logger.error("1. Check .env file: grep OPENAI_API_KEY .env")
+                        logger.error("2. Verify key at: https://platform.openai.com/api-keys")
+                        logger.error("3. Check OpenAI account credits/billing")
+                        logger.error("=" * 80)
+                        raise STTAPIError(
+                            f"Authentication failed: {error_text}. "
+                            f"API key ends with ...{self.api_key[-10:] if self.api_key else 'NONE'}"
+                        )
+
                     elif response.status == 413:
+                        logger.error(f"STT API: File too large")
                         raise STTAPIError("Audio file too large (max 25MB)")
-                    
+
                     else:
                         error_text = await response.text()
+                        logger.error(f"STT API: Error {response.status} - {error_text}")
                         raise STTAPIError(f"API error ({response.status}): {error_text}")
         
         except STTAPIError as e:
@@ -414,43 +471,129 @@ class STTService:
                 return await self._fallback_transcription(audio_data, audio_format)
             raise STTError(f"Transcription failed: {e}")
     
+    def convert_webm_to_wav(self, webm_path: str) -> str:
+        """
+        Convert webm audio to wav format for Whisper API.
+
+        Args:
+            webm_path: Path to webm file
+
+        Returns:
+            Path to converted wav file
+        """
+        import subprocess
+
+        wav_path = webm_path.replace('.webm', '.wav')
+
+        try:
+            # Try using pydub first
+            logger.info(f"Converting webm to wav using pydub: {webm_path}")
+            audio = AudioSegment.from_file(webm_path, format="webm")
+            audio = audio.set_channels(1)  # Mono
+            audio = audio.set_frame_rate(16000)  # 16kHz
+            audio.export(wav_path, format="wav")
+            logger.info(f"✓ Converted successfully: {wav_path}")
+            return wav_path
+        except Exception as e:
+            logger.warning(f"Pydub conversion failed: {e}, trying ffmpeg...")
+
+            # Try ffmpeg as fallback
+            try:
+                result = subprocess.run([
+                    'ffmpeg', '-i', webm_path,
+                    '-acodec', 'pcm_s16le',
+                    '-ar', '16000',
+                    '-ac', '1',
+                    '-y',  # Overwrite output
+                    wav_path
+                ], check=True, capture_output=True, text=True)
+                logger.info(f"✓ FFmpeg conversion successful: {wav_path}")
+                return wav_path
+            except subprocess.CalledProcessError as e2:
+                logger.error(f"FFmpeg conversion failed: {e2.stderr}")
+                raise STTError(f"Audio conversion failed: {e2.stderr}")
+            except FileNotFoundError:
+                logger.error("FFmpeg not found. Please install ffmpeg.")
+                raise STTError("FFmpeg not installed - cannot convert audio format")
+
     async def transcribe_file(
         self,
         filepath: str,
         prompt: Optional[str] = None
     ) -> Dict[str, Any]:
         """
-        Transcribe audio from file.
-        
+        Transcribe audio from file with comprehensive logging and error handling.
+
         Args:
             filepath: Path to audio file
             prompt: Optional context prompt
-            
+
         Returns:
-            Transcription result dict
+            Transcription result dict with 'text' key
         """
+        logger.info(f"========== STT: Starting transcription ==========")
+        logger.info(f"STT: File path: {filepath}")
+
         try:
+            # Check file exists
+            if not os.path.exists(filepath):
+                logger.error(f"STT: File not found: {filepath}")
+                return {
+                    'text': '',
+                    'error': 'File not found',
+                    'status': TranscriptionStatus.FAILED.value
+                }
+
+            # Log file details
+            file_size = os.path.getsize(filepath)
+            logger.info(f"STT: File size: {file_size} bytes ({file_size/1024:.2f} KB)")
+
             # Determine format from extension
             file_path = Path(filepath)
-            audio_format = file_path.suffix.lstrip('.')
-            
+            audio_format = file_path.suffix.lstrip('.').lower()
+            logger.info(f"STT: Detected format: {audio_format}")
+
+            # WebM is natively supported by Whisper API - no conversion needed
+            if audio_format == 'webm':
+                logger.info("STT: WebM format detected - using directly (natively supported by Whisper)")
+
+            # Validate format
             if audio_format not in self.SUPPORTED_FORMATS:
-                raise ValueError(f"Unsupported format: {audio_format}")
-            
+                logger.error(f"STT: Unsupported format: {audio_format}")
+                logger.info(f"STT: Supported formats: {self.SUPPORTED_FORMATS}")
+                return {
+                    'text': '',
+                    'error': f'Unsupported format: {audio_format}',
+                    'status': TranscriptionStatus.FAILED.value
+                }
+
             # Read file
+            logger.info("STT: Reading audio file...")
             async with aiofiles.open(filepath, 'rb') as f:
                 audio_data = await f.read()
-            
+            logger.info(f"STT: Read {len(audio_data)} bytes from file")
+
             # Transcribe
-            return await self.transcribe_audio(
+            logger.info("STT: Calling transcribe_audio...")
+            result = await self.transcribe_audio(
                 audio_data,
                 audio_format=audio_format,
                 prompt=prompt
             )
-        
+
+            logger.info(f"STT: Transcription result: {result.get('text', '')[:100]}...")
+            logger.info(f"========== STT: Transcription complete ==========")
+
+            return result
+
         except Exception as e:
-            logger.error(f"File transcription failed: {e}")
-            raise STTError(f"Failed to transcribe file: {e}")
+            logger.error(f"STT: File transcription failed with exception: {e}", exc_info=True)
+            logger.error(f"========== STT: Transcription failed ==========")
+            return {
+                'text': '',
+                'error': str(e),
+                'status': TranscriptionStatus.FAILED.value
+            }
     
     async def transcribe_stream(
         self,

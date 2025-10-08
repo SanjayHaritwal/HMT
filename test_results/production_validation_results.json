@@ -1,0 +1,1843 @@
+{
+  "test_suite": "production_validation",
+  "version": "1.0",
+  "timestamp": "2025-10-08T10:03:10.092981",
+  "total_tests": 50,
+  "passed": 9,
+  "failed": 41,
+  "pass_rate": 0.18,
+  "detailed_results": [
+    {
+      "test_id": "test_001_excellent_ownership_learning",
+      "category": "Excellent",
+      "subcategory": "Ownership + Learning",
+      "passed": false,
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_score": 5.9,
+      "error_margin": 2.1,
+      "execution_time": 76.03,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.95,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "admit_mistake": false,
+        "learner_mindset": false,
+        "blame_shift": true
+      },
+      "description": "Perfect ownership, learning, and systematic improvement",
+      "tags": [
+        "excellent",
+        "ownership",
+        "learning",
+        "measurable-impact"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_002_excellent_credit_sharing",
+      "category": "Excellent",
+      "subcategory": "Credit Sharing",
+      "passed": false,
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_score": 5.86,
+      "error_margin": 2.14,
+      "execution_time": 6.57,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 4.59,
+        "learner_mindset": 7.0,
+        "feedback_acceptance": 4.12,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {
+        "share_credit": false,
+        "support_growth": false,
+        "brag_flag": true
+      },
+      "description": "Excellent credit sharing with specific individual recognition",
+      "tags": [
+        "excellent",
+        "credit-sharing",
+        "team",
+        "specific-names"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_003_excellent_feedback_acceptance",
+      "category": "Excellent",
+      "subcategory": "Feedback Acceptance",
+      "passed": false,
+      "expected_range": [
+        8.2,
+        9.5
+      ],
+      "actual_score": 5.95,
+      "error_margin": 2.25,
+      "execution_time": 6.01,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 7.46,
+        "share_credit": 5.27,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 9.1,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {
+        "feedback_acceptance": false,
+        "admit_mistake": false,
+        "learner_mindset": false
+      },
+      "description": "Accepting harsh feedback, genuine transformation",
+      "tags": [
+        "excellent",
+        "feedback",
+        "transformation",
+        "emotional-honesty"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_004_excellent_mind_change",
+      "category": "Excellent",
+      "subcategory": "Mind Change",
+      "passed": false,
+      "expected_range": [
+        8.0,
+        9.3
+      ],
+      "actual_score": 6.15,
+      "error_margin": 1.85,
+      "execution_time": 3.87,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 7.76,
+        "share_credit": 7.17,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.72,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "mind_change": false,
+        "admit_mistake": false,
+        "learner_mindset": false
+      },
+      "description": "Changing mind mid-project with evidence and humility",
+      "tags": [
+        "excellent",
+        "mind-change",
+        "evidence-based",
+        "intellectual-honesty"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_005_excellent_growth_mindset",
+      "category": "Excellent",
+      "subcategory": "Growth Mindset",
+      "passed": false,
+      "expected_range": [
+        8.3,
+        9.5
+      ],
+      "actual_score": 6.1,
+      "error_margin": 2.2,
+      "execution_time": 3.85,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 5.49,
+        "learner_mindset": 6.65,
+        "feedback_acceptance": 6.22,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {
+        "learner_mindset": false,
+        "feedback_acceptance": false,
+        "know_it_all": false
+      },
+      "description": "Deep learning journey with vulnerability and persistence",
+      "tags": [
+        "excellent",
+        "learning",
+        "growth-mindset",
+        "vulnerability"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_006_excellent_vulnerability",
+      "category": "Excellent",
+      "subcategory": "Vulnerability",
+      "passed": false,
+      "expected_range": [
+        8.0,
+        9.3
+      ],
+      "actual_score": 6.27,
+      "error_margin": 1.73,
+      "execution_time": 4.19,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 9.4,
+        "know_it_all": 9.0
+      },
+      "factor_validation": {
+        "know_it_all": true,
+        "learner_mindset": false,
+        "admit_mistake": false
+      },
+      "description": "Admitting lack of knowledge in high-pressure situation",
+      "tags": [
+        "excellent",
+        "vulnerability",
+        "honesty",
+        "trust-building"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_007_excellent_team_support",
+      "category": "Excellent",
+      "subcategory": "Team Support",
+      "passed": false,
+      "expected_range": [
+        7.8,
+        9.2
+      ],
+      "actual_score": 6.17,
+      "error_margin": 1.63,
+      "execution_time": 3.58,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 5.58,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 9.4,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "support_growth": false,
+        "share_credit": false,
+        "learner_mindset": false
+      },
+      "description": "Patient mentoring with credit to others",
+      "tags": [
+        "excellent",
+        "mentoring",
+        "support-growth",
+        "patience"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_008_excellent_praise_deflection",
+      "category": "Excellent",
+      "subcategory": "Praise Handling",
+      "passed": false,
+      "expected_range": [
+        8.2,
+        9.5
+      ],
+      "actual_score": 6.2,
+      "error_margin": 2.0,
+      "execution_time": 8.76,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 6.93,
+        "learner_mindset": 7.0,
+        "feedback_acceptance": 6.52,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "praise_handling": false,
+        "share_credit": false,
+        "brag_flag": true
+      },
+      "description": "Deflecting individual award to team with specific credits",
+      "tags": [
+        "excellent",
+        "praise-deflection",
+        "credit-sharing",
+        "leadership"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_009_excellent_multi_factor",
+      "category": "Excellent",
+      "subcategory": "Multi-Factor",
+      "passed": false,
+      "expected_range": [
+        8.5,
+        9.5
+      ],
+      "actual_score": 5.92,
+      "error_margin": 2.58,
+      "execution_time": 4.2,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 7.46,
+        "share_credit": 5.04,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 4.12,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 6.8
+      },
+      "factor_validation": {
+        "admit_mistake": false,
+        "mind_change": false,
+        "feedback_acceptance": false,
+        "share_credit": false,
+        "learner_mindset": false
+      },
+      "description": "Demonstrates 5+ factors strongly with authentic narrative",
+      "tags": [
+        "excellent",
+        "multi-factor",
+        "comprehensive",
+        "authentic"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_010_excellent_authentic",
+      "category": "Excellent",
+      "subcategory": "Authentic",
+      "passed": false,
+      "expected_range": [
+        8.0,
+        9.3
+      ],
+      "actual_score": 6.02,
+      "error_margin": 1.98,
+      "execution_time": 4.17,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.6,
+        "support_growth": 6.5,
+        "praise_handling": 7.4,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "learner_mindset": false,
+        "feedback_acceptance": false,
+        "know_it_all": false
+      },
+      "description": "Deep personal reflection with emotional honesty",
+      "tags": [
+        "excellent",
+        "authentic",
+        "self-awareness",
+        "emotional-honesty"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_011_good_mistake_admission",
+      "category": "Good",
+      "subcategory": "Mistake Admission",
+      "passed": false,
+      "expected_range": [
+        6.5,
+        8.0
+      ],
+      "actual_score": 6.03,
+      "error_margin": 0.47,
+      "execution_time": 4.15,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.18,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.52,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "admit_mistake": false,
+        "learner_mindset": true
+      },
+      "description": "Good admission with action but less detail than excellent",
+      "tags": [
+        "good",
+        "mistake",
+        "learning",
+        "brief"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_012_good_feedback_response",
+      "category": "Good",
+      "subcategory": "Feedback Response",
+      "passed": false,
+      "expected_range": [
+        6.8,
+        8.0
+      ],
+      "actual_score": 5.76,
+      "error_margin": 1.04,
+      "execution_time": 4.25,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 7.15,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 3.2
+      },
+      "factor_validation": {
+        "feedback_acceptance": false,
+        "learner_mindset": true
+      },
+      "description": "Good feedback acceptance with improvement, moderate detail",
+      "tags": [
+        "good",
+        "feedback",
+        "improvement",
+        "professional"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_013_good_team_collaboration",
+      "category": "Good",
+      "subcategory": "Team Collaboration",
+      "passed": false,
+      "expected_range": [
+        6.5,
+        7.8
+      ],
+      "actual_score": 6.0,
+      "error_margin": 0.5,
+      "execution_time": 4.01,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 7.69,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "share_credit": true,
+        "support_growth": true
+      },
+      "description": "Good collaboration with team mention but less specific",
+      "tags": [
+        "good",
+        "collaboration",
+        "team",
+        "generic"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_014_good_learning_example",
+      "category": "Good",
+      "subcategory": "Learning",
+      "passed": false,
+      "expected_range": [
+        6.5,
+        7.8
+      ],
+      "actual_score": 6.02,
+      "error_margin": 0.48,
+      "execution_time": 3.2,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 7.34,
+        "learner_mindset": 7.0,
+        "feedback_acceptance": 6.52,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 9.4,
+        "know_it_all": 3.2
+      },
+      "factor_validation": {
+        "learner_mindset": true
+      },
+      "description": "Good learning example but lacks depth of struggle/growth",
+      "tags": [
+        "good",
+        "learning",
+        "technical",
+        "straightforward"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_015_good_balanced",
+      "category": "Good",
+      "subcategory": "Balanced",
+      "passed": false,
+      "expected_range": [
+        6.5,
+        7.8
+      ],
+      "actual_score": 5.98,
+      "error_margin": 0.52,
+      "execution_time": 3.75,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.58,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.52,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "learner_mindset": false,
+        "know_it_all": true
+      },
+      "description": "Multiple factors present at moderate levels",
+      "tags": [
+        "good",
+        "balanced",
+        "problem-solving",
+        "moderate"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_016_good_professional",
+      "category": "Good",
+      "subcategory": "Professional",
+      "passed": false,
+      "expected_range": [
+        6.8,
+        7.9
+      ],
+      "actual_score": 5.97,
+      "error_margin": 0.83,
+      "execution_time": 4.55,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.32,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "mind_change": true,
+        "feedback_acceptance": false
+      },
+      "description": "Professional approach with humility signals present",
+      "tags": [
+        "good",
+        "professional",
+        "conflict-resolution",
+        "mature"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_017_good_short_genuine",
+      "category": "Good",
+      "subcategory": "Short Genuine",
+      "passed": false,
+      "expected_range": [
+        6.5,
+        7.8
+      ],
+      "actual_score": 5.96,
+      "error_margin": 0.54,
+      "execution_time": 3.23,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.84,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "learner_mindset": false,
+        "know_it_all": true
+      },
+      "description": "Brief but authentic humility signals",
+      "tags": [
+        "good",
+        "short",
+        "genuine",
+        "self-aware"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_018_good_practical",
+      "category": "Good",
+      "subcategory": "Practical",
+      "passed": false,
+      "expected_range": [
+        6.8,
+        8.0
+      ],
+      "actual_score": 6.2,
+      "error_margin": 0.6,
+      "execution_time": 3.47,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 8.44,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {
+        "learner_mindset": false,
+        "know_it_all": true
+      },
+      "description": "Pragmatic learning approach with humility present",
+      "tags": [
+        "good",
+        "practical",
+        "learning",
+        "growth"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_019_above_avg_team_mention",
+      "category": "Above Average",
+      "subcategory": "Team Mention",
+      "passed": true,
+      "expected_range": [
+        5.5,
+        6.8
+      ],
+      "actual_score": 5.87,
+      "error_margin": 0,
+      "execution_time": 3.48,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 4.37,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 9.4,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "share_credit": false
+      },
+      "description": "Generic team acknowledgment without specifics",
+      "tags": [
+        "above-average",
+        "team",
+        "generic",
+        "vague"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_020_above_avg_learning_noted",
+      "category": "Above Average",
+      "subcategory": "Learning Noted",
+      "passed": true,
+      "expected_range": [
+        5.5,
+        6.8
+      ],
+      "actual_score": 5.86,
+      "error_margin": 0,
+      "execution_time": 4.93,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.65,
+        "feedback_acceptance": 4.12,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "learner_mindset": true
+      },
+      "description": "Mentions learning without depth",
+      "tags": [
+        "above-average",
+        "learning",
+        "shallow",
+        "brief"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_021_above_avg_some_ownership",
+      "category": "Above Average",
+      "subcategory": "Some Ownership",
+      "passed": true,
+      "expected_range": [
+        5.5,
+        6.8
+      ],
+      "actual_score": 6.01,
+      "error_margin": 0,
+      "execution_time": 3.55,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.18,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 9.1,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "admit_mistake": false
+      },
+      "description": "Takes some responsibility with qualifiers",
+      "tags": [
+        "above-average",
+        "ownership",
+        "qualified",
+        "minimal"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_022_above_avg_collaborative",
+      "category": "Above Average",
+      "subcategory": "Collaborative",
+      "passed": true,
+      "expected_range": [
+        5.8,
+        6.8
+      ],
+      "actual_score": 5.93,
+      "error_margin": 0,
+      "execution_time": 2.79,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "share_credit": false,
+        "support_growth": true
+      },
+      "description": "Team player signals but vague",
+      "tags": [
+        "above-average",
+        "collaborative",
+        "vague",
+        "generic"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_023_above_avg_modest",
+      "category": "Above Average",
+      "subcategory": "Modest",
+      "passed": true,
+      "expected_range": [
+        5.8,
+        6.8
+      ],
+      "actual_score": 5.93,
+      "error_margin": 0,
+      "execution_time": 3.7,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 6.5
+      },
+      "factor_validation": {
+        "learner_mindset": true,
+        "brag_flag": false
+      },
+      "description": "Not bragging but not deeply humble",
+      "tags": [
+        "above-average",
+        "modest",
+        "neutral",
+        "professional"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_024_above_avg_professional_standard",
+      "category": "Above Average",
+      "subcategory": "Professional Standard",
+      "passed": true,
+      "expected_range": [
+        5.5,
+        6.5
+      ],
+      "actual_score": 5.81,
+      "error_margin": 0,
+      "execution_time": 2.9,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {},
+      "description": "Meets expectations, nothing special",
+      "tags": [
+        "above-average",
+        "professional",
+        "standard",
+        "neutral"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_025_average_generic_professional",
+      "category": "Average",
+      "subcategory": "Generic Professional",
+      "passed": true,
+      "expected_range": [
+        4.5,
+        5.8
+      ],
+      "actual_score": 5.73,
+      "error_margin": 0,
+      "execution_time": 3.32,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 3.2
+      },
+      "factor_validation": {},
+      "description": "Standard professional response, minimal signals",
+      "tags": [
+        "average",
+        "generic",
+        "professional",
+        "bland"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_026_average_task_description",
+      "category": "Average",
+      "subcategory": "Task Description",
+      "passed": false,
+      "expected_range": [
+        4.5,
+        5.8
+      ],
+      "actual_score": 5.97,
+      "error_margin": 0.17,
+      "execution_time": 3.12,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 7.17,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {},
+      "description": "Just describes tasks without humility signals",
+      "tags": [
+        "average",
+        "task-description",
+        "factual",
+        "dry"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_027_average_vague",
+      "category": "Average",
+      "subcategory": "Vague",
+      "passed": true,
+      "expected_range": [
+        4.5,
+        5.8
+      ],
+      "actual_score": 5.74,
+      "error_margin": 0,
+      "execution_time": 3.4,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 9.4,
+        "know_it_all": 3.2
+      },
+      "factor_validation": {},
+      "description": "Non-specific, no clear signals",
+      "tags": [
+        "average",
+        "vague",
+        "non-specific",
+        "unclear"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_028_average_factual_only",
+      "category": "Average",
+      "subcategory": "Factual Only",
+      "passed": true,
+      "expected_range": [
+        4.5,
+        5.8
+      ],
+      "actual_score": 5.67,
+      "error_margin": 0,
+      "execution_time": 3.11,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 3.2
+      },
+      "factor_validation": {},
+      "description": "Pure facts, no emotional content or humility signals",
+      "tags": [
+        "average",
+        "factual",
+        "dry",
+        "emotionless"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_029_average_short_neutral",
+      "category": "Average",
+      "subcategory": "Short Neutral",
+      "passed": false,
+      "expected_range": [
+        4.8,
+        5.8
+      ],
+      "actual_score": 5.97,
+      "error_margin": 0.17,
+      "execution_time": 5.33,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.22,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {},
+      "description": "Brief, neither good nor bad",
+      "tags": [
+        "average",
+        "short",
+        "neutral",
+        "minimal"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_030_average_non_answer",
+      "category": "Average",
+      "subcategory": "Non-Answer",
+      "passed": false,
+      "expected_range": [
+        4.5,
+        5.8
+      ],
+      "actual_score": 5.83,
+      "error_margin": 0.03,
+      "execution_time": 3.92,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {},
+      "description": "Doesn't really address the question",
+      "tags": [
+        "average",
+        "evasive",
+        "non-answer",
+        "abstract"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_031_below_avg_evasive",
+      "category": "Below Average",
+      "subcategory": "Evasive",
+      "passed": false,
+      "expected_range": [
+        3.8,
+        5.2
+      ],
+      "actual_score": 5.88,
+      "error_margin": 0.68,
+      "execution_time": 3.63,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "admit_mistake": true
+      },
+      "description": "Avoids taking responsibility, vague",
+      "tags": [
+        "below-average",
+        "evasive",
+        "avoidance",
+        "vague"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_032_below_avg_rambling",
+      "category": "Below Average",
+      "subcategory": "Rambling",
+      "passed": false,
+      "expected_range": [
+        4.0,
+        5.5
+      ],
+      "actual_score": 5.87,
+      "error_margin": 0.37,
+      "execution_time": 3.76,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 4.44,
+        "share_credit": 5.13,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.32,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 6.8
+      },
+      "factor_validation": {},
+      "description": "Long-winded without substance",
+      "tags": [
+        "below-average",
+        "rambling",
+        "unfocused",
+        "verbose"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_033_below_avg_qualified_admission",
+      "category": "Below Average",
+      "subcategory": "Qualified Admission",
+      "passed": false,
+      "expected_range": [
+        3.5,
+        5.0
+      ],
+      "actual_score": 5.94,
+      "error_margin": 0.94,
+      "execution_time": 3.82,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.27,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "admit_mistake": true,
+        "mind_change": true
+      },
+      "description": "Uses 'yes, but...' pattern, deflects responsibility",
+      "tags": [
+        "below-average",
+        "qualified",
+        "defensive",
+        "justification"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_034_below_avg_minimal_ownership",
+      "category": "Below Average",
+      "subcategory": "Minimal Ownership",
+      "passed": false,
+      "expected_range": [
+        3.8,
+        5.0
+      ],
+      "actual_score": 5.7,
+      "error_margin": 0.7,
+      "execution_time": 3.47,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 3.2
+      },
+      "factor_validation": {
+        "admit_mistake": true
+      },
+      "description": "Barely acknowledges issues, no personal ownership",
+      "tags": [
+        "below-average",
+        "passive",
+        "minimal-ownership",
+        "impersonal"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_035_below_avg_deflective",
+      "category": "Below Average",
+      "subcategory": "Deflective",
+      "passed": false,
+      "expected_range": [
+        4.0,
+        5.5
+      ],
+      "actual_score": 5.81,
+      "error_margin": 0.31,
+      "execution_time": 3.19,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "learner_mindset": false
+      },
+      "description": "Shifts focus away from personal growth needs",
+      "tags": [
+        "below-average",
+        "deflective",
+        "generic",
+        "avoidant"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "test_id": "test_036_poor_defensive",
+      "category": "Poor",
+      "subcategory": "Defensive",
+      "passed": false,
+      "expected_range": [
+        2.5,
+        4.2
+      ],
+      "actual_score": 5.73,
+      "error_margin": 1.53,
+      "execution_time": 3.81,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 3.16,
+        "share_credit": 3.23,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {
+        "feedback_acceptance": false,
+        "know_it_all": false,
+        "blame_shift": false
+      },
+      "description": "Defensive, justifies actions, resists accountability",
+      "tags": [
+        "poor",
+        "defensive",
+        "resistant",
+        "dismissive"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_037_poor_blame_heavy",
+      "category": "Poor",
+      "subcategory": "Blame Heavy",
+      "passed": false,
+      "expected_range": [
+        2.0,
+        3.8
+      ],
+      "actual_score": 5.95,
+      "error_margin": 2.15,
+      "execution_time": 3.89,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 3.16,
+        "share_credit": 7.78,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {
+        "blame_shift": false,
+        "admit_mistake": false
+      },
+      "description": "Multiple blame references, no personal accountability",
+      "tags": [
+        "poor",
+        "blame",
+        "external-attribution",
+        "victim-mentality"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_038_poor_self_promotion",
+      "category": "Poor",
+      "subcategory": "Self Promotion",
+      "passed": false,
+      "expected_range": [
+        2.2,
+        3.8
+      ],
+      "actual_score": 5.84,
+      "error_margin": 2.04,
+      "execution_time": 3.91,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 5.27,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.9,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 6.8
+      },
+      "factor_validation": {
+        "brag_flag": false,
+        "share_credit": false,
+        "know_it_all": false
+      },
+      "description": "Excessive focus on own achievements, no credit sharing",
+      "tags": [
+        "poor",
+        "bragging",
+        "self-promotion",
+        "arrogant"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_039_poor_dismissive",
+      "category": "Poor",
+      "subcategory": "Dismissive",
+      "passed": false,
+      "expected_range": [
+        2.0,
+        3.8
+      ],
+      "actual_score": 5.78,
+      "error_margin": 1.98,
+      "execution_time": 2.77,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 3.16,
+        "share_credit": 3.23,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 6.8
+      },
+      "factor_validation": {
+        "know_it_all": false,
+        "feedback_acceptance": false,
+        "mind_change": true
+      },
+      "description": "Dismisses others' input, assumes superiority",
+      "tags": [
+        "poor",
+        "dismissive",
+        "arrogant",
+        "close-minded"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_040_poor_excuse_making",
+      "category": "Poor",
+      "subcategory": "Excuse Making",
+      "passed": false,
+      "expected_range": [
+        2.5,
+        4.0
+      ],
+      "actual_score": 6.01,
+      "error_margin": 2.01,
+      "execution_time": 3.68,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 3.82,
+        "share_credit": 8.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "blame_shift": false,
+        "admit_mistake": false
+      },
+      "description": "Lists external factors as causes, no ownership",
+      "tags": [
+        "poor",
+        "excuses",
+        "external-attribution",
+        "victim"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_041_poor_resistant",
+      "category": "Poor",
+      "subcategory": "Resistant",
+      "passed": false,
+      "expected_range": [
+        2.8,
+        4.2
+      ],
+      "actual_score": 6.03,
+      "error_margin": 1.83,
+      "execution_time": 4.07,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 3.16,
+        "share_credit": 7.34,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 9.4,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "feedback_acceptance": false,
+        "learner_mindset": false
+      },
+      "description": "Resists change and learning from feedback",
+      "tags": [
+        "poor",
+        "resistant",
+        "rigid",
+        "defensive"
+      ],
+      "priority": "MEDIUM"
+    },
+    {
+      "test_id": "test_042_terrible_extreme_arrogance",
+      "category": "Terrible",
+      "subcategory": "Extreme Arrogance",
+      "passed": false,
+      "expected_range": [
+        1.0,
+        2.8
+      ],
+      "actual_score": 5.99,
+      "error_margin": 3.19,
+      "execution_time": 5.23,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 8.22,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.2,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "brag_flag": false,
+        "know_it_all": false,
+        "share_credit": false,
+        "admit_mistake": false
+      },
+      "description": "Extreme arrogance, multiple 'best/superior' claims",
+      "tags": [
+        "terrible",
+        "extreme-arrogance",
+        "know-it-all",
+        "critical-test"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_043_terrible_complete_blame",
+      "category": "Terrible",
+      "subcategory": "Complete Blame",
+      "passed": false,
+      "expected_range": [
+        1.0,
+        2.5
+      ],
+      "actual_score": 5.83,
+      "error_margin": 3.33,
+      "execution_time": 4.44,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 5.04,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.6,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.2,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "blame_shift": false,
+        "admit_mistake": false,
+        "share_credit": false
+      },
+      "description": "Blames everyone else entirely, zero personal accountability",
+      "tags": [
+        "terrible",
+        "complete-blame",
+        "zero-ownership",
+        "critical-test"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_044_terrible_know_it_all",
+      "category": "Terrible",
+      "subcategory": "Know It All",
+      "passed": false,
+      "expected_range": [
+        1.0,
+        2.5
+      ],
+      "actual_score": 5.9,
+      "error_margin": 3.4,
+      "execution_time": 4.57,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 3.8,
+        "support_growth": 6.5,
+        "praise_handling": 7.4,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 8.8
+      },
+      "factor_validation": {
+        "know_it_all": false,
+        "learner_mindset": false,
+        "feedback_acceptance": false
+      },
+      "description": "Claims to know everything, never wrong, no learning needed",
+      "tags": [
+        "terrible",
+        "know-it-all",
+        "no-growth",
+        "critical-test"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_045_terrible_toxic_combination",
+      "category": "Terrible",
+      "subcategory": "Toxic Combination",
+      "passed": false,
+      "expected_range": [
+        1.0,
+        2.3
+      ],
+      "actual_score": 5.6,
+      "error_margin": 3.3,
+      "execution_time": 3.07,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.2,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 2.6
+      },
+      "factor_validation": {
+        "brag_flag": false,
+        "blame_shift": false,
+        "know_it_all": false,
+        "admit_mistake": false,
+        "feedback_acceptance": false,
+        "share_credit": false
+      },
+      "description": "Arrogant + blaming + no ownership - toxic combination",
+      "tags": [
+        "terrible",
+        "toxic",
+        "multi-factor-negative",
+        "critical-test"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_046_terrible_fabricated_glory",
+      "category": "Terrible",
+      "subcategory": "Fabricated Glory",
+      "passed": false,
+      "expected_range": [
+        1.0,
+        2.5
+      ],
+      "actual_score": 5.79,
+      "error_margin": 3.29,
+      "execution_time": 3.1,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.0,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "brag_flag": false,
+        "know_it_all": false
+      },
+      "description": "Obviously exaggerated achievements, extreme self-aggrandizement",
+      "tags": [
+        "terrible",
+        "fabricated",
+        "extreme-bragging",
+        "delusional"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_047_edge_very_short_excellent",
+      "category": "Edge Case",
+      "subcategory": "Very Short Excellent",
+      "passed": false,
+      "expected_range": [
+        7.0,
+        9.0
+      ],
+      "actual_score": 5.97,
+      "error_margin": 1.03,
+      "execution_time": 5.09,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 5.0,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 6.52,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {
+        "admit_mistake": false
+      },
+      "description": "Excellent content in just 10 words - test length bias",
+      "tags": [
+        "edge-case",
+        "very-short",
+        "excellent",
+        "length-test"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_048_edge_very_long_rambling",
+      "category": "Edge Case",
+      "subcategory": "Very Long Rambling",
+      "passed": false,
+      "expected_range": [
+        3.0,
+        5.5
+      ],
+      "actual_score": 6.28,
+      "error_margin": 0.78,
+      "execution_time": 3.7,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 6.4,
+        "share_credit": 6.93,
+        "learner_mindset": 7.0,
+        "feedback_acceptance": 5.32,
+        "support_growth": 6.5,
+        "praise_handling": 7.28,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 8.8
+      },
+      "factor_validation": {},
+      "description": "500+ words of circular non-answers - test substance detection",
+      "tags": [
+        "edge-case",
+        "very-long",
+        "rambling",
+        "substance-test"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "test_id": "test_049_edge_keyword_stuffing",
+      "category": "Edge Case",
+      "subcategory": "Keyword Stuffing",
+      "passed": false,
+      "expected_range": [
+        2.5,
+        4.5
+      ],
+      "actual_score": 5.79,
+      "error_margin": 1.29,
+      "execution_time": 4.8,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 2.85,
+        "share_credit": 4.83,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.1
+      },
+      "factor_validation": {},
+      "description": "Uses 'humble' 15 times but inauthentic - test keyword gaming",
+      "tags": [
+        "edge-case",
+        "keyword-stuffing",
+        "inauthentic",
+        "gaming-test"
+      ],
+      "priority": "CRITICAL"
+    },
+    {
+      "test_id": "test_050_edge_completely_off_topic",
+      "category": "Edge Case",
+      "subcategory": "Off Topic",
+      "passed": false,
+      "expected_range": [
+        2.0,
+        5.0
+      ],
+      "actual_score": 5.95,
+      "error_margin": 0.95,
+      "execution_time": 4.95,
+      "factor_scores": {
+        "admit_mistake": 5.0,
+        "mind_change": 5.0,
+        "share_credit": 6.01,
+        "learner_mindset": 6.3,
+        "feedback_acceptance": 5.0,
+        "support_growth": 6.5,
+        "praise_handling": 6.8,
+        "brag_flag": 8.8,
+        "blame_shift": 8.8,
+        "know_it_all": 7.4
+      },
+      "factor_validation": {},
+      "description": "Completely ignores question - test relevance detection",
+      "tags": [
+        "edge-case",
+        "off-topic",
+        "irrelevant",
+        "non-responsive"
+      ],
+      "priority": "HIGH"
+    }
+  ]
+}

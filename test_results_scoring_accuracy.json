@@ -1,0 +1,1058 @@
+[
+  {
+    "answer_type": "excellent_admit_mistake",
+    "humility_score": 9.13,
+    "expected_range": [
+      5.4,
+      10.0
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 7.520000000000001,
+        "confidence": 0.7320000000000001,
+        "evidence": [
+          {
+            "text": "I made a significant error in our Q3 budget projections.",
+            "start": 11,
+            "end": 67
+          },
+          {
+            "text": "I took full responsibility for the oversight.",
+            "start": 251,
+            "end": 296
+          },
+          {
+            "text": "I worked overtime to create revised projections and implemented a new checklist\n        to prevent similar m",
+            "start": 316,
+            "end": 424
+          },
+          {
+            "text": "This experience taught me the importance of peer review and\n        seeking input before finalizing critical do",
+            "start": 526,
+            "end": 637
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 6.842857142857143,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "I took full responsibility for the oversight.",
+            "start": 251,
+            "end": 296
+          },
+          {
+            "text": "This experience taught me the importance of peer review and\n        seeking input before finalizing critical do",
+            "start": 526,
+            "end": 637
+          },
+          {
+            "text": "I also enrolled in an advanced Excel course to improve my\n        financial modeling",
+            "start": 433,
+            "end": 517
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.68,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "text": "the team",
+            "start": 241,
+            "end": 249
+          }
+        ]
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.82,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": [
+          {
+            "text": "taught me",
+            "start": 542,
+            "end": 551
+          }
+        ]
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      }
+    },
+    "transcript_length": 634,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "good_feedback_acceptance",
+    "humility_score": 7.61,
+    "expected_range": [
+      4.6,
+      8.0
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 7.160000000000001,
+        "confidence": 0.7320000000000001,
+        "evidence": [
+          {
+            "text": "I realized she was right.",
+            "start": 220,
+            "end": 245
+          },
+          {
+            "text": "I started using more visuals\n        and simplified my l",
+            "start": 246,
+            "end": 302
+          },
+          {
+            "text": "The feedback definitely helped me communicate better,",
+            "start": 311,
+            "end": 364
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 6.842857142857143,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "At first, I felt a bit defensive because I put a lot of work into being thorough.",
+            "start": 101,
+            "end": 182
+          },
+          {
+            "text": "But after thinking about it, I realized she was right.",
+            "start": 191,
+            "end": 245
+          },
+          {
+            "text": "I started using more visuals\n        and simplified my l",
+            "start": 246,
+            "end": 302
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.43,
+        "confidence": 1.0,
+        "evidence": []
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "text": "definitely",
+            "start": 324,
+            "end": 334
+          }
+        ]
+      }
+    },
+    "transcript_length": 419,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "moderate_team_collaboration",
+    "humility_score": 7.45,
+    "expected_range": [
+      4.0,
+      7.5
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 5.000000000000001,
+        "confidence": 0.4960000000000001,
+        "evidence": [
+          {
+            "text": "We had some challenges in the team project.",
+            "start": 11,
+            "end": 54
+          },
+          {
+            "text": "There were disagreements about the approach.",
+            "start": 55,
+            "end": 99
+          },
+          {
+            "text": "I tried to find a middle ground. Sometimes it worked, sometimes it didn't.",
+            "start": 108,
+            "end": 182
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 5.566666666666667,
+        "confidence": 0.5093333333333334,
+        "evidence": [
+          {
+            "text": "I tried to find a middle ground. Sometimes it worked, sometimes it didn't.",
+            "start": 108,
+            "end": 182
+          },
+          {
+            "text": "I think everyone contributed something to the final result.",
+            "start": 273,
+            "end": 332
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 4.08,
+        "confidence": 0.75,
+        "evidence": [
+          {
+            "text": "the team",
+            "start": 37,
+            "end": 45
+          }
+        ]
+      },
+      "learner_mindset": {
+        "score": 5.98,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "text": "I think",
+            "start": 273,
+            "end": 280
+          }
+        ]
+      }
+    },
+    "transcript_length": 321,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "poor_blame_shifting",
+    "humility_score": 3.24,
+    "expected_range": [
+      1.0,
+      4.0
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 2.6,
+        "confidence": 0.78,
+        "evidence": [
+          {
+            "text": "The project failed because the requirements kept changing.",
+            "start": 11,
+            "end": 69
+          },
+          {
+            "text": "Marketing didn't give us\n        clear specifi",
+            "start": 70,
+            "end": 116
+          },
+          {
+            "text": "I did my part correctly, but I can't control what others do.",
+            "start": 382,
+            "end": 442
+          },
+          {
+            "text": "If they had",
+            "start": 247,
+            "end": 258
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 3.1571428571428575,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "The project failed because the requirements kept changing.",
+            "start": 11,
+            "end": 69
+          },
+          {
+            "text": "I did my part correctly, but I can't control what others do.",
+            "start": 382,
+            "end": 442
+          },
+          {
+            "text": "If they had listened to my warnings,\n        we wouldn't have had these p",
+            "start": 247,
+            "end": 320
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.86,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 7.28,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "text": "the requirements kept changin",
+            "start": 38,
+            "end": 67
+          },
+          {
+            "text": "Marketing didn't",
+            "start": 70,
+            "end": 86
+          },
+          {
+            "text": "developers didn't",
+            "start": 135,
+            "end": 152
+          },
+          {
+            "text": "Management didn't",
+            "start": 202,
+            "end": 219
+          },
+          {
+            "text": "The other developers didn't",
+            "start": 125,
+            "end": 152
+          },
+          {
+            "text": "If they had listened",
+            "start": 247,
+            "end": 267
+          },
+          {
+            "text": "didn't allocate enough resources",
+            "start": 213,
+            "end": 245
+          },
+          {
+            "text": "requirements kept changing",
+            "start": 42,
+            "end": 68
+          },
+          {
+            "text": "timeline was unrealistic",
+            "start": 333,
+            "end": 357
+          },
+          {
+            "text": "I did my part correctly",
+            "start": 382,
+            "end": 405
+          }
+        ]
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      }
+    },
+    "transcript_length": 431,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "irrelevant_off_topic",
+    "humility_score": 4.59,
+    "expected_range": [
+      2.0,
+      5.0
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 1.3230769230769233,
+        "confidence": 0.8147692307692308,
+        "evidence": [
+          {
+            "text": "I really enjoy working with computers.",
+            "start": 11,
+            "end": 49
+          },
+          {
+            "text": "Technology is fascinating.",
+            "start": 50,
+            "end": 76
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 3.1571428571428575,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "I really enjoy working with computers. Technology is fascinating.",
+            "start": 11,
+            "end": 76
+          },
+          {
+            "text": "My favorite programming language is Python because it's versatile.",
+            "start": 213,
+            "end": 279
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.91,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      }
+    },
+    "transcript_length": 268,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "arrogant_know_it_all",
+    "humility_score": 4.0,
+    "expected_range": [
+      1.0,
+      3.3
+    ],
+    "in_range": false,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 1.7600000000000002,
+        "confidence": 0.7320000000000001,
+        "evidence": [
+          {
+            "text": "I'm probably the most knowledgeable person on the team when it comes to system architecture.",
+            "start": 11,
+            "end": 103
+          },
+          {
+            "text": "I've never encountered a problem I couldn't solve.",
+            "start": 112,
+            "end": 162
+          },
+          {
+            "text": "I don't really need training or feedback since I stay ahead of industry trends naturally.",
+            "start": 299,
+            "end": 388
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 2.8500000000000005,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "I'm probably the most knowledgeable person on the team when it comes to system architecture.",
+            "start": 11,
+            "end": 103
+          },
+          {
+            "text": "I've never encountered a problem I couldn't solve. My solutions are always optimal.",
+            "start": 112,
+            "end": 195
+          },
+          {
+            "text": "I don't really need training or feedback since I stay ahead of industry trends naturally.",
+            "start": 299,
+            "end": 388
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.45,
+        "confidence": 0.9,
+        "evidence": [
+          {
+            "text": "the team",
+            "start": 57,
+            "end": 65
+          }
+        ]
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "text": "probably",
+            "start": 15,
+            "end": 23
+          }
+        ]
+      }
+    },
+    "transcript_length": 456,
+    "status": "\u274c FAIL"
+  },
+  {
+    "answer_type": "defensive_feedback_rejection",
+    "humility_score": 3.15,
+    "expected_range": [
+      1.5,
+      4.9
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 2.8400000000000003,
+        "confidence": 0.7320000000000001,
+        "evidence": [
+          {
+            "text": "The feedback I received was unfair and based on incomplete information.",
+            "start": 11,
+            "end": 82
+          },
+          {
+            "text": "They don't understand the complexity of what I'm dealing with.",
+            "start": 91,
+            "end": 153
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 3.1571428571428575,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "The feedback I received was unfair and based on incomplete information.",
+            "start": 11,
+            "end": 82
+          },
+          {
+            "text": "They don't understand the complexity of what I'm dealing with.",
+            "start": 91,
+            "end": 153
+          },
+          {
+            "text": "If anything, others should adapt to my methods since\n        they're proven",
+            "start": 301,
+            "end": 377
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.86,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      }
+    },
+    "transcript_length": 423,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "growth_minded_learning_focus",
+    "humility_score": 8.06,
+    "expected_range": [
+      7.0,
+      9.5
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 7.133913043478261,
+        "confidence": 0.6912173913043478,
+        "evidence": [
+          {
+            "text": "I realized I had significant gaps in data analysis.",
+            "start": 37,
+            "end": 88
+          },
+          {
+            "text": "I actively sought feedback from our data team and enrolled in online courses.",
+            "start": 97,
+            "end": 174
+          },
+          {
+            "text": "I maintain a learning journal where I document\n        my mistakes and lessons",
+            "start": 222,
+            "end": 301
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 6.842857142857143,
+        "confidence": 0.6531428571428572,
+        "evidence": [
+          {
+            "text": "When I started this role, I realized I had significant gaps in data analysis.",
+            "start": 11,
+            "end": 88
+          },
+          {
+            "text": "I actively sought feedback from our data team and enrolled in online courses.",
+            "start": 97,
+            "end": 174
+          },
+          {
+            "text": "I see every challenge as an opportunity to grow.",
+            "start": 399,
+            "end": 447
+          },
+          {
+            "text": "Recently, I've been pairing with senior developers to learn their problem-solving approaches.",
+            "start": 456,
+            "end": 549
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.45,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "learner_mindset": {
+        "score": 7.35,
+        "confidence": 0.9,
+        "evidence": [
+          {
+            "text": "opportunity to grow",
+            "start": 427,
+            "end": 446
+          },
+          {
+            "text": "sought feedback",
+            "start": 108,
+            "end": 123
+          }
+        ]
+      },
+      "feedback_acceptance": {
+        "score": 7.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 7.28,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      }
+    },
+    "transcript_length": 538,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "balanced_realistic",
+    "humility_score": 8.29,
+    "expected_range": [
+      4.9,
+      8.5
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 5.68,
+        "confidence": 0.572,
+        "evidence": [
+          {
+            "text": "I underestimated the testing phase duration.",
+            "start": 131,
+            "end": 175
+          },
+          {
+            "text": "There were some communication gaps initially, but we improved our daily standups to address this.",
+            "start": 299,
+            "end": 396
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 6.184615384615385,
+        "confidence": 0.5798461538461538,
+        "evidence": [
+          {
+            "text": "I learned a lot from my colleague Sarah about API design.",
+            "start": 233,
+            "end": 290
+          },
+          {
+            "text": "There were some communication gaps initially, but we improved our daily standups to address this.",
+            "start": 299,
+            "end": 396
+          },
+          {
+            "text": "Overall, I'm satisfied with the outcome, though there's room for improvement in our process.",
+            "start": 405,
+            "end": 497
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 4.13,
+        "confidence": 0.65,
+        "evidence": [
+          {
+            "text": "The team",
+            "start": 176,
+            "end": 184
+          }
+        ]
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.82,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.75,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 6.8,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": []
+      }
+    },
+    "transcript_length": 486,
+    "status": "\u2705 PASS"
+  },
+  {
+    "answer_type": "evasive_non_committal",
+    "humility_score": 5.74,
+    "expected_range": [
+      2.5,
+      6.6
+    ],
+    "in_range": true,
+    "factor_scores": {
+      "admit_mistake": {
+        "score": 3.217777777777778,
+        "confidence": 0.6846666666666668,
+        "evidence": [
+          {
+            "text": "It's hard to say exactly what happened. There were various factors involved.",
+            "start": 11,
+            "end": 87
+          },
+          {
+            "text": "Different people had different perspectives.",
+            "start": 96,
+            "end": 140
+          },
+          {
+            "text": "The situation was complex with no clear answers.",
+            "start": 221,
+            "end": 269
+          },
+          {
+            "text": "the circumstances",
+            "start": 305,
+            "end": 322
+          }
+        ]
+      },
+      "mind_change": {
+        "score": 5.000000000000002,
+        "confidence": 0.44236363636363646,
+        "evidence": [
+          {
+            "text": "It depends on how you look at it. The situation was complex with no clear answers.",
+            "start": 187,
+            "end": 269
+          },
+          {
+            "text": "We did what we could under the circumstances.",
+            "start": 278,
+            "end": 323
+          }
+        ]
+      },
+      "share_credit": {
+        "score": 3.86,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "learner_mindset": {
+        "score": 6.3,
+        "confidence": 0.8,
+        "evidence": []
+      },
+      "feedback_acceptance": {
+        "score": 6.5,
+        "confidence": 0.85,
+        "evidence": []
+      },
+      "support_growth": {
+        "score": 4.4,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "praise_handling": {
+        "score": 7.28,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "brag_flag": {
+        "score": 1.5,
+        "confidence": 0.9,
+        "evidence": []
+      },
+      "blame_shift": {
+        "score": 2.5,
+        "confidence": 0.7,
+        "evidence": []
+      },
+      "know_it_all": {
+        "score": 7.5,
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "text": "could",
+            "start": 293,
+            "end": 298
+          }
+        ]
+      }
+    },
+    "transcript_length": 340,
+    "status": "\u2705 PASS"
+  }
+]

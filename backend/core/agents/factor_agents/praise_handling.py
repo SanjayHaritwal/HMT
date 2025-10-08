@@ -114,8 +114,8 @@ class PraiseHandlingAgent(LLMAgent):
             "llm_weight": 0.6,
             "rule_weight": 0.4,
             "min_confidence": 0.3,
-            "model": "openai/gpt-4o-mini",
-            "temperature": 0.3,
+            "model": "openai/gpt-5-mini",
+            "temperature": 0.0,
         }
 
         # Merge with provided config
@@ -152,8 +152,8 @@ class PraiseHandlingAgent(LLMAgent):
                 counts[category] = count
         return counts
 
-    def _extract_evidence_spans(self, text: str, max_spans: int = 10) -> List[str]:
-        """Extract evidence spans showing praise handling behavior."""
+    def _extract_pattern_based_evidence(self, text: str, max_spans: int = 10) -> List[str]:
+        """Extract evidence spans using pattern matching for rule-based analysis."""
         evidence = []
 
         # Collect all patterns
@@ -265,8 +265,8 @@ class PraiseHandlingAgent(LLMAgent):
         if praise_contexts:
             metadata['praise_contexts'] = praise_contexts
 
-        # Extract evidence spans
-        evidence = self._extract_evidence_spans(text)
+        # Extract evidence spans using pattern matching
+        evidence = self._extract_pattern_based_evidence(text)
         if evidence:
             metadata['evidence_spans'] = evidence
 

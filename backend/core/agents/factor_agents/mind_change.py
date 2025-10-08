@@ -152,8 +152,8 @@ class MindChangeAgent(LLMAgent):
             "evolution_boost": 3.0,  # Points per evolution pattern
             "rigidity_penalty": 1.5,  # Points per rigidity pattern
             "min_confidence": 0.3,
-            "model": "openai/gpt-4o-mini",  # OpenRouter format
-            "temperature": 0.3,
+            "model": "openai/gpt-5-mini",  # OpenRouter format
+            "temperature": 0.0,
         }
 
         # Merge with provided config
@@ -678,7 +678,7 @@ class MindChangeAgent(LLMAgent):
         transcript_text: str
     ) -> FactorScore:
         """
-        Merge LLM, rule-based, and evolution analyses.
+        Merge LLM, rule-based, and evolution analyses using DYNAMIC confidence-based weighting.
 
         Args:
             llm_score: Score from LLM analysis
@@ -689,9 +689,26 @@ class MindChangeAgent(LLMAgent):
         Returns:
             Merged FactorScore
         """
-        llm_weight = self.config.get("llm_weight", 0.5)
-        rule_weight = self.config.get("rule_weight", 0.3)
-        evolution_weight = self.config.get("evolution_weight", 0.2)
+        # Get base weights from config
+        base_llm_weight = self.config.get("llm_weight", 0.5)
+        base_rule_weight = self.config.get("rule_weight", 0.3)
+        base_evolution_weight = self.config.get("evolution_weight", 0.2)
+
+        # Calculate DYNAMIC weights based on confidence
+        total_conf = llm_score.confidence + rule_score.confidence + evolution_score.confidence
+        if total_conf > 0.1:
+            conf_llm_weight = llm_score.confidence / total_conf
+            conf_rule_weight = rule_score.confidence / total_conf
+            conf_evo_weight = evolution_score.confidence / total_conf
+
+            # Blend base and confidence weights (80% confidence-based, 20% base)
+            llm_weight = 0.8 * conf_llm_weight + 0.2 * base_llm_weight
+            rule_weight = 0.8 * conf_rule_weight + 0.2 * base_rule_weight
+            evolution_weight = 0.8 * conf_evo_weight + 0.2 * base_evolution_weight
+        else:
+            llm_weight = base_llm_weight
+            rule_weight = base_rule_weight
+            evolution_weight = base_evolution_weight
 
         # Weighted average for score
         merged_score = (
@@ -707,14 +724,11 @@ class MindChangeAgent(LLMAgent):
             (evolution_score.confidence * evolution_weight)
         )
 
-        # Merge justifications
-        merged_justification = (
-            f"LLM: {llm_score.justification[:60]}; "
-            f"Rules: {rule_score.justification[:60]}; "
-            f"Evolution: {evolution_score.justification[:60]}"
-        )
-        if len(merged_justification) > 200:
-            merged_justification = merged_justification[:197] + "..."
+        # Merge justifications - ensure total length < 500
+        llm_part = llm_score.justification[:150] if llm_score else "No LLM"
+        rule_part = rule_score.justification[:150] if rule_score else "No rules"
+        evo_part = evolution_score.justification[:150] if evolution_score else "No evolution"
+        merged_justification = f"LLM: {llm_part}; Rules: {rule_part}; Evolution: {evo_part}"[:490]
 
         # Merge evidence spans
         combined_evidence = (

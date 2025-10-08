@@ -73,18 +73,20 @@ class LLMAgent(BaseAgent):
 
         # Initialize or use provided LLM client
         if llm_client is None:
-            model = self.config.get("model", "gpt-4o-mini")
-            temperature = self.config.get("temperature", 0.3)
-            max_tokens = self.config.get("max_tokens", 2000)
-            timeout = self.config.get("timeout", 30)
+            model = self.config.get("model", "openai/gpt-5-mini")
+            fallback_model = self.config.get("fallback_model", "openai/gpt-5-mini")
+            temperature = self.config.get("temperature", 0.4)  # Increased from 0.3 to 0.4 for more variance
+            max_tokens = self.config.get("max_tokens", 1500)  # Increased for detailed analysis
+            timeout = self.config.get("timeout", 45)  # Increased for longer responses
 
             self.llm_client = LLMClient(
                 model=model,
+                fallback_model=fallback_model,
                 temperature=temperature,
                 max_tokens=max_tokens,
                 timeout=timeout
             )
-            self.logger.info(f"Created LLM client with model={model}")
+            self.logger.info(f"Created LLM client with model={model}, fallback={fallback_model}")
         else:
             self.llm_client = llm_client
             self.logger.info("Using provided LLM client")
@@ -209,7 +211,7 @@ class LLMAgent(BaseAgent):
                     )
 
                 except Exception as e:
-                    self.logger.error(f"Failed to analyze {factor.value}: {e}")
+                    self.logger.error(f"Failed to analyze {factor.value}: {e}", exc_info=True)
                     # Continue with other factors
                     continue
 
@@ -261,11 +263,15 @@ class LLMAgent(BaseAgent):
             question_context=question_context
         )
 
-        self.logger.debug(
-            f"Calling LLM for {factor.value} - "
-            f"system_prompt={len(system_prompt)} chars, "
-            f"user_prompt={len(user_prompt)} chars"
-        )
+        # COMPREHENSIVE LOGGING - Log everything for debugging
+        self.logger.info("=" * 80)
+        self.logger.info(f"ANALYZING FACTOR: {factor.value}")
+        self.logger.info(f"Transcript length: {len(transcript_text)} chars")
+        self.logger.info(f"Transcript first 200 chars: {transcript_text[:200]}...")
+        self.logger.info(f"Question: {question_text}")
+        self.logger.info(f"System prompt length: {len(system_prompt)} chars")
+        self.logger.info(f"User prompt length: {len(user_prompt)} chars")
+        self.logger.debug(f"Full user prompt:\n{user_prompt[:500]}...")
 
         # Call LLM with JSON response format
         try:
@@ -274,12 +280,24 @@ class LLMAgent(BaseAgent):
                 user_prompt=user_prompt
             )
 
+            # Log raw LLM response
+            self.logger.info(f"LLM raw response: {response_json}")
+
             # Parse response into FactorScore
             factor_score = self._parse_llm_response(
                 response_json=response_json,
                 factor=factor,
                 transcript_text=transcript_text
             )
+
+            # Log parsed results
+            self.logger.info(f"LLM parsed score: {factor_score.score}")
+            self.logger.info(f"LLM confidence: {factor_score.confidence}")
+            self.logger.info(f"LLM justification: {factor_score.justification}")
+            self.logger.info(f"LLM evidence count: {len(factor_score.evidence_spans)}")
+            if factor_score.evidence_spans:
+                self.logger.info(f"LLM evidence samples: {[e.text for e in factor_score.evidence_spans[:3]]}")
+            self.logger.info("=" * 80)
 
             return factor_score
 

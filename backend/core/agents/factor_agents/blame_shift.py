@@ -114,7 +114,7 @@ class BlameShiftAgent(LLMAgent):
             agent_id="blame_shift_agent",
             factors=[FactorName.BLAME_SHIFT],
             config={
-                "model": "gpt-4o-mini",
+                "model": "gpt-5-mini",
                 "temperature": 0.3,
                 "max_tokens": 2000
             }

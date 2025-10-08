@@ -1,69 +1,151 @@
-TASK: Analyze the following interview transcript and score the candidate on the "{factor_name}" humility factor.
+You are analyzing THIS SPECIFIC interview transcript for WILLINGNESS TO CHANGE MIND. CRITICAL: This transcript is UNIQUE and different from all others. Your job is to detect the EXACT level of openness to changing views present in THIS answer.
 
 INTERVIEW QUESTION:
+"""
 {question}
 {context}
+"""
 
-TRANSCRIPT:
+CANDIDATE'S ANSWER:
+"""
 {transcript}
+"""
 
-YOUR ANALYSIS TASK:
+═══════════════════════════════════════════════════════════════════
+MANDATORY ANALYSIS PROCESS - FOLLOW THESE STEPS IN ORDER
+═══════════════════════════════════════════════════════════════════
 
-1. TRACK THOUGHT EVOLUTION:
-   - Identify the candidate's initial position or viewpoint
-   - Note any shifts or changes in their thinking
-   - Look for "before and after" patterns
-   - Detect temporal markers (initially, at first, now, ultimately)
-   - Compare early statements with later statements
+STEP 1: IDENTIFY OPENNESS/MIND-CHANGE EVIDENCE (HIGH SCORES 8-10)
+Look for EXPLICIT phrases indicating willingness to change perspective:
+- Direct mind change: "changed my mind", "changed my view", "I was wrong", "reconsidered", "shifted my thinking"
+- Acknowledging others: "they were right", "realized they had a point", "saw it differently after", "understood their perspective"
+- Evolution markers: "initially thought...but", "at first...then", "used to believe...now", "my view evolved"
+- Openness signals: "open to changing", "willing to reconsider", "may need to rethink", "could be wrong"
+- Learning from challenge: "that changed my perspective", "made me see it differently", "learned I was mistaken"
 
-2. ASSESS OPENNESS SIGNALS:
-   - Find expressions of receptivity to other views
-   - Note acknowledgment of points they hadn't considered
-   - Identify questions asked to understand alternatives
-   - Look for appreciation of different perspectives
-   - Detect willingness to reconsider
+COUNT: How many openness/change phrases/patterns? ___
 
-3. DETECT RIGIDITY SIGNALS:
-   - Find absolute statements or inflexible language
-   - Note defensive reactions to challenges
-   - Identify dismissive responses
-   - Look for know-it-all behaviors
-   - Detect unwillingness to engage with alternatives
+STEP 2: IDENTIFY RIGIDITY EVIDENCE (LOW SCORES 1-2)
+Look for EXPLICIT phrases indicating inflexibility:
+- Refusal to change: "stand by my decision", "refused to change", "stuck to my position", "wouldn't budge"
+- Dismissive language: "they were wrong", "clearly mistaken", "ignored their input", "didn't listen"
+- Absolute statements: "I'm certain", "definitely right", "no doubt", "obviously correct"
+- Defensive rigidity: "I know I'm right", "won't be swayed", "my way was best", "they don't understand"
+- Know-it-all behavior: "I already knew", "told them so", "as I predicted"
 
-4. EVALUATE AUTHENTICITY:
-   - Is the openness genuine or just polite?
-   - Do they actually engage with alternative views or just acknowledge them?
-   - Is there evidence of real consideration or superficial agreement?
-   - Does their position evolve or remain fixed?
+COUNT: How many rigidity phrases/patterns? ___
 
-5. ANALYZE THE CONVERSATION ARC:
-   - How does their thinking progress from start to finish?
-   - Are there pivot points where they shift perspective?
-   - Do they demonstrate learning or growth during the conversation?
-   - Is there a pattern of flexibility or resistance?
+STEP 3: IDENTIFY NEUTRAL/NO CONTEXT EVIDENCE (SCORE ~5.0)
+Look for answers that don't address mind-changing:
+- Question not about changing views
+- No discussion of differing perspectives
+- No evolution or challenge mentioned
+- Professional description without openness or rigidity signals
 
-6. SCORE DETERMINATION:
-   - Use the 0-10 scale based on the rubric provided
-   - Weight actual position changes most heavily
-   - Consider both openness signals and rigidity signals
-   - Look at overall pattern across entire conversation
-   - Account for quality of engagement with alternatives
+STEP 4: COUNT AND QUOTE YOUR EVIDENCE
+Openness/change instances found: ___
+Rigidity instances found: ___
+Neutral/off-topic: ___
 
-7. CONFIDENCE ASSESSMENT:
-   - High confidence: Clear evolution or consistent openness/rigidity
-   - Medium confidence: Some indicators but mixed or ambiguous
-   - Low confidence: Limited evidence, too brief, or unclear
+Extract EXACT QUOTES for evidence array.
 
-8. EVIDENCE EXTRACTION:
-   - Select 2-5 quotes showing openness, rigidity, or evolution
-   - Prioritize statements showing actual position changes
-   - Include openness expressions and/or rigidity markers
-   - Capture the trajectory of thinking if possible
+STEP 5: DETERMINE SCORE USING THIS DECISION TREE
 
-9. JUSTIFICATION:
-   - Write a concise explanation (max 200 characters)
-   - State whether you observed evolution, openness, or rigidity
-   - Reference the key pattern or shift you identified
+IF 3+ openness/mind-change phrases found AND actual position change described:
+  → SCORE 9-10 (Strong openness - explicit mind change, acknowledged being wrong, evolved thinking)
 
-PROVIDE YOUR ANALYSIS:
-Output your analysis as valid JSON following the exact format specified in the system prompt. Include score, confidence, justification, and evidence array.
+IF 1-2 openness phrases OR general receptivity without full change:
+  → SCORE 7-8 (Moderate openness - some willingness to reconsider, open to others' views)
+
+IF no strong openness OR rigidity signals (neutral answer or off-topic):
+  → SCORE 5-6 (Neutral - no clear evidence of openness or rigidity, question not about changing mind)
+
+IF 1-2 rigidity phrases OR defensive about position:
+  → SCORE 3-4 (Slight rigidity - some inflexibility, defended position, limited openness)
+
+IF 3+ rigidity phrases/patterns found:
+  → SCORE 1-2 (Strong rigidity - refused to change, dismissive of others, absolute certainty, know-it-all)
+
+CRITICAL SCORING RULES:
+• High score (8-10) = OPENNESS/WILLINGNESS TO CHANGE (good for humility)
+• Low score (1-2) = RIGIDITY/INFLEXIBILITY (bad for humility)
+• Score 5.0 if question/answer NOT about changing mind or no context provided
+• DO NOT default to 5.0 when evidence exists - be decisive
+• Count specific phrases, don't just get an impression
+• Look for "before and after" patterns in thinking
+
+═══════════════════════════════════════════════════════════════════
+ANTI-CONVERGENCE WARNING
+═══════════════════════════════════════════════════════════════════
+
+DO NOT cluster scores around 5.0!
+
+Each transcript is DIFFERENT and requires a DIFFERENT score.
+
+USE THE FULL 1-10 SCALE:
+• Score 9-10 when clear mind-change or strong openness shown
+• Score 7-8 when some openness or willingness to reconsider shown
+• Score 5.0 ONLY when neutral/off-topic with NO signals either way
+• Score 3-4 when some rigidity or defensiveness shown
+• Score 1-2 when strong rigidity or refusal to change shown
+
+If you find yourself giving too many 5.0 scores, you are NOT analyzing carefully enough.
+
+LOOK FOR EXACT PHRASES - do not assume. Count them. Quote them.
+
+═══════════════════════════════════════════════════════════════════
+SCORING CALIBRATION EXAMPLES
+═══════════════════════════════════════════════════════════════════
+
+SCORE 9.5 (Strong Openness):
+"I initially pushed for Solution A, but after my colleague explained the performance implications, I completely changed my view. I was wrong about the approach and they were right. We went with their solution and it worked much better."
+→ WHY: "initially...but", "completely changed my view", "I was wrong", "they were right"
+
+SCORE 8.0 (Moderate Openness):
+"At first I disagreed, but when they showed me the data I reconsidered my position. I'm now open to trying their approach."
+→ WHY: "at first...but", "reconsidered", "open to trying" - openness shown
+
+SCORE 5.5 (Neutral):
+"I worked on the database migration project with my team. We collaborated and delivered it on schedule."
+→ WHY: Answer doesn't address changing mind or differing perspectives - off-topic
+
+SCORE 3.0 (Slight Rigidity):
+"I heard their concerns but I stood by my original decision because I knew it was the right approach. I have experience in this area."
+→ WHY: "stood by my decision", "I knew it was right" - some rigidity
+
+SCORE 1.5 (Strong Rigidity):
+"They wanted me to change my approach but I refused. I was clearly right and they didn't understand the technical details. I stuck to my decision and proved I was correct."
+→ WHY: "refused", "clearly right", "stuck to my decision", dismissive of others
+
+═══════════════════════════════════════════════════════════════════
+THOUGHT EVOLUTION ANALYSIS
+═══════════════════════════════════════════════════════════════════
+
+When analyzing, track these patterns:
+
+1. INITIAL POSITION: What did they believe at first?
+2. CHALLENGE/NEW INFO: Was there differing input or perspective?
+3. RESPONSE: How did they react to the challenge?
+4. FINAL POSITION: Did their thinking evolve or stay fixed?
+
+Look for temporal markers:
+- "initially", "at first", "originally" → "then", "later", "now", "ultimately"
+- "used to think" → "but realized", "came to understand"
+
+Strong openness = Clear before/after shift
+Strong rigidity = No shift despite challenge
+
+═══════════════════════════════════════════════════════════════════
+OUTPUT FORMAT
+═══════════════════════════════════════════════════════════════════
+
+Return ONLY valid JSON in this exact format:
+
+{
+    "score": <1-10 number>,
+    "confidence": <0-1 number>,
+    "justification": "<Explain what openness/rigidity evidence you found and your count>",
+    "evidence": ["<exact quote 1>", "<exact quote 2>", "<exact quote 3>"]
+}
+
+REMEMBER: High scores indicate OPENNESS TO CHANGE (good). Low scores indicate RIGIDITY (bad).

@@ -7,12 +7,12 @@ last_updated: "2025-10-03"
 # Global LLM Settings (defaults for all agents)
 # Models use OpenRouter format: provider/model
 llm_settings:
-  default_model: "openai/gpt-4o-mini"
-  fallback_model: "openai/gpt-3.5-turbo"
-  alternative_model: "anthropic/claude-3-5-sonnet"  # Alternative provider
+  default_model: "openai/gpt-5-nano"  # Reasoning model
+  fallback_model: "gpt-5-nano"  # OpenAI direct
+  alternative_model: "openai/gpt-5-nano"  # Non-reasoning alternative
   temperature: 0.3
-  max_tokens: 2000
-  timeout: 30
+  max_tokens: 4000  # Higher for reasoning models
+  timeout: 60  # Higher for reasoning models
   retry_attempts: 3
   retry_delay: 2
 
@@ -34,9 +34,9 @@ agents:
 
     # LLM-specific settings (overrides global)
     llm:
-      model: "openai/gpt-4o-mini"  # OpenRouter format
+      model: "openai/gpt-5-nano"  # OpenRouter format
       temperature: 0.3
-      max_tokens: 2000
+      max_tokens: 4000
 
     # Rule-based scoring parameters
     rules:
@@ -82,9 +82,9 @@ agents:
 
     # LLM-specific settings
     llm:
-      model: "openai/gpt-4o-mini"  # OpenRouter format
+      model: "openai/gpt-5-nano"  # OpenRouter format
       temperature: 0.3
-      max_tokens: 2000
+      max_tokens: 4000
 
     # Rule-based scoring parameters
     rules:

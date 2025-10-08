@@ -115,9 +115,9 @@ class LearnerMindsetAgent(LLMAgent):
             agent_id="learner_mindset_agent",
             factors=[FactorName.LEARNER_MINDSET],
             config={
-                "model": "gpt-4o-mini",
-                "temperature": 0.3,
-                "max_tokens": 2000
+                "model": "openai/gpt-5-mini",
+                "temperature": 0.0,
+                "max_tokens": 1000
             }
         )
 
@@ -251,7 +251,10 @@ class LearnerMindsetAgent(LLMAgent):
         question_text: str
     ) -> FactorScore:
         """
-        Apply rule-based learning orientation detection.
+        AGGRESSIVE rule-based learning orientation detection.
+
+        Returns extreme scores (1-3 or 7-10) when patterns are detected.
+        Only returns 5.0 if truly no patterns found.
 
         Args:
             transcript_text: Full transcript text
@@ -263,51 +266,8 @@ class LearnerMindsetAgent(LLMAgent):
         # Detect learning patterns
         evidence_spans, metadata = self._detect_learning_orientation(transcript_text)
 
-        # Calculate base score
-        score = 5.0  # Start neutral
-
-        # Positive adjustments for growth mindset
-        if metadata.get('learning_actions_count', 0) > 0:
-            score += min(metadata['learning_actions_count'] * 2.0, 4.0)  # Max +4 (high weight)
-
-        if metadata.get('learning_eagerness_count', 0) > 0:
-            score += min(metadata['learning_eagerness_count'] * 1.0, 2.0)  # Max +2
-
-        if metadata.get('curiosity_indicators_count', 0) > 0:
-            score += min(metadata['curiosity_indicators_count'] * 1.0, 2.0)  # Max +2
-
-        if metadata.get('skill_development_count', 0) > 0:
-            score += min(metadata['skill_development_count'] * 1.5, 3.0)  # Max +3
-
-        if metadata.get('future_learning_count', 0) > 0:
-            score += min(metadata['future_learning_count'] * 0.5, 1.5)  # Max +1.5
-
-        # Learning outcomes (applied knowledge)
-        if metadata.get('skill_acquisition_count', 0) > 0:
-            score += min(metadata['skill_acquisition_count'] * 1.0, 2.0)  # Max +2
-
-        if metadata.get('knowledge_application_count', 0) > 0:
-            score += min(metadata['knowledge_application_count'] * 0.5, 1.5)  # Max +1.5
-
-        # Negative adjustments for fixed mindset
-        if metadata.get('resistance_to_learning_count', 0) > 0:
-            score -= metadata['resistance_to_learning_count'] * 3.0  # -3 per instance (severe)
-
-        if metadata.get('know_it_all_count', 0) > 0:
-            score -= metadata['know_it_all_count'] * 2.5  # -2.5 per instance
-
-        if metadata.get('fixed_ability_beliefs_count', 0) > 0:
-            score -= metadata['fixed_ability_beliefs_count'] * 2.0  # -2 per instance
-
-        # Bonus for concrete skills mentioned
-        if metadata.get('skills_count', 0) >= 3:
-            score += 1.0  # Bonus for mentioning multiple specific skills
-
-        # Ensure score is in valid range
-        score = max(0.0, min(10.0, score))
-
-        # Calculate total indicators
-        metadata['total_growth_indicators'] = sum([
+        # Calculate total indicators for aggressive scoring
+        total_growth = sum([
             metadata.get('learning_actions_count', 0),
             metadata.get('learning_eagerness_count', 0),
             metadata.get('curiosity_indicators_count', 0),
@@ -317,49 +277,78 @@ class LearnerMindsetAgent(LLMAgent):
             metadata.get('knowledge_application_count', 0)
         ])
 
-        metadata['total_fixed_indicators'] = sum([
+        total_fixed = sum([
             metadata.get('resistance_to_learning_count', 0),
             metadata.get('know_it_all_count', 0),
             metadata.get('fixed_ability_beliefs_count', 0)
         ])
 
+        skills_count = metadata.get('skills_count', 0)
+        learning_actions = metadata.get('learning_actions_count', 0)
+
+        # AGGRESSIVE SCORING LOGIC - Return extremes when patterns match
+        score = 5.0
+        confidence = 0.50  # Default low confidence for neutral
+
+        # EXCEPTIONAL learning mindset (9.0-10.0)
+        if learning_actions >= 2 or (total_growth >= 4 and skills_count >= 2):
+            score = 9.0
+            confidence = 0.90
+            justification = f"Exceptional learning: {learning_actions} actions, {total_growth} indicators, {skills_count} skills"
+
+        # STRONG learning mindset (8.0-8.5)
+        elif learning_actions >= 1 or (total_growth >= 3 and skills_count >= 1):
+            score = 8.0
+            confidence = 0.85
+            justification = f"Strong learning: {learning_actions} actions, {total_growth} indicators"
+
+        # GOOD learning signals (7.0-7.5)
+        elif total_growth >= 2 or skills_count >= 2:
+            score = 7.0
+            confidence = 0.80
+            justification = f"Good learning signals: {total_growth} indicators"
+
+        # SOME learning mentioned (6.0-6.5)
+        elif total_growth >= 1:
+            score = 6.0
+            confidence = 0.70
+            justification = f"Moderate learning: {total_growth} indicators"
+
+        # FIXED MINDSET - penalize heavily (2.0-3.0)
+        elif total_fixed >= 2:
+            score = 2.5
+            confidence = 0.85
+            justification = f"Fixed mindset: {total_fixed} resistance indicators"
+
+        # SOME FIXED MINDSET (3.5-4.0)
+        elif total_fixed >= 1:
+            score = 3.5
+            confidence = 0.75
+            justification = f"Some fixed mindset: {total_fixed} indicators"
+
+        # TRUE NEUTRAL - no patterns detected
+        else:
+            score = 5.0
+            confidence = 0.50
+            justification = "No learning discussion"
+
+        # Store metadata
+        metadata['total_growth_indicators'] = total_growth
+        metadata['total_fixed_indicators'] = total_fixed
         metadata['growth_to_fixed_ratio'] = round(
-            metadata['total_growth_indicators'] / metadata['total_fixed_indicators'],
-            2
-        ) if metadata['total_fixed_indicators'] > 0 else metadata['total_growth_indicators']
-
-        # Build justification
-        justification_parts = []
-
-        if metadata.get('learning_actions_count', 0) > 0:
-            justification_parts.append(
-                f"Concrete learning actions: {metadata['learning_actions_count']}"
-            )
-
-        if metadata.get('skills_count', 0) > 0:
-            justification_parts.append(
-                f"Skills mentioned: {metadata['skills_count']}"
-            )
-
-        if metadata.get('total_fixed_indicators', 0) > 0:
-            justification_parts.append(
-                f"Fixed mindset indicators: {metadata['total_fixed_indicators']}"
-            )
-
-        if not justification_parts:
-            justification_parts.append("No strong learning orientation detected")
+            total_growth / total_fixed, 2
+        ) if total_fixed > 0 else total_growth
 
         logger.debug(
-            f"Rule-based LearnerMindset score: {score:.2f} "
-            f"(growth: {metadata['total_growth_indicators']}, "
-            f"fixed: {metadata['total_fixed_indicators']})"
+            f"AGGRESSIVE Rule-based LearnerMindset: score={score:.2f}, conf={confidence:.2f} "
+            f"(growth: {total_growth}, fixed: {total_fixed})"
         )
 
         return FactorScore(
             factor_name=FactorName.LEARNER_MINDSET,
             score=round(score, 2),
-            confidence=0.7,  # Rule-based confidence
-            justification="; ".join(justification_parts),
+            confidence=round(confidence, 2),
+            justification=justification,
             evidence_spans=evidence_spans[:10],
             agent_id=self.agent_id,
             metadata=metadata

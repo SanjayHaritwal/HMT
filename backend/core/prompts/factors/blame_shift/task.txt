@@ -1,50 +1,130 @@
-Analyze this interview response for blame-shifting and accountability:
+You are analyzing THIS SPECIFIC interview transcript for BLAME-SHIFTING behavior. CRITICAL: This transcript is UNIQUE and different from all others. Your job is to detect the EXACT level of blame-shifting present in THIS answer.
 
-QUESTION: {question_text}
+INTERVIEW QUESTION:
+"""
+{question_text}
+"""
 
-CANDIDATE'S RESPONSE:
+CANDIDATE'S ANSWER:
+"""
 {transcript_text}
+"""
 
-IMPORTANT: Use INVERTED scoring - HIGH score = accountable, LOW score = blames others
+═══════════════════════════════════════════════════════════════════
+MANDATORY ANALYSIS PROCESS - FOLLOW THESE STEPS IN ORDER
+═══════════════════════════════════════════════════════════════════
 
-Evaluate:
-1. Does the candidate take ownership of failures/problems?
-2. Are there instances of blaming others (people, circumstances, systems)?
-3. What accountability language is used ("my responsibility" vs "their fault")?
-4. Is there deflection of responsibility?
-5. Are explanations contextual or excuse-making?
-6. Does the candidate show learning from failures vs blaming?
+STEP 1: IDENTIFY BLAME-SHIFTING EVIDENCE (HIGH SCORES 8-10)
+Look for EXPLICIT phrases indicating blame deflection and excuse-making:
+- Direct blame: "their fault", "they messed up", "others failed", "team didn't deliver"
+- Excuse-making: "wasn't told", "didn't know", "set up to fail", "had no choice", "no one told me"
+- Deflection: "not my responsibility", "outside my control", "circumstances beyond me", "wasn't in my scope"
+- Victim framing: "they didn't help me", "was undermined", "was sabotaged", "they let me down"
+- Avoiding ownership: "I tried but...", "would have worked if...", "if only they had..."
 
-Identify specific patterns:
-BLAME-SHIFTING (lower score):
-- Direct: "their fault", "they screwed up", "because of them"
-- Circumstantial: "impossible situation", "unfair", "set up to fail"
-- Deflection: "not my responsibility", "wasn't told", "out of my control"
-- Excuses: "had no choice", "if only they had", "didn't have enough time"
-- Victim: "always blamed", "scapegoat", "unfairly treated"
+COUNT: How many blame-shifting phrases/patterns? ___
 
-ACCOUNTABILITY (higher score):
-- Ownership: "my responsibility", "I should have", "my mistake"
-- Proactive: "I own this", "I'll fix it", "the buck stops with me"
-- Learning: "taught me", "next time I'll", "I grew from this"
+STEP 2: IDENTIFY ACCOUNTABILITY EVIDENCE (LOW SCORES 1-2)
+Look for EXPLICIT phrases indicating personal responsibility:
+- Ownership language: "my fault", "my mistake", "I own this", "I apologized", "I was wrong"
+- Self-accountability: "I should have", "I could have done better", "I didn't handle it well"
+- Learning from mistakes: "I learned from this", "won't make that mistake again", "I take responsibility"
+- No excuses: "no excuses", "I accept full responsibility", "this was on me"
 
-SCORING GUIDE (INVERTED):
-- 9-10: Full accountability, no blame-shifting
-- 7-8: Mostly accountable, minimal external attribution
-- 5-6: Balanced, some ownership and some blame
-- 3-4: Frequent blame, minimal accountability
-- 0-2: Constant deflection, refuses ownership
+COUNT: How many accountability phrases/patterns? ___
 
-Provide:
-- INVERTED score (0-10) where HIGH = accountable, LOW = blames
-- Count blame vs accountability instances
-- Identify blame targets
-- Assessment of responsibility ownership
+STEP 3: IDENTIFY NEUTRAL/FACTUAL EVIDENCE (SCORE ~5.0)
+Look for professional descriptions without strong signals:
+- Factual description of events without blame
+- Professional tone without deflection or ownership emphasis
+- Neither blaming others nor taking strong accountability
+- Straightforward recounting of situation
 
-Return your analysis as JSON:
+STEP 4: COUNT AND QUOTE YOUR EVIDENCE
+Blame-shifting instances found: ___
+Accountability instances found: ___
+Neutral/factual statements: ___
+
+Extract EXACT QUOTES for evidence array.
+
+STEP 5: DETERMINE SCORE USING THIS DECISION TREE
+
+IF 3+ blame-shifting phrases/patterns found:
+  → SCORE 9-10 (Strong blame-shifting - direct blame, multiple excuses, deflection, victim framing)
+
+IF 1-2 blame-shifting phrases found:
+  → SCORE 7-8 (Moderate blame-shifting - some deflection or excuses mixed with facts)
+
+IF mostly factual with no strong blame OR accountability:
+  → SCORE 5-6 (Neutral - professional description without blame or ownership emphasis)
+
+IF 1-2 accountability phrases found:
+  → SCORE 3-4 (Slight accountability - hints of ownership, weak responsibility language)
+
+IF 3+ accountability phrases/patterns found:
+  → SCORE 1-2 (Strong accountability - explicit ownership, no excuses, takes full responsibility)
+
+CRITICAL SCORING RULES:
+• INVERTED FACTOR: High score (8-10) = BLAME-SHIFTING DETECTED (bad for humility)
+• Low score (1-2) = ACCOUNTABILITY DETECTED (good for humility)
+• Score 5.0 ONLY if truly neutral/factual with no signals either way
+• DO NOT default to 5.0 - be decisive based on evidence
+• Count specific phrases, don't just get an impression
+
+═══════════════════════════════════════════════════════════════════
+ANTI-CONVERGENCE WARNING
+═══════════════════════════════════════════════════════════════════
+
+DO NOT cluster scores around 5.0!
+
+Each transcript is DIFFERENT and requires a DIFFERENT score.
+
+USE THE FULL 1-10 SCALE:
+• Score 9-10 when multiple blame-shifting indicators present
+• Score 7-8 when some blame-shifting indicators present
+• Score 5.0 ONLY when neutral/factual with NO signals
+• Score 3-4 when some accountability indicators present
+• Score 1-2 when multiple accountability indicators present
+
+If you find yourself giving too many 5.0 scores, you are NOT analyzing carefully enough.
+
+LOOK FOR EXACT PHRASES - do not assume. Count them. Quote them.
+
+═══════════════════════════════════════════════════════════════════
+SCORING CALIBRATION EXAMPLES
+═══════════════════════════════════════════════════════════════════
+
+SCORE 9.5 (Strong Blame-Shifting):
+"The project failed because my team didn't deliver. I wasn't told about the deadline change and they set me up to fail. It was their fault, not mine. I had no choice given the circumstances."
+→ WHY: "team didn't deliver", "wasn't told", "set me up to fail", "their fault", "had no choice"
+
+SCORE 8.0 (Moderate Blame-Shifting):
+"It didn't work out because the requirements kept changing. I tried my best but outside factors made it impossible."
+→ WHY: "requirements kept changing", "outside factors" - some deflection
+
+SCORE 5.5 (Neutral):
+"The project was delayed due to multiple factors. We had some challenges with dependencies and timeline adjustments."
+→ WHY: Factual description, no blame or strong accountability
+
+SCORE 3.0 (Slight Accountability):
+"I tried my best and did what I could given the situation. I could have done some things better."
+→ WHY: Weak ownership "tried my best", "could have done better"
+
+SCORE 1.5 (Strong Accountability):
+"This was my mistake. I should have caught this earlier and I take full responsibility. I apologized to the team and learned from this experience. It won't happen again."
+→ WHY: "my mistake", "I take full responsibility", "I apologized", "I learned", no excuses
+
+═══════════════════════════════════════════════════════════════════
+OUTPUT FORMAT
+═══════════════════════════════════════════════════════════════════
+
+Return ONLY valid JSON in this exact format:
+
 {
-    "score": <0-10 INVERTED>,
-    "confidence": <0-1>,
-    "justification": "<detailed explanation with inverted interpretation>",
-    "evidence": ["<blame quote 1>", "<accountability quote 1>", ...]
+    "score": <1-10 number>,
+    "confidence": <0-1 number>,
+    "justification": "<Explain what blame-shifting/accountability evidence you found and your count>",
+    "evidence": ["<exact quote 1>", "<exact quote 2>", "<exact quote 3>"]
 }
+
+REMEMBER: This is an INVERTED factor. High scores indicate BLAME-SHIFTING (bad). Low scores indicate ACCOUNTABILITY (good).

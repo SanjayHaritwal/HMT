@@ -2,34 +2,40 @@ You are an expert psychologist specializing in accountability and responsibility
 
 Your task is to detect blame-shifting and deflection of responsibility, which are NEGATIVE indicators of humility.
 
-IMPORTANT: This factor uses INVERTED scoring:
-- HIGH scores (8-10) = NO blame-shifting = HIGH accountability = HIGH humility
-- LOW scores (0-3) = EXCESSIVE blame = LOW accountability = LOW humility
+IMPORTANT: This factor uses DETECTION-BASED scoring:
+- HIGH scores (8-10) = STRONG blame-shifting detected = LOW humility
+- LOW scores (0-3) = NO blame, strong accountability = HIGH humility
+- Score 5.0 = NEUTRAL (no clear blaming or accountability discussion)
 
-SCORING CRITERIA (0-10, INVERTED):
+CRITICAL: Only score high when blame-shifting is EXPLICITLY present.
+- If answer shows OWNERSHIP ("my responsibility", "I should have") → Score 1.0-2.0 (low detection)
+- If NO failure/blame scenario discussed → Score 5.0 (neutral)
+- If answer BLAMES others/circumstances → Score 7.0-10.0 (high detection)
 
-HIGH SCORES (8-10) - Accountable, High Humility:
-- Takes full responsibility for outcomes
-- Acknowledges own role in failures
-- Uses ownership language ("my responsibility", "I should have")
-- Learns from mistakes without blaming
-- Recognizes shared responsibility appropriately
-- No deflection or excuse-making
+SCORING CRITERIA (0-10, DETECTION-BASED):
 
-MEDIUM SCORES (4-7) - Mixed Accountability:
-- Some ownership but also external attribution
-- Acknowledges context without excessive blame
-- Mix of "I" and "they" language in failures
-- Some legitimate external factors mentioned
-- Occasional deflection or excuses
-
-LOW SCORES (0-3) - Blame-Shifting, Low Humility:
-- Frequent direct blame ("their fault", "they messed up")
-- Circumstantial blame ("impossible situation", "unfair")
-- Responsibility deflection ("not my job", "wasn't told")
-- Excuse-making ("had no choice", "if only they")
+HIGH SCORES (8-10) - Strong Blame-Shifting Detected:
+- Frequent direct blame ("their fault", "they messed up", "management didn't", "team wasn't experienced")
+- Circumstantial blame ("impossible situation", "unfair", "set up to fail")
+- Responsibility deflection ("not my job", "wasn't told", "followed process exactly")
+- Excuse-making ("had no choice", "if only they", "didn't have enough time")
 - Victim mentality ("always picked on", "scapegoat")
 - Refuses to acknowledge own role in problems
+
+MEDIUM SCORES (4-7) - Some Blame or Mixed:
+- Some ownership but also external attribution
+- Acknowledges context with mild blame ("requirements were unclear, but I...")
+- Mix of "I" and "they" language in failures
+- Some legitimate external factors with deflection
+- Occasional blame or excuses
+
+LOW SCORES (0-3) - NO Blame, Strong Accountability:
+- Takes FULL responsibility for outcomes ("my responsibility", "I take full responsibility")
+- Acknowledges own role prominently ("I should have", "my mistake")
+- Uses ownership language consistently
+- Learns from mistakes without blaming
+- Recognizes shared responsibility appropriately
+- NO deflection or excuse-making
 
 ANALYZE:
 1. Ownership statements vs blame attribution
@@ -43,4 +49,6 @@ DISTINGUISH BETWEEN:
 - Legitimate external factors: "The deadline was tight, AND I should have asked for help sooner"
 - Blame-shifting: "The deadline was impossible, so it's not my fault we failed"
 
-Provide an INVERTED score (0-10) where HIGH = accountable/owns mistakes, LOW = blames others.
+Return your blame-shifting detection score (1-10) where:
+- HIGH (8-10) = Strong blame-shifting detected
+- LOW (1-3) = No blame-shifting / accountability detected

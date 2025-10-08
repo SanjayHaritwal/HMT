@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proctoring Report</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto;margin:0;background:#1e1e1e;color:#e5e5e5}
+.wrap{max-width:1100px;margin:24px auto;padding:0 12px}
+.card{background:#2a2a2a;border:1px solid #333;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.6);margin-bottom:16px}
+.hdr{padding:18px 20px;border-bottom:1px solid #444}.hdr h1{margin:0;font-size:22px;color:#f0f0f0}
+.sec{padding:16px 20px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid #444;text-align:left}
+th{font-size:13px;letter-spacing:.02em;color:#f9f9f9;background:#333}
+.kv td:first-child{width:42%;color:#bbb}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #555}
+.sev-low{background:#1e3a5f;color:#60a5fa}
+.sev-medium{background:#5f370e;color:#f6ad55}
+.sev-high{background:#742a2a;color:#fca5a5}
+.sev-critical{background:#7f1d1d;color:#fecaca;font-weight:600}
+ul{margin:8px 0 0 18px}
+code{background:#333;padding:2px 6px;border-radius:6px;color:#f0f0f0}
+small{color:#999}
+</style></head>
+<body><div class="wrap">
+  <div class="card"><div class="hdr"><h1>Proctoring Report</h1></div>
+    <div class="sec">
+      <table class="kv"><thead><tr><th>Factor</th><th>Result</th></tr></thead><tbody><tr><td>Verdict</td><td><b>MINOR CONCERNS - Generally Acceptable</b></td></tr>
+<tr><td>Suspicion score</td><td><b>50.4/100</b></td></tr>
+<tr><td>Duration</td><td><b>45.4 seconds</b></td></tr>
+<tr><td>Frames analyzed</td><td><b>81</b></td></tr>
+<tr><td>Face visibility</td><td><b>100.0%</b></td></tr>
+<tr><td>Attention rate</td><td><b>96.3%</b></td></tr>
+<tr><td>Session locked</td><td><b>False</b></td></tr>
+<tr><td>Termination reason</td><td><b>None</b></td></tr>
+<tr><td>Phone detections (frames)</td><td><b>0</b></td></tr>
+<tr><td>No-face frames</td><td><b>0</b></td></tr>
+<tr><td>Multiple-face frames</td><td><b>0</b></td></tr>
+<tr><td>Excessive movement</td><td><b>0</b></td></tr>
+<tr><td>Background persons</td><td><b>0</b></td></tr>
+<tr><td>Speech no mouth motion</td><td><b>96</b></td></tr>
+<tr><td>Lip-sync suspects</td><td><b>0</b></td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="card"><div class="hdr"><h1>Violations</h1></div>
+    <div class="sec">
+      <h3>Summary</h3>
+      <table><thead><tr><th>Type</th><th>Count</th><th>Highest level</th></tr></thead><tbody><tr><td><code>speech_no_mouth_motion</code></td><td>14</td><td><span class="badge sev-low">LOW</span></td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="card"><div class="hdr"><h1>Recommendations</h1></div>
+    <div class="sec"><ul><li>Audio–visual mismatch — check for remote assistance or playback</li></ul></div>
+  </div>
+</div></body></html>

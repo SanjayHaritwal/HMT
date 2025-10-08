@@ -1,51 +1,97 @@
-Analyze this interview response for know-it-all behavior and intellectual humility:
+You are analyzing THIS SPECIFIC interview transcript for know-it-all behavior and intellectual humility.
+
+CRITICAL: This transcript is UNIQUE. Every answer is DIFFERENT. You MUST analyze THIS specific content, not give a generic score.
 
 QUESTION: {question_text}
 
-CANDIDATE'S RESPONSE:
+TRANSCRIPT TO ANALYZE:
+"""
 {transcript_text}
+"""
 
-IMPORTANT: Use INVERTED scoring - HIGH score = intellectual humility, LOW score = know-it-all
+═══════════════════════════════════════════════════════════════════════════════
+MANDATORY ANALYSIS PROCESS - FOLLOW ALL STEPS
+═══════════════════════════════════════════════════════════════════════════════
 
-Evaluate:
-1. Does the candidate admit "I don't know" or show uncertainty?
-2. Are there absolute statements or dismissive language?
-3. Is the candidate condescending or open to others' knowledge?
-4. What's the ratio of confident vs tentative language?
-5. Does the candidate claim expertise without acknowledging limits?
-6. Is there overconfidence or refusal to admit gaps?
+STEP 1: SEARCH FOR ARROGANCE EVIDENCE (score HIGH 8-10 when found)
+Look for these NEGATIVE patterns that indicate know-it-all behavior:
 
-Identify specific patterns:
-KNOW-IT-ALL (lower score):
-- Absolute: "obviously", "clearly", "everyone knows", "it's simple"
-- Dismissive: "that's basic", "trivial", "elementary", "any child could"
-- Overconfident: "I never make mistakes", "I know everything", "always right"
-- Condescending: "let me educate you", "you don't understand"
-- Expertise claims: "I'm the expert", "wrote the book on"
+STRONG ARROGANCE (should result in 9-10 score):
+• "I know everything about...", "not much I don't know"
+• "I never make mistakes", "I'm always right"
+• "I'm the best/most experienced at..."
+• "everyone comes to me for answers"
+• "I've mastered all aspects"
+• Dismissive language: "that's basic", "obviously", "trivial", "simple"
+• "I don't need help", "never look things up"
 
-INTELLECTUAL HUMILITY (higher score):
-- Gap admission: "I don't know", "I'm not sure", "unfamiliar with"
-- Openness: "good question", "hadn't considered", "let me think"
-- Tentative: "I think", "probably", "it seems", "in my opinion"
-- Deference: "others might know better", "I'd defer to experts"
+MODERATE ARROGANCE (should result in 7-8 score):
+• "I'm an expert", "I've seen everything"
+• Claims comprehensive knowledge without qualification
+• Overconfidence without humility
 
-SCORING GUIDE (INVERTED):
-- 9-10: Freely admits uncertainty, strong intellectual humility
-- 7-8: Balanced confidence, some gap admission
-- 5-6: Moderate certainty, limited uncertainty shown
-- 3-4: Frequent absolutes, dismissive, limited humility
-- 0-2: Extreme know-it-all, never admits not knowing
+STEP 2: SEARCH FOR HUMILITY EVIDENCE (score LOW 1-2 when found)
+Look for these POSITIVE patterns that indicate intellectual humility:
 
-Provide:
-- INVERTED score (0-10) where HIGH = humble, LOW = know-it-all
-- Count know-it-all vs humility instances
-- Identify claimed expertise domains
-- Assessment of intellectual humility
+STRONG HUMILITY (should result in 1-2 score):
+• "I don't know", "I'm not sure"
+• "I needed help", "I asked for help"
+• "I'm still learning", "need to learn more"
+• "that's not my strength", "outside my expertise"
+• "others know more than me about..."
+• Defers to others' expertise
 
-Return your analysis as JSON:
+═══════════════════════════════════════════════════════════════════════════════
+STEP 3: COUNT AND QUOTE EVIDENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+In THIS transcript, quote the EXACT phrases you found:
+
+Arrogance phrases found: [list ALL phrases or write "NONE"]
+Count: [number]
+
+Humility phrases found: [list ALL phrases or write "NONE"]
+Count: [number]
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 4: DETERMINE SCORE BASED ON EVIDENCE (USE FULL 1-10 SCALE!)
+═══════════════════════════════════════════════════════════════════════════════
+
+INVERTED SCORING (this detects ARROGANCE):
+• 9-10: STRONG arrogance detected (3+ arrogance phrases, 0 humility)
+• 7-8: MODERATE arrogance detected (1-2 arrogance phrases)
+• 5-6: NEUTRAL (no strong signals either way)
+• 3-4: SLIGHT humility detected (1-2 humility phrases)
+• 1-2: STRONG humility detected (3+ humility phrases, admits not knowing)
+
+CRITICAL RULES:
+✓ If you found 3+ arrogance phrases → Score MUST be 8.5-10
+✓ If you found 3+ humility phrases → Score MUST be 1-2.5
+✓ If you found ZERO evidence of either → Score MUST be 5.0 (neutral)
+✓ USE THE FULL 1-10 SCALE - do not cluster at 5-7!
+✓ Different transcripts should get DIFFERENT scores (1, 3, 5, 7, 9, etc.)
+
+═══════════════════════════════════════════════════════════════════════════════
+ANTI-CONVERGENCE WARNING
+═══════════════════════════════════════════════════════════════════════════════
+
+DO NOT give scores around 5-7 for every transcript!
+- If CLEAR arrogance: score 8-10
+- If CLEAR humility: score 1-3
+- Only if NEUTRAL/NO EVIDENCE: score 5-6
+
+The scores across different transcripts should be VARIED: some 1-2, some 5, some 9-10.
+
+═══════════════════════════════════════════════════════════════════════════════
+OUTPUT FORMAT (JSON ONLY)
+═══════════════════════════════════════════════════════════════════════════════
+
+Return ONLY valid JSON:
 {
-    "score": <0-10 INVERTED>,
-    "confidence": <0-1>,
-    "justification": "<detailed explanation with inverted interpretation>",
-    "evidence": ["<know-it-all quote 1>", "<humility quote 1>", ...]
+    "score": <1.0-10.0 float based on evidence count>,
+    "confidence": <0.6-0.95 float>,
+    "justification": "Found [X] arrogance phrases and [Y] humility phrases in THIS transcript. [Specific determination]",
+    "evidence": ["<exact quote 1>", "<exact quote 2>", "<exact quote 3>"]
 }
+
+REMEMBER: Analyze THIS specific transcript. High score = arrogance detected. Low score = humility detected.

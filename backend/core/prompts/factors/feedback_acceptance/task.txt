@@ -1,49 +1,196 @@
-Analyze this interview response for receptiveness to constructive criticism and feedback:
+You are analyzing THIS SPECIFIC interview transcript for FEEDBACK ACCEPTANCE and RECEPTIVENESS TO CRITICISM. CRITICAL: This transcript is UNIQUE and different from all others. Your job is to detect the EXACT level of receptiveness present in THIS answer.
 
-QUESTION: {question_text}
+INTERVIEW QUESTION:
+"""
+{question_text}
+"""
 
 CANDIDATE'S RESPONSE:
+"""
 {transcript_text}
+"""
 
-Evaluate:
-1. Does the candidate mention seeking or receiving feedback?
-2. What is their emotional response to criticism (grateful vs defensive)?
-3. Is there evidence of implementing feedback?
-4. Are there defensive patterns or justifications?
-5. Does the candidate blame feedback givers?
-6. Is feedback viewed as learning opportunity or threat?
+═══════════════════════════════════════════════════════════════════
+MANDATORY ANALYSIS PROCESS - FOLLOW THESE STEPS IN ORDER
+═══════════════════════════════════════════════════════════════════
 
-Identify specific patterns:
-RECEPTIVE (higher score):
-- Seeking: "asked for feedback", "reached out for input", "wanted their opinion"
-- Gratitude: "thank you", "appreciated", "grateful for", "valuable feedback"
-- Integration: "implemented their suggestion", "changed based on", "took their advice"
-- Learning: "taught me", "helped me see", "made me better", "valuable lesson"
-- Non-defensive: "they were right", "fair point", "should have done differently"
+STEP 1: IDENTIFY HIGHLY RECEPTIVE EVIDENCE (HIGH SCORES 8-10)
+Look for ALL of these components in a SPECIFIC feedback scenario:
+✓ WHO gave feedback (manager, peer, team, specific person)
+✓ WHAT the feedback was about (specific criticism or suggestion)
+✓ INITIAL reaction described (even if defensive at first, then shifts)
+✓ ACTIONS taken in response (what changed, how implemented)
+✓ OUTCOME or evidence of behavior change (results, improvements)
+✓ Receptive language: "grateful", "appreciated", "learned", "they were right", "I improved"
 
-DEFENSIVE (lower score):
-- Dismissive: "didn't agree", "ignored it", "wrong", "unfair feedback"
-- Justification: "but they don't understand", "had to", "were forced to"
-- Blame giver: "personal agenda", "jealous", "biased", "out to get me"
-- Refusal: "won't change based on that", "stuck to my guns", "refused to accept"
+COUNT: How many of the 6 components above are present? ___
 
-SCORING GUIDE:
-- 9-10: Actively seeks feedback, grateful, implements criticism
-- 7-8: Generally receptive, some integration of feedback
-- 5-6: Accepts feedback politely but limited action
-- 3-4: Defensive with justifications, limited receptivity
-- 0-2: Dismissive, blames feedback givers, refuses criticism
+STEP 2: IDENTIFY DEFENSIVE/REJECTION EVIDENCE (LOW SCORES 1-2)
+Look for EXPLICIT phrases indicating rejection of feedback:
+- Direct rejection: "dismissed it", "ignored it", "rejected the feedback", "didn't agree"
+- Blame feedback giver: "they were wrong", "biased", "jealous", "don't understand"
+- Heavy justifications: "but they don't know", "the real problem was", "it wasn't my fault"
+- Refusal to change: "I didn't change", "stuck to my approach", "proved them wrong"
 
-Provide:
-- Score (0-10) where HIGH = receptive/humble, LOW = defensive
-- Count receptive vs defensive instances
-- Identify specific feedback examples mentioned
-- Assessment of integration and learning
+COUNT: How many defensive/rejection phrases found? ___
 
-Return your analysis as JSON:
+STEP 3: IDENTIFY NEUTRAL/NO FEEDBACK SCENARIO (SCORE ~5.0)
+Look for answers that DON'T describe a feedback scenario:
+- Generic teamwork without feedback: "I worked with my team and collaborated well"
+- Professional answer but no criticism/feedback mentioned
+- Off-topic response that doesn't address receiving feedback
+- Vague mentions: "people gave input" (not specific feedback/criticism)
+
+IMPORTANT: Generic teamwork ≠ feedback acceptance!
+
+STEP 4: COUNT AND QUOTE YOUR EVIDENCE
+Feedback scenario components (0-6): ___
+Defensive/rejection phrases: ___
+Is this a feedback scenario at all? YES / NO
+
+Extract EXACT QUOTES for evidence array.
+
+STEP 5: DETERMINE SCORE USING THIS DECISION TREE
+
+IF ALL 6 feedback components present (WHO, WHAT, initial reaction, ACTION, OUTCOME, receptive language):
+  → SCORE 9-10 (Highly receptive - complete feedback scenario with action and results)
+
+IF 3-4 feedback components present:
+  → SCORE 6.0-7.5 (Receptive - feedback mentioned with some action/response, may lack outcome)
+
+IF 1-2 feedback components OR vague feedback mention:
+  → SCORE 4.0-5.5 (Unclear - vague feedback or generic teamwork without actual criticism)
+
+IF NO feedback scenario mentioned at all:
+  → SCORE 5.0 (Neutral - professional answer but no feedback scenario)
+
+IF feedback scenario + 2+ defensive/rejection phrases:
+  → SCORE 2.0-3.5 (Defensive - receives feedback but responds with excuses/blame)
+
+IF feedback scenario + direct rejection/dismissal:
+  → SCORE 0.0-1.5 (Rejects feedback - explicitly dismisses or blames feedback giver)
+
+CRITICAL SCORING RULES:
+• Score 8-10 ONLY if clear feedback scenario with action AND outcome
+• Generic teamwork WITHOUT feedback = 5.0 (not 7+)
+• Vague "got feedback" without specifics = 4-5.5 (not 7+)
+• Initial defensiveness that SHIFTS to receptivity = still high score (7-9)
+• DO NOT default to 5.0 when evidence exists
+
+═══════════════════════════════════════════════════════════════════
+ANTI-CONVERGENCE WARNING
+═══════════════════════════════════════════════════════════════════
+
+DO NOT cluster scores around 5.0!
+
+Each transcript is DIFFERENT and requires a DIFFERENT score.
+
+USE THE FULL 1-10 SCALE:
+• Score 9-10 when all 6 feedback components present
+• Score 6-8 when partial feedback scenario with some action
+• Score 5.0 ONLY when NO feedback scenario mentioned (neutral/off-topic)
+• Score 2-4 when feedback scenario but defensive/resistant
+• Score 0-2 when feedback explicitly rejected or dismissed
+
+If you find yourself giving too many 5.0 scores, you are NOT analyzing carefully enough.
+
+CRITICAL DISTINCTION:
+- "I worked with my team" = 5.0 (no feedback scenario)
+- "My manager said I was too controlling" = potential 7-10 (feedback scenario)
+- "I got feedback to improve communication but the real problem was others" = 2-4 (defensive)
+
+═══════════════════════════════════════════════════════════════════
+SCORING CALIBRATION EXAMPLES
+═══════════════════════════════════════════════════════════════════
+
+SCORE 9.0 (Highly Receptive):
+"My manager told me my code reviews were too harsh and demotivating the team. At first I was defensive because I thought I was helping, but I reflected and realized she was right. I started using 'we could consider' instead of 'you should fix', and added positive comments about what was done well. Within a month, team morale improved and people were more receptive to my feedback."
+
+WHY 9.0:
+✓ WHO: My manager
+✓ WHAT: Code reviews too harsh, demotivating
+✓ Initial reaction: Defensive at first
+✓ ACTION: Changed language, added positive comments
+✓ OUTCOME: Team morale improved, receptiveness increased
+✓ Receptive language: "she was right", "I realized"
+→ All 6 components present!
+
+SCORE 7.5 (Receptive):
+"I got feedback that my presentations were unclear. I asked a colleague to review my next deck, practiced it twice, and the next presentation went much better. People understood the key points."
+
+WHY 7.5:
+✓ WHAT: Presentations unclear
+✓ ACTION: Colleague review, practiced
+✓ OUTCOME: Next presentation better
+• Missing: WHO gave it, initial reaction detail, deep receptive language
+→ 3-4 components present
+
+SCORE 5.0 (Neutral - No Feedback Scenario):
+"I worked with my team on the database migration project. We had regular standups and completed it on schedule."
+
+WHY 5.0:
+• Generic teamwork described
+• No feedback/criticism scenario mentioned
+• Professional but doesn't address feedback acceptance
+→ REMEMBER: Teamwork ≠ feedback!
+
+SCORE 3.0 (Defensive):
+"My manager said I needed to delegate more, but honestly they don't understand my role. My team isn't experienced enough to handle these tasks, so I had to do it myself. I explained this but they still insisted I delegate."
+
+WHY 3.0:
+✓ WHO: Manager
+✓ WHAT: Delegate more
+• Heavy justifications: "don't understand", "had to"
+• Blame shifted: "team not experienced"
+• Minimal receptivity despite feedback
+→ Feedback scenario + defensive = low score
+
+SCORE 1.5 (Rejects Feedback):
+"I got negative feedback from my peer but I think they're just jealous of my success. Their criticism was completely unfounded and I ignored it. I know what I'm doing and don't need their input."
+
+WHY 1.5:
+✓ Feedback mentioned
+• Blames giver: "jealous"
+• Direct rejection: "ignored it", "don't need their input"
+• Zero receptivity or behavior change
+→ Explicit rejection = very low score
+
+═══════════════════════════════════════════════════════════════════
+EVALUATION CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+Ask yourself these questions:
+
+1. Is there a SPECIFIC feedback/criticism scenario described?
+   [Yes with details = potential 7-10 | Vague = 4-6 | No = 5.0 neutral]
+
+2. WHO gave the feedback and WHAT was it about?
+   [Both clear = potential 7-10 | Partial = 5-7 | Neither = 1-5]
+
+3. What SPECIFIC ACTIONS did they take in response?
+   [Multiple actions = 8-10 | One action = 6-7 | Vague/None = 1-5]
+
+4. Is there evidence of OUTCOME or behavior change?
+   [Yes with details = potential 8-10 | Vague = 6-7 | No = 1-6]
+
+5. Receptive language vs defensive language?
+   [Receptive = potential 7-10 | Neutral = 4-6 | Defensive = 1-3]
+
+6. Did they blame the feedback giver or make excuses?
+   [No blame = potential 7-10 | Some = 4-6 | Heavy blame = 1-3]
+
+═══════════════════════════════════════════════════════════════════
+OUTPUT FORMAT
+═══════════════════════════════════════════════════════════════════
+
+Return ONLY valid JSON in this exact format:
+
 {
     "score": <0-10>,
     "confidence": <0-1>,
-    "justification": "<detailed explanation>",
-    "evidence": ["<receptive quote 1>", "<defensive quote 1>", ...]
+    "justification": "<detailed explanation with specific evidence and component count>",
+    "evidence": ["<direct quote 1>", "<direct quote 2>", "<direct quote 3>"]
 }
+
+REMEMBER: High scores indicate RECEPTIVENESS (good). Low scores indicate DEFENSIVENESS/REJECTION (bad).
+Confidence should be 0.7-0.9 for clear scenarios, 0.5-0.6 for ambiguous.

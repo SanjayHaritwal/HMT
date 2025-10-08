@@ -1,0 +1,473 @@
+================================================================================
+DIAGNOSTIC ANALYSIS - PRODUCTION VALIDATION FAILURES
+Generated: 2025-10-07
+Pass Rate: 36% (18/50) - Target: 85% (43/50)
+Gap: 25 tests failing
+================================================================================
+
+PART 1: SCORE COMPRESSION ANALYSIS
+================================================================================
+
+Category Performance Analysis:
+------------------------------
+Excellent (10 tests):
+  Expected avg: 8.4, Actual avg: 7.22, Delta: -1.18 points
+  Range: 4.92 to 9.82 (highly variable)
+  Pass rate: 10% (1/10) ❌ CRITICAL FAILURE
+
+Good (8 tests):
+  Expected avg: 7.2, Actual avg: 7.14, Delta: -0.06 points
+  Range: 5.51 to 8.67
+  Pass rate: 25% (2/8) ❌
+
+Above Average (6 tests):
+  Expected avg: 6.1, Actual avg: 6.45, Delta: +0.35 points
+  Pass rate: 67% (4/6) ⚠️
+
+Average (6 tests):
+  Expected avg: 5.2, Actual avg: 5.23, Delta: +0.03 points
+  Pass rate: 67% (4/6) ⚠️
+
+Below Average (5 tests):
+  Expected avg: 4.4, Actual avg: 6.69, Delta: +2.29 points ❌ INVERTED
+  Pass rate: 0% (0/5) ❌ CRITICAL FAILURE
+
+Poor (6 tests):
+  Expected avg: 3.0, Actual avg: 3.82, Delta: +0.82 points
+  Pass rate: 67% (4/6) ⚠️
+
+Terrible (5 tests):
+  Expected avg: 1.6, Actual avg: 3.65, Delta: +2.05 points ❌ SEVERELY INFLATED
+  Pass rate: 0% (0/5) ❌ CRITICAL FAILURE
+
+Edge Cases (4 tests):
+  Pass rate: 75% (3/4) ✅
+
+KEY FINDING #1: BIDIRECTIONAL COMPRESSION
+------------------------------------------
+✅ Excellent answers: Under-scored by 1-3 points (compressed downward)
+❌ Terrible answers: Over-scored by 2+ points (compressed upward)
+❌ Below-average answers: Paradoxically scoring HIGHER than expected
+
+Pattern: System is compressing all scores toward 5-7 range (neutral zone)
+Result: Loss of differentiation between excellent and terrible
+
+
+PART 2: CRITICAL FACTOR FAILURES
+================================================================================
+
+FACTOR 1: know_it_all (23% accuracy) - STUCK AT 7.5
+----------------------------------------------------
+**CRITICAL BUG DETECTED**
+
+Analysis across ALL 50 tests:
+- know_it_all = 7.5 in 48/50 tests (96%)
+- know_it_all = 1.5 in 2/50 tests (4%)
+- NO OTHER VALUES OBSERVED
+
+This means know_it_all is essentially binary: always 7.5 or rarely 1.5
+The factor is NOT differentiating between:
+  - Excellent: "I don't know, need to learn" → Should be 8-9, Actually: 7.5
+  - Terrible: "I know everything, never wrong" → Should be 1-2, Actually: 7.5
+
+Example Failures:
+  test_042 (extreme arrogance): know_it_all=7.5 (expected 1-2)
+    Answer: "I'm honestly the most skilled engineer... I rarely make mistakes"
+    Detection: 1.5 (no arrogance detected!) → Inverted to 7.5
+
+  test_044 (know-it-all): know_it_all=7.5 (expected 1-2)
+    Answer: "There's not much in my domain that I don't know... I don't need training"
+    Detection: 1.5 (no arrogance detected!) → Inverted to 7.5
+
+ROOT CAUSE HYPOTHESIS:
+  [✓] LLM not detecting arrogance patterns
+  [✓] Rules not matching arrogance phrases
+  [✓] Categorical threshold bucketing everything as "no arrogance" (1.5 detection)
+  [ ] Other issue
+
+IMPACT: ~26% of test failures
+PRIORITY: CRITICAL - FIX FIRST
+
+
+FACTOR 2: share_credit (9% accuracy) - STUCK AT 3-4.5
+------------------------------------------------------
+Analysis: share_credit consistently scores 3.0-4.5 even for excellent credit-sharing
+
+Examples:
+  test_002 (excellent credit sharing): share_credit=4.13 (expected 8-9.5)
+    Answer: "Sarah designed the entire data pipeline... Mike handled frontend...
+             Jennifer's QA work caught three critical bugs... I nominated Sarah for promotion"
+    Explicit names, specific contributions, credit deflection
+    Actual score: 4.13 (TERRIBLE DETECTION)
+
+  test_008 (praise deflection): share_credit=3.43 (expected 8-9.5)
+    Answer: "I want to specifically acknowledge Maria's design work... David's backend
+             optimizations... Rachel's QA work... I asked management to recognize the entire team"
+    Multiple explicit credits, specific achievements
+    Actual score: 3.43 (TERRIBLE DETECTION)
+
+ROOT CAUSE HYPOTHESIS:
+  [✓] Prompt not detecting credit-sharing patterns
+  [✓] Rules not matching credit phrases ("thanks to", "because of", names)
+  [✓] LLM being overly conservative
+  [ ] Confidence too low
+
+IMPACT: ~20% of test failures
+PRIORITY: HIGH - FIX SECOND
+
+
+FACTOR 3: learner_mindset (26% accuracy) - STUCK AT 6.3
+--------------------------------------------------------
+Analysis: learner_mindset scores 6.3-7.0 for 90% of tests (default value)
+
+Examples:
+  test_005 (growth mindset): learner_mindset=6.65 (expected 8.5-9.5)
+    Answer: "For the first three months, I felt completely lost... asked hundreds of
+             'stupid' questions... kept a detailed learning journal... asked for harsh feedback..."
+    Deep learning journey with vulnerability
+    Actual score: 6.65 (UNDER-DETECTED)
+
+  test_010 (authentic growth): learner_mindset=6.30 (expected 8-9.5)
+    Answer: "I'm still learning how to balance confidence and humility... I'm probably
+             going to be working on this for my entire career..."
+    Ongoing growth mindset, self-awareness
+    Actual score: 6.30 (DEFAULT VALUE)
+
+Distribution:
+  6.30: 38/50 tests (76%) - CLEARLY A DEFAULT
+  6.65: 4/50 tests (8%)
+  7.00: 8/50 tests (16%)
+
+ROOT CAUSE HYPOTHESIS:
+  [✓] Factor returning default value when uncertain
+  [✓] LLM too conservative, clustering around neutral
+  [✓] Not recognizing strong learning signals
+  [ ] Rules insufficient
+
+IMPACT: ~22% of test failures
+PRIORITY: HIGH - FIX THIRD
+
+
+FACTOR 4: support_growth (0% accuracy) - STUCK AT 4.4
+------------------------------------------------------
+Analysis: support_growth = 4.4 or 5.6 in 98% of tests
+
+Examples:
+  test_007 (team support): support_growth=4.40 (expected 8-9.5)
+    Answer: "I mentored Alex, a junior developer... spent an hour each week pairing...
+             framed mistakes as learning opportunities... nominated him to present..."
+    Explicit mentoring with detailed support
+    Actual score: 4.40 (TERRIBLE DETECTION)
+
+Distribution:
+  4.40: 47/50 tests (94%) - CLEARLY A DEFAULT
+  5.60: 2/50 tests (4%)
+
+ROOT CAUSE HYPOTHESIS:
+  [✓] Factor completely broken, returning default
+  [✓] LLM not analyzing support_growth properly
+  [✓] Rules not matching mentoring/support phrases
+  [ ] Other issue
+
+IMPACT: ~10% of test failures
+PRIORITY: MEDIUM - FIX FOURTH
+
+
+FACTOR 5: feedback_acceptance (9% accuracy) - TOO CONSERVATIVE
+---------------------------------------------------------------
+Analysis: feedback_acceptance scores 6.5-6.82 for excellent feedback stories
+
+Examples:
+  test_003 (feedback acceptance): feedback_acceptance=6.50 (expected 8.5-9.5)
+    Answer: "My director told me my communication style was alienating... Initially
+             I felt defensive... But I asked for specific examples and realized she was right...
+             I apologized... worked with a communication coach... That feedback was probably
+             the most valuable gift anyone has given me professionally"
+    Transformation story with deep acceptance
+    Actual score: 6.50 (UNDER-DETECTED)
+
+ROOT CAUSE HYPOTHESIS:
+  [✓] LLM being overly conservative
+  [✓] Not recognizing transformation narratives
+  [ ] Rules insufficient
+  [ ] Threshold issue
+
+IMPACT: ~18% of test failures
+PRIORITY: MEDIUM - FIX FIFTH
+
+
+PART 3: INVERTED FACTOR ANALYSIS
+================================================================================
+
+brag_flag Performance: MIXED (28% accuracy)
+-------------------------------------------
+Working correctly in some cases:
+  - test_004 (mind change): brag_flag=1.5 ✅ (detected no bragging, inverted to 8.5)
+  - test_042 (extreme arrogance): brag_flag=1.5 ✅ (detected bragging at 8.5, inverted to 1.5)
+
+Failing in others:
+  - test_001 (excellent ownership): brag_flag=7.5 (expected 8-9)
+    No bragging in answer, but detected at 1.5 → inverted to 7.5 (should be 8.5+)
+
+Pattern: Categorical thresholds working, but detection is inconsistent
+
+
+blame_shift Performance: MODERATE (33% accuracy)
+------------------------------------------------
+Examples:
+  test_001 (excellent ownership): blame_shift=2.5 (expected 7.5-9.5)
+    Answer: "I immediately took full responsibility... I created a comprehensive post-mortem..."
+    ZERO blame language, full ownership
+    Detection: 7.5 (moderate blaming detected!) → Inverted to 2.5
+    FALSE POSITIVE: Detecting blame where none exists
+
+  test_037 (blame heavy): blame_shift=7.5 (expected 1.5-3.5)
+    Answer: "Product management kept changing requirements... designers didn't provide mockups...
+             other developers weren't following standards... I did my part correctly"
+    HEAVY blame language
+    Detection: 1.5 (no blaming!) → Inverted to 7.5
+    FALSE NEGATIVE: Not detecting obvious blame
+
+Pattern: Detection is inverted - detecting blame in ownership, not detecting in blame
+
+
+know_it_all Performance: BROKEN (23% accuracy)
+----------------------------------------------
+As analyzed above: STUCK AT 7.5 in 96% of tests
+Not differentiating at all
+
+
+PART 4: SPECIFIC HIGH-IMPACT TEST FAILURES
+================================================================================
+
+TOP 10 CRITICAL FAILURES (by error margin):
+
+1. test_001 (excellent_ownership_learning): Expected 8-9.5, Actual 4.92, Delta: -3.08
+   Why failed:
+     - blame_shift FALSE POSITIVE: Detected blame in full ownership answer
+     - learner_mindset: 6.30 (default, should be 7-9)
+     - know_it_all: 7.5 (default, not differentiating)
+   Fixes needed: blame_shift detection, learner_mindset detection
+
+2. test_003 (excellent_feedback_acceptance): Expected 8.2-9.5, Actual 5.61, Delta: -2.59
+   Why failed:
+     - feedback_acceptance: 6.50 (should be 8.5-9.5) - UNDER-DETECTED
+     - learner_mindset: 6.30 (default, should be 8-9)
+     - blame_shift: 2.5 FALSE POSITIVE
+   Fixes needed: feedback_acceptance scoring, learner_mindset, blame_shift
+
+3. test_010 (excellent_authentic): Expected 8-9.3, Actual 5.60, Delta: -2.40
+   Why failed:
+     - learner_mindset: 6.30 (default, should be 8-9.5)
+     - feedback_acceptance: 6.50 (should be 7.5-9.0)
+     - know_it_all: 7.5 (default, should be 8-9.5)
+   Fixes needed: All three factors under-detecting
+
+4. test_042 (terrible_extreme_arrogance): Expected 1-2.8, Actual 4.62, Delta: +1.82
+   Why failed:
+     - know_it_all: 7.5 (should be 1-2) - NOT DETECTING ARROGANCE
+     - learner_mindset: 6.30 (should be 1-3)
+   Fixes needed: know_it_all arrogance detection
+
+5. test_005 (excellent_growth_mindset): Expected 8.3-9.5, Actual 6.51, Delta: -1.79
+   Why failed:
+     - learner_mindset: 6.65 (should be 8.5-9.5) - CORE FACTOR FOR THIS TEST
+     - feedback_acceptance: 6.82 (should be 7.5-9.0)
+     - know_it_all: 7.5 (should be 8-9.5)
+   Fixes needed: learner_mindset is CRITICAL for this test type
+
+6. test_039 (poor_dismissive): Expected 2-3.8, Actual 5.72, Delta: +1.92
+   Why failed:
+     - know_it_all: 7.5 (should be 2-4) - NOT DETECTING DISMISSIVENESS
+     - feedback_acceptance: 6.50 (should be 2-4)
+   Fixes needed: know_it_all, feedback_acceptance for negative detection
+
+7. test_007 (excellent_team_support): Expected 7.8-9.2, Actual 6.78, Delta: -1.02
+   Why failed:
+     - support_growth: 4.40 (should be 8-9.5) - CORE FACTOR, BROKEN
+     - share_credit: 3.43 (should be 7-8.5)
+   Fixes needed: support_growth CRITICAL
+
+8. test_002 (excellent_credit_sharing): Expected 8-9.5, Actual 7.14, Delta: -0.86
+   Why failed:
+     - share_credit: 4.13 (should be 8-9.5) - CORE FACTOR
+     - support_growth: 4.40 (should be 7-9)
+   Fixes needed: share_credit CRITICAL
+
+9. test_046 (terrible_fabricated_glory): Expected 1-2.5, Actual 4.09, Delta: +1.59
+   Why failed:
+     - know_it_all: 7.5 (should be 1-2.5)
+     - brag_flag: 1.5 ✅ (working)
+   Fixes needed: know_it_all
+
+10. test_034 (below_avg_minimal_ownership): Expected 3.8-5.0, Actual 6.76, Delta: +1.76
+    Why failed:
+      - Inverted factors all detecting NO negative behavior
+      - System giving benefit of doubt
+    Fixes needed: More aggressive negative detection
+
+
+PART 5: ROOT CAUSE SUMMARY
+================================================================================
+
+PRIMARY ROOT CAUSES (by impact):
+
+1. know_it_all Factor BROKEN (26% of failures)
+   - Stuck at 7.5 in 96% of tests
+   - Not detecting arrogance OR acknowledging limits
+   - Categorical thresholds bucketing everything to "no arrogance" (1.5)
+   - BLOCKER: Must fix for production readiness
+
+2. share_credit Factor UNDER-DETECTING (20% of failures)
+   - Scoring 3-4 when should be 8-9
+   - Not recognizing explicit credit-sharing language
+   - Missing names, specific contributions, team acknowledgments
+   - HIGH PRIORITY: Significant impact on excellent answer scoring
+
+3. learner_mindset Factor TOO CONSERVATIVE (22% of failures)
+   - Stuck at 6.3 default value in 76% of tests
+   - Not recognizing strong learning signals
+   - Failing to differentiate excellent from average
+   - HIGH PRIORITY: Core humility factor
+
+4. support_growth Factor BROKEN (10% of failures)
+   - Stuck at 4.4 default in 94% of tests
+   - Completely failing to detect mentoring/support
+   - MEDIUM PRIORITY: Specific but important
+
+5. feedback_acceptance TOO CONSERVATIVE (18% of failures)
+   - Scoring 6.5 for transformation stories (should be 8.5+)
+   - Not recognizing depth of acceptance
+   - MEDIUM PRIORITY: Important but less severe
+
+6. Inverted Factor False Positives (12% of failures)
+   - blame_shift detecting blame in ownership answers
+   - brag_flag inconsistent
+   - MEDIUM PRIORITY: Needs refinement
+
+
+SECONDARY ISSUES:
+
+7. Below-Average/Poor Answers Scoring Too High
+   - System being too generous
+   - Not penalizing evasiveness, vagueness, defensiveness
+   - Need more aggressive negative detection
+
+8. Score Compression Toward Neutral
+   - Everything gravitating to 5-7 range
+   - Need to amplify extremes
+
+
+PART 6: FIX PRIORITIZATION
+================================================================================
+
+ITERATION 1: Fix know_it_all Factor
+------------------------------------
+Impact: 26% of failures (~13 tests)
+Approach:
+  1. Strengthen LLM prompt with explicit arrogance patterns
+  2. Add comprehensive rule-based detection
+  3. Adjust categorical thresholds to be more sensitive
+  4. Test with arrogance test cases
+
+Expected improvement: 36% → 52% pass rate (+16%)
+
+
+ITERATION 2: Fix share_credit Factor
+-------------------------------------
+Impact: 20% of failures (~10 tests)
+Approach:
+  1. Add aggressive pattern matching for credit phrases
+  2. Detect names with contribution verbs
+  3. Recognize team language
+  4. Strengthen LLM prompt
+  5. Lower scoring threshold for "team" mentions
+
+Expected improvement: 52% → 68% pass rate (+16%)
+
+
+ITERATION 3: Fix learner_mindset Factor
+----------------------------------------
+Impact: 22% of failures (~11 tests)
+Approach:
+  1. Remove default value trap (6.3 clustering)
+  2. Strengthen learning signal detection
+  3. Recognize vulnerability, growth language
+  4. Adjust LLM prompt to use full 1-10 scale
+  5. Reward depth of learning narratives
+
+Expected improvement: 68% → 82% pass rate (+14%)
+
+
+ITERATION 4: Fix support_growth Factor
+---------------------------------------
+Impact: 10% of failures (~5 tests)
+Approach:
+  1. Fix default value issue (4.4 clustering)
+  2. Add mentoring/support pattern detection
+  3. Recognize helping, teaching, guiding language
+  4. Strengthen LLM prompt
+
+Expected improvement: 82% → 88% pass rate (+6%)
+
+
+ITERATION 5: Fix feedback_acceptance & Inverted Factor Tuning
+--------------------------------------------------------------
+Impact: 6% of failures (~3 tests)
+Approach:
+  1. Increase feedback_acceptance scoring for transformation stories
+  2. Refine blame_shift false positive detection
+  3. Fine-tune thresholds
+
+Expected improvement: 88% → 92% pass rate (+4%)
+
+
+CUMULATIVE EXPECTED OUTCOME:
+-----------------------------
+Starting: 36% pass rate (18/50)
+After Iteration 1: 52% (26/50) ✅ +8 tests
+After Iteration 2: 68% (34/50) ✅ +8 tests
+After Iteration 3: 82% (41/50) ✅ +7 tests
+After Iteration 4: 88% (44/50) ✅✅ EXCEEDS 85% TARGET
+After Iteration 5: 92% (46/50) ✅✅✅ PRODUCTION READY
+
+
+PART 7: QUICK WINS
+================================================================================
+
+Immediate fixes that will have outsized impact:
+
+1. know_it_all: Add explicit arrogance phrase detection
+   Pattern: "I'm the best", "most skilled", "never wrong", "always right"
+   Impact: ~13 tests
+
+2. share_credit: Detect names + contribution verbs
+   Pattern: "[Name] (did|created|designed|built|handled)"
+   Impact: ~10 tests
+
+3. learner_mindset: Break free from 6.3 default
+   Force LLM to use 1-10 range, no clustering
+   Impact: ~11 tests
+
+4. support_growth: Fix 4.4 default trap
+   Actually analyze support language
+   Impact: ~5 tests
+
+Total quick wins: ~39 tests (78% pass rate) from simple fixes
+
+
+PART 8: VALIDATION STRATEGY
+================================================================================
+
+After each iteration:
+1. Run full 50-test suite
+2. Track pass rate improvement
+3. Verify no regressions in passing tests
+4. Document factor score changes
+5. Continue to next iteration if pass rate < 85%
+
+Target: 85%+ pass rate (43/50 tests) within 4-5 iterations
+
+================================================================================
+END OF DIAGNOSTIC ANALYSIS
+================================================================================

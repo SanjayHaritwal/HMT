@@ -236,7 +236,7 @@ def check_environment_variables() -> Tuple[bool, List[str]]:
         print(f"  → API key found: {api_key[:15]}...{api_key[-4:]}")
 
     # Check optional variables
-    model = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+    model = os.getenv("OPENROUTER_MODEL", "gpt-5-mini")
     print(f"  → Model: {model}")
 
     log_level = os.getenv("LOG_LEVEL", "INFO")

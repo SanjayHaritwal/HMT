@@ -1,18 +1,33 @@
 """
-LLM Client Service for OpenAI and OpenRouter API integration.
+LLM Client Service with OpenRouter primary and OpenAI fallback.
 
-This module provides an async client for interacting with OpenAI's API directly
-or via OpenRouter, which provides OpenAI-compatible endpoints for multiple LLM providers.
-Built-in retry logic, error handling, and timeout management included.
+This module provides an async client for LLM API calls with dual-provider support:
+- PRIMARY: OpenRouter API with model "openai/gpt-4o-mini"
+- FALLBACK: OpenAI API with model "gpt-4o-mini"
+Built-in retry logic, error handling, and automatic failover included.
 """
 
 import os
 import logging
 import json
+import asyncio
 from typing import Optional, Dict, Any, List
 from enum import Enum
+from pathlib import Path
 
 import aiohttp
+
+# Load .env file if it exists
+try:
+    from dotenv import load_dotenv
+    env_path = Path(__file__).parent.parent.parent.parent / '.env'
+    if env_path.exists():
+        load_dotenv(env_path)
+        logging.debug(f"Loaded environment from {env_path}")
+except ImportError:
+    # dotenv not installed, will use system environment variables
+    pass
+
 from tenacity import (
     retry,
     stop_after_attempt,
@@ -26,20 +41,16 @@ logger = logging.getLogger(__name__)
 
 
 class ModelName(str, Enum):
-    """Supported model names (OpenRouter format: provider/model)."""
-    # OpenAI models via OpenRouter
-    GPT_4 = "openai/gpt-4"
-    GPT_4_TURBO = "openai/gpt-4-turbo"
-    GPT_4O = "openai/gpt-4o"
-    GPT_4O_MINI = "openai/gpt-4o-mini"
-    GPT_35_TURBO = "openai/gpt-3.5-turbo"
+    """Supported model names."""
+    # Primary: OpenRouter format
+    OPENROUTER_GPT5_NANO = "openai/gpt-5-nano"  # Reasoning model
+    OPENROUTER_GPT4O_MINI = "openai/gpt-4o-mini"
+    OPENROUTER_GPT35_TURBO = "openai/gpt-3.5-turbo"
 
-    # Anthropic models via OpenRouter
-    CLAUDE_SONNET = "anthropic/claude-3-5-sonnet"
-    CLAUDE_OPUS = "anthropic/claude-3-opus"
-
-    # Google models via OpenRouter
-    GEMINI_PRO = "google/gemini-pro"
+    # Fallback: OpenAI direct format
+    OPENAI_GPT5_NANO = "gpt-5-nano"  # Reasoning model
+    OPENAI_GPT4O_MINI = "gpt-4o-mini"
+    OPENAI_GPT35_TURBO = "gpt-3.5-turbo"
 
 
 class LLMClientError(Exception):
@@ -64,78 +75,83 @@ class LLMRateLimitError(LLMClientError):
 
 class LLMClient:
     """
-    Async client for OpenAI and OpenRouter APIs with retry logic and error handling.
+    Async client for LLM APIs with OpenRouter primary and OpenAI fallback.
 
     This client handles:
-    - Async API calls to OpenAI directly or via OpenRouter (OpenAI-compatible)
+    - PRIMARY: OpenRouter API calls with model "openai/gpt-4o-mini"
+    - FALLBACK: OpenAI API calls with model "gpt-4o-mini" (if OpenRouter fails)
     - Automatic retries with exponential backoff
     - Timeout management
     - JSON response parsing
     - Error handling and logging
 
     Attributes:
-        model: Model name (OpenAI format: gpt-4o, or OpenRouter format: provider/model)
+        model: Primary model name (openai/gpt-4o-mini for OpenRouter)
+        fallback_model: Fallback model (gpt-4o-mini for OpenAI)
         temperature: Sampling temperature (0.0-2.0)
         max_tokens: Maximum tokens in response
         timeout: Request timeout in seconds
-        api_key: OpenAI or OpenRouter API key
-        base_url: API base URL (OpenAI or OpenRouter)
-        provider: Which provider is being used ("openai" or "openrouter")
+        openrouter_api_key: OpenRouter API key
+        openai_api_key: OpenAI API key (fallback)
+        openrouter_url: OpenRouter API endpoint
+        openai_url: OpenAI API endpoint
     """
 
     def __init__(
         self,
-        model: str = ModelName.GPT_4,
-        temperature: float = 0.3,
-        max_tokens: int = 2000,
-        timeout: int = 30,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None
+        model: str = ModelName.OPENROUTER_GPT4O_MINI,
+        temperature=0.3,  # Balanced for consistency and variation
+        max_tokens: int = 1500,  # Increased for detailed analysis
+        timeout: int = 45,  # Increased for longer responses
+        openrouter_api_key: Optional[str] = None,
+        openai_api_key: Optional[str] = None,
+        fallback_model: str = ModelName.OPENAI_GPT4O_MINI
     ):
         """
-        Initialize the LLM client.
+        Initialize the LLM client with dual provider support.
 
         Args:
-            model: Model name in OpenRouter format (default: openai/gpt-4)
-            temperature: Sampling temperature 0.0-2.0 (default: 0.3)
-            max_tokens: Maximum tokens in response (default: 2000)
-            timeout: Request timeout in seconds (default: 30)
-            api_key: API key (defaults to OPENAI_API_KEY or OPENROUTER_API_KEY env var)
-            base_url: API base URL (defaults based on which API key is found)
+            model: Primary model (openai/gpt-4o-mini for OpenRouter - fast model)
+            temperature: Sampling temperature 0.0-2.0 (default: 0.7 for varied responses)
+            max_tokens: Maximum tokens in response (default: 1500 for detailed analysis)
+            timeout: Request timeout in seconds (default: 45 for longer responses)
+            openrouter_api_key: OpenRouter API key (defaults to OPENROUTER_API_KEY env)
+            openai_api_key: OpenAI API key (defaults to OPENAI_API_KEY env)
+            fallback_model: Fallback model (gpt-4o-mini for OpenAI)
 
         Raises:
-            ValueError: If API key is not provided and not in environment
+            ValueError: If neither API key is provided
         """
         self.model = model
+        self.fallback_model = fallback_model
         self.temperature = max(0.0, min(2.0, temperature))
         self.max_tokens = max_tokens
         self.timeout = timeout
 
-        # Get API key from parameter or environment (check OpenAI first, then OpenRouter)
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY") or os.getenv("OPENROUTER_API_KEY")
-        if not self.api_key:
+        # Get API keys from parameters or environment
+        self.openrouter_api_key = openrouter_api_key or os.getenv("OPENROUTER_API_KEY")
+        self.openai_api_key = openai_api_key or os.getenv("OPENAI_API_KEY")
+
+        if not self.openrouter_api_key and not self.openai_api_key:
             raise ValueError(
-                "API key must be provided via parameter or "
-                "OPENAI_API_KEY or OPENROUTER_API_KEY environment variable"
+                "At least one API key must be provided:\n"
+                "- OPENROUTER_API_KEY environment variable (primary)\n"
+                "- OPENAI_API_KEY environment variable (fallback)"
             )
 
-        # Determine which provider is being used
-        self.provider = "openai" if os.getenv("OPENAI_API_KEY") and not api_key else "openrouter"
+        # Set API URLs
+        self.openrouter_url = "https://openrouter.ai/api/v1/chat/completions"
+        self.openai_url = "https://api.openai.com/v1/chat/completions"
 
-        # Set base URL based on provider
-        if base_url:
-            self.base_url = base_url
-        elif self.provider == "openai":
-            self.base_url = "https://api.openai.com/v1"
-        else:
-            self.base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-
-        self.api_url = f"{self.base_url}/chat/completions"
+        # Determine provider priority
+        self.primary_provider = "openrouter" if self.openrouter_api_key else "openai"
+        self.has_fallback = bool(self.openrouter_api_key and self.openai_api_key)
 
         logger.info(
-            f"Initialized LLM client with model={model}, "
-            f"temperature={temperature}, max_tokens={max_tokens}, "
-            f"provider={self.provider}, base_url={self.base_url}"
+            f"Initialized LLM client:\n"
+            f"  Primary: {self.primary_provider} with model={model}\n"
+            f"  Fallback: {'yes' if self.has_fallback else 'no'}\n"
+            f"  Temperature: {temperature}, Max tokens: {max_tokens}"
         )
 
     @retry(
@@ -153,10 +169,9 @@ class LLMClient:
         max_tokens: Optional[int] = None
     ) -> str:
         """
-        Get completion from OpenRouter API with retry logic.
+        Get completion from LLM API with retry logic and fallback.
 
-        This method sends a chat completion request to OpenRouter's API and
-        handles retries, timeouts, and error cases automatically.
+        This method tries OpenRouter first, then falls back to OpenAI if needed.
 
         Args:
             system_prompt: System message defining agent behavior
@@ -184,86 +199,178 @@ class LLMClient:
             {"role": "user", "content": user_prompt}
         ]
 
+        # Try primary provider (OpenRouter)
+        if self.openrouter_api_key:
+            try:
+                logger.debug(f"Trying OpenRouter with model={self.model}")
+                return await self._call_openrouter(
+                    messages, response_format, temp, max_tok
+                )
+            except Exception as e:
+                logger.warning(f"OpenRouter failed: {e}")
+                if not self.has_fallback:
+                    raise
+
+        # Fallback to OpenAI if primary failed or not available
+        if self.openai_api_key:
+            try:
+                logger.debug(f"Trying OpenAI fallback with model={self.fallback_model}")
+                return await self._call_openai(
+                    messages, response_format, temp, max_tok
+                )
+            except Exception as e:
+                logger.error(f"OpenAI fallback also failed: {e}")
+                raise
+
+        # This should never happen due to init check, but just in case
+        raise LLMClientError("No API providers available")
+
+    async def _call_openrouter(
+        self,
+        messages: List[Dict],
+        response_format: Optional[Dict],
+        temperature: float,
+        max_tokens: int
+    ) -> str:
+        """
+        Call OpenRouter API.
+
+        Args:
+            messages: Chat messages
+            response_format: Optional response format
+            temperature: Temperature setting
+            max_tokens: Max tokens setting
+
+        Returns:
+            Response content string
+
+        Raises:
+            LLMAPIError, LLMRateLimitError, asyncio.TimeoutError
+        """
         payload = {
-            "model": self.model,
+            "model": self.model,  # "openai/gpt-5-nano"
             "messages": messages,
-            "temperature": temp,
-            "max_tokens": max_tok
+            "temperature": temperature,
+            "max_tokens": max_tokens
         }
 
-        # Add response format if specified (for JSON mode)
         if response_format:
             payload["response_format"] = response_format
 
         headers = {
-            "Authorization": f"Bearer {self.api_key}",
+            "Authorization": f"Bearer {self.openrouter_api_key}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://github.com/ahp-humility",
+            "X-Title": "AHP Humility Scoring System"
+        }
+
+        return await self._make_api_call(
+            self.openrouter_url,
+            payload,
+            headers,
+            "OpenRouter"
+        )
+
+    async def _call_openai(
+        self,
+        messages: List[Dict],
+        response_format: Optional[Dict],
+        temperature: float,
+        max_tokens: int
+    ) -> str:
+        """
+        Call OpenAI API (fallback).
+
+        Args:
+            messages: Chat messages
+            response_format: Optional response format
+            temperature: Temperature setting
+            max_tokens: Max tokens setting
+
+        Returns:
+            Response content string
+
+        Raises:
+            LLMAPIError, LLMRateLimitError, asyncio.TimeoutError
+        """
+        payload = {
+            "model": self.fallback_model,  # "gpt-5-nano"
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens
+        }
+
+        if response_format:
+            payload["response_format"] = response_format
+
+        headers = {
+            "Authorization": f"Bearer {self.openai_api_key}",
             "Content-Type": "application/json"
         }
 
-        # Add OpenRouter-specific headers if using OpenRouter
-        if self.provider == "openrouter":
-            headers["HTTP-Referer"] = "http://localhost:3000"
-            headers["X-Title"] = "AHP Humility Testing"
-
-        logger.debug(
-            f"Sending request to {self.provider}: model={self.model}, "
-            f"temperature={temp}, max_tokens={max_tok}"
+        return await self._make_api_call(
+            self.openai_url,
+            payload,
+            headers,
+            "OpenAI"
         )
 
-        try:
-            # Create timeout object
-            timeout = aiohttp.ClientTimeout(total=self.timeout)
+    async def _make_api_call(
+        self,
+        url: str,
+        payload: Dict,
+        headers: Dict,
+        provider_name: str
+    ) -> str:
+        """
+        Make the actual API call to specified provider.
 
-            async with aiohttp.ClientSession(timeout=timeout) as session:
-                async with session.post(
-                    self.api_url,
-                    json=payload,
-                    headers=headers
-                ) as response:
-                    # Read response body
-                    response_text = await response.text()
+        Args:
+            url: API endpoint URL
+            payload: Request payload with model, messages, etc.
+            headers: Request headers
+            provider_name: Provider name for logging
 
-                    # Handle different status codes
-                    if response.status == 200:
-                        return await self._parse_success_response(response_text)
-                    elif response.status == 429:
-                        raise LLMRateLimitError(
-                            f"Rate limit exceeded: {response_text}"
-                        )
-                    elif response.status >= 500:
-                        raise LLMAPIError(
-                            f"{self.provider} server error ({response.status}): {response_text}"
-                        )
-                    else:
-                        raise LLMAPIError(
-                            f"API error ({response.status}): {response_text}"
-                        )
+        Returns:
+            Response content string
 
-        except aiohttp.ClientTimeout:
-            error_msg = f"Request timed out after {self.timeout} seconds"
-            logger.error(error_msg)
-            raise LLMTimeoutError(error_msg)
+        Raises:
+            LLMAPIError, LLMRateLimitError, asyncio.TimeoutError
+        """
+        timeout = aiohttp.ClientTimeout(total=self.timeout)
 
-        except aiohttp.ClientError as e:
-            error_msg = f"HTTP client error: {str(e)}"
-            logger.error(error_msg)
-            raise LLMAPIError(error_msg)
+        async with aiohttp.ClientSession(timeout=timeout) as session:
+            async with session.post(url, json=payload, headers=headers) as response:
+                # Read response body
+                response_text = await response.text()
 
-        except (LLMAPIError, LLMTimeoutError, LLMRateLimitError):
-            # Re-raise our custom exceptions
-            raise
+                # Handle different status codes
+                if response.status == 200:
+                    return await self._parse_success_response(response_text, provider_name)
+                elif response.status == 429:
+                    raise LLMRateLimitError(
+                        f"{provider_name} rate limit exceeded: {response_text}"
+                    )
+                elif response.status >= 500:
+                    raise LLMAPIError(
+                        f"{provider_name} server error ({response.status}): {response_text}"
+                    )
+                else:
+                    raise LLMAPIError(
+                        f"{provider_name} API error ({response.status}): {response_text}"
+                    )
 
-        except Exception as e:
-            error_msg = f"Unexpected error during API call: {str(e)}"
-            logger.error(error_msg, exc_info=True)
-            raise LLMClientError(error_msg)
-
-    async def _parse_success_response(self, response_text: str) -> str:
+    async def _parse_success_response(
+        self,
+        response_text: str,
+        provider_name: str
+    ) -> str:
         """
         Parse successful API response and extract content.
 
         Args:
             response_text: Raw response text from API
+            provider_name: Provider name for logging
 
         Returns:
             Content string from the assistant's message
@@ -277,19 +384,37 @@ class LLMClient:
             # Extract content from response
             choices = response_json.get("choices", [])
             if not choices:
-                raise LLMClientError("No choices in API response")
+                raise LLMClientError(f"No choices in {provider_name} response")
 
             message = choices[0].get("message", {})
             content = message.get("content", "")
 
+            # Handle reasoning models (gpt-5-nano, o1, etc.) that return empty content
             if not content:
-                raise LLMClientError("Empty content in API response")
+                # Check for reasoning field (used by reasoning models)
+                reasoning = message.get("reasoning", "")
+                if reasoning:
+                    logger.info(f"{provider_name} returned reasoning model response")
+                    content = reasoning
+                else:
+                    # Check reasoning_details for summary
+                    reasoning_details = message.get("reasoning_details", [])
+                    if reasoning_details:
+                        for detail in reasoning_details:
+                            if detail.get("type") == "reasoning.summary":
+                                content = detail.get("summary", "")
+                                logger.info(f"{provider_name} using reasoning summary")
+                                break
+
+            if not content:
+                raise LLMClientError(f"Empty content in {provider_name} response")
 
             # Log token usage
             usage = response_json.get("usage", {})
             if usage:
                 logger.debug(
-                    f"Token usage - prompt: {usage.get('prompt_tokens', 0)}, "
+                    f"{provider_name} token usage - "
+                    f"prompt: {usage.get('prompt_tokens', 0)}, "
                     f"completion: {usage.get('completion_tokens', 0)}, "
                     f"total: {usage.get('total_tokens', 0)}"
                 )
@@ -297,12 +422,12 @@ class LLMClient:
             return content
 
         except json.JSONDecodeError as e:
-            error_msg = f"Failed to parse JSON response: {str(e)}"
+            error_msg = f"Failed to parse {provider_name} JSON response: {str(e)}"
             logger.error(error_msg)
             raise LLMClientError(error_msg)
 
         except KeyError as e:
-            error_msg = f"Missing expected key in response: {str(e)}"
+            error_msg = f"Missing expected key in {provider_name} response: {str(e)}"
             logger.error(error_msg)
             raise LLMClientError(error_msg)
 
@@ -314,7 +439,7 @@ class LLMClient:
         max_tokens: Optional[int] = None
     ) -> Dict[str, Any]:
         """
-        Get JSON completion from OpenRouter API.
+        Get JSON completion from LLM API.
 
         This is a convenience method that requests JSON format and
         automatically parses the response.
@@ -373,8 +498,6 @@ class LLMClient:
         Raises:
             LLMClientError: If any request fails after retries
         """
-        import asyncio
-
         tasks = [
             self.complete(
                 system_prompt=sys_prompt,
@@ -436,30 +559,63 @@ class LLMClient:
             self.timeout = timeout
             logger.info(f"Updated timeout to {timeout}")
 
-    async def health_check(self) -> bool:
+    async def health_check(self) -> Dict[str, Any]:
         """
-        Perform a health check by making a minimal API call.
+        Perform a health check by making a minimal API call to both providers.
 
         Returns:
-            True if API is accessible, False otherwise
+            Dictionary with health status for each provider
         """
-        try:
-            await self.complete(
-                system_prompt="You are a helpful assistant.",
-                user_prompt="Say 'OK' if you can read this.",
-                max_tokens=10
-            )
-            logger.info("LLM client health check passed")
-            return True
-        except Exception as e:
-            logger.error(f"LLM client health check failed: {e}")
-            return False
+        status = {
+            "openrouter": {"available": False, "error": None},
+            "openai": {"available": False, "error": None}
+        }
+
+        # Test OpenRouter if key available
+        if self.openrouter_api_key:
+            try:
+                await self.complete(
+                    system_prompt="You are a helpful assistant.",
+                    user_prompt="Say 'OK' if you can read this.",
+                    max_tokens=10
+                )
+                status["openrouter"]["available"] = True
+                logger.info("OpenRouter health check passed")
+            except Exception as e:
+                status["openrouter"]["error"] = str(e)
+                logger.error(f"OpenRouter health check failed: {e}")
+
+        # Test OpenAI if key available
+        if self.openai_api_key:
+            try:
+                # Temporarily switch to OpenAI only
+                temp_openrouter_key = self.openrouter_api_key
+                self.openrouter_api_key = None
+
+                await self.complete(
+                    system_prompt="You are a helpful assistant.",
+                    user_prompt="Say 'OK' if you can read this.",
+                    max_tokens=10
+                )
+                status["openai"]["available"] = True
+                logger.info("OpenAI health check passed")
+
+                # Restore OpenRouter key
+                self.openrouter_api_key = temp_openrouter_key
+            except Exception as e:
+                status["openai"]["error"] = str(e)
+                logger.error(f"OpenAI health check failed: {e}")
+                # Restore OpenRouter key even on error
+                self.openrouter_api_key = temp_openrouter_key
+
+        return status
 
     def __repr__(self) -> str:
         """String representation of client."""
         return (
-            f"LLMClient(model={self.model}, "
-            f"temperature={self.temperature}, "
-            f"max_tokens={self.max_tokens}, "
-            f"timeout={self.timeout})"
+            f"LLMClient(\n"
+            f"  primary={self.primary_provider}, model={self.model}\n"
+            f"  fallback={'yes' if self.has_fallback else 'no'}\n"
+            f"  temperature={self.temperature}, max_tokens={self.max_tokens}\n"
+            f")"
         )

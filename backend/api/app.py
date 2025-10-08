@@ -251,7 +251,7 @@ async def startup_event():
             config={
                 'llm_weight': 0.6,
                 'rule_weight': 0.4,
-                'model': 'openai/gpt-4o-mini',
+                'model': 'gpt-5-nano',
                 'temperature': 0.3
             }
         )
@@ -260,7 +260,7 @@ async def startup_event():
                 'llm_weight': 0.5,
                 'rule_weight': 0.3,
                 'evolution_weight': 0.2,
-                'model': 'openai/gpt-4o-mini',
+                'model': 'gpt-5-nano',
                 'temperature': 0.3
             }
         )

@@ -704,11 +704,13 @@ class InterviewApp:
                             )
 
                             # Microphone Recording
-                            gr.Markdown("### <� Microphone (auto)")
+                            gr.Markdown("### 🎤 Microphone (auto)")
                             audio_input = gr.Audio(
                                 sources=["microphone"],
                                 type="filepath",
-                                label="Record Answer"
+                                label="Record Answer",
+                                format="wav",  # Request WAV format for better compatibility
+                                show_download_button=True
                             )
 
                             process_answer_btn = gr.Button(

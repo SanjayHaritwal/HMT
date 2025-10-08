@@ -282,7 +282,7 @@ async def run_example_analysis():
 
         # Configuration for agents (using OpenRouter format)
         config = {
-            "llm_model": "openai/gpt-4o-mini",  # OpenRouter format: provider/model
+            "llm_model": "gpt-5-nano",  # OpenRouter format: provider/model
             "llm_temperature": 0.3,
             "llm_max_tokens": 2000,
             "llm_timeout": 30,

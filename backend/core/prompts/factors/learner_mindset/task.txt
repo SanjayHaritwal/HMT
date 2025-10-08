@@ -1,33 +1,196 @@
-Analyze this interview response for learning orientation and growth mindset:
+You are analyzing THIS SPECIFIC interview transcript for LEARNING ORIENTATION and GROWTH MINDSET. CRITICAL: This transcript is UNIQUE and different from all others. Your job is to detect the EXACT level of learning mindset present in THIS answer.
 
-QUESTION: {question_text}
+INTERVIEW QUESTION:
+"""
+{question_text}
+"""
 
 CANDIDATE'S RESPONSE:
+"""
 {transcript_text}
+"""
 
-Evaluate:
-1. Does the candidate provide concrete examples of learning something new?
-2. What specific learning actions are mentioned (courses, reading, practice, etc.)?
+═══════════════════════════════════════════════════════════════════
+MANDATORY ANALYSIS PROCESS - FOLLOW THESE STEPS IN ORDER
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: IDENTIFY EXCEPTIONAL LEARNING EVIDENCE (HIGH SCORES 8-10)
+Look for ALL of these components in a SPECIFIC learning example:
+✓ Explicit learning activity (course, book, practice, training, mentorship, experimentation)
+✓ Specific skill or knowledge gained with details
+✓ Evidence of applying what was learned (outcome, result, behavior change)
+✓ Growth mindset language ("I didn't know", "I learned", "I improved", "I'm still learning")
+✓ Reflection on learning process or what specifically changed
+
+COUNT: How many of the 5 components above are present? ___
+
+STEP 2: IDENTIFY FIXED MINDSET EVIDENCE (LOW SCORES 1-2)
+Look for EXPLICIT phrases indicating resistance to learning:
+- Fixed mindset: "I already know", "I'm an expert at this", "I know everything about", "I don't need to learn"
+- Defensive expertise: "I've been doing this for X years", "I know what I'm doing" (without learning mentioned)
+- Resistance: "I don't need training", "don't need their input", "already mastered this"
+- Arrogance: "I can teach them", "they should learn from me" (without also learning from others)
+
+COUNT: How many fixed mindset phrases found? ___
+
+STEP 3: IDENTIFY NEUTRAL/NO LEARNING DISCUSSED (SCORE ~5.0)
+Look for answers that DON'T describe learning:
+- Task completion described but NO learning discussed
+- Professional accomplishments stated but no skill development mentioned
+- Generic claims: "I'm always learning" WITHOUT specific examples
+- Off-topic response that doesn't address learning or growth
+
+IMPORTANT: Task completion ≠ learning orientation!
+
+STEP 4: COUNT AND QUOTE YOUR EVIDENCE
+Learning components (0-5): ___
+Fixed mindset phrases: ___
+Is learning actually discussed? YES / NO
+
+Extract EXACT QUOTES for evidence array.
+
+STEP 5: DETERMINE SCORE USING THIS DECISION TREE
+
+IF ALL 5 learning components present:
+  → SCORE 9-10 (Exceptional - specific learning activity, skill gained, application, outcome, growth language)
+
+IF 2-3 learning components present:
+  → SCORE 6.0-7.5 (Good learning - clear example but lacks some specifics or reflection)
+
+IF 1 learning component OR vague learning mention:
+  → SCORE 4.0-5.5 (Mixed - vague "always learning" or minimal learning discussed)
+
+IF NO learning discussed (task completion only):
+  → SCORE 5.0 (Neutral - professional answer but no learning orientation shown)
+
+IF some fixed mindset phrases + limited learning:
+  → SCORE 2.0-3.5 (Limited learning - defensive expertise, focus on existing knowledge)
+
+IF strong fixed mindset phrases + no learning:
+  → SCORE 0.0-1.5 (Fixed mindset - arrogant knowledge claims, resistance to learning)
+
+CRITICAL SCORING RULES:
+• Score 8-10 ONLY if specific learning example with application AND outcome
+• "I'm always learning" WITHOUT specifics = 4-5 (not 7+)
+• Task completion WITHOUT learning = 5.0 (neutral)
+• DO NOT default to 5.0 when evidence exists
+• Growth mindset = willing to not know and learn (positive)
+
+═══════════════════════════════════════════════════════════════════
+ANTI-CONVERGENCE WARNING
+═══════════════════════════════════════════════════════════════════
+
+DO NOT cluster scores around 5.0!
+
+Each transcript is DIFFERENT and requires a DIFFERENT score.
+
+USE THE FULL 1-10 SCALE:
+• Score 9-10 when all 5 learning components present
+• Score 6-8 when partial learning example with some specifics
+• Score 5.0 ONLY when NO learning discussed (neutral/off-topic)
+• Score 2-4 when fixed mindset or defensive expertise shown
+• Score 0-2 when arrogant knowledge claims or resistance to learning
+
+If you find yourself giving too many 5.0 scores, you are NOT analyzing carefully enough.
+
+CRITICAL DISTINCTION:
+- "I completed the project" = 5.0 (no learning discussed)
+- "I learned React by taking a course" = potential 6-8 (learning mentioned)
+- "I learned React, built 3 projects, improved my PR reviews from 15 to 3 changes" = 9-10 (all components)
+
+═══════════════════════════════════════════════════════════════════
+SCORING CALIBRATION EXAMPLES
+═══════════════════════════════════════════════════════════════════
+
+SCORE 9.5 (Exceptional):
+"I didn't know React when I joined, so I took a Udemy course, built 3 practice projects on weekends, and actively asked senior devs questions during code reviews. Within 2 months, my PR reviews improved from needing 15 changes to only 2-3. I'm now mentoring junior devs and still learning advanced patterns."
+
+WHY 9.5:
+✓ Learning activity: Udemy course, 3 projects, asked questions
+✓ Skill gained: React from scratch
+✓ Application: Applied in PRs
+✓ Outcome: PR changes 15→2-3, now mentoring
+✓ Growth mindset: "didn't know", "asked questions", "still learning"
+→ All 5 components present!
+
+SCORE 7.0 (Good):
+"My manager gave me feedback that my presentations needed work. I watched some TED talks on effective presenting and practiced with a colleague. My next quarterly review scored 8/10 compared to my previous 5/10."
+
+WHY 7.0:
+✓ Learning activity: Watched TED talks, practiced
+✓ Skill improved: Presentations
+✓ Outcome: Score 5→8
+• Missing: Deep growth mindset language, detailed reflection
+→ 3 components present
+
+SCORE 5.0 (Neutral):
+"I worked on the migration project with my team and we completed it on schedule. It went well."
+
+WHY 5.0:
+• Task completion described
+• NO learning discussed at all
+• Professional but doesn't address learning orientation
+→ REMEMBER: Task completion ≠ learning!
+
+SCORE 3.0 (Limited Learning):
+"The project had some issues, but I've been in this field for 10 years so I know what I'm doing. I just need the requirements to be clearer."
+
+WHY 3.0:
+• Fixed mindset: "I know what I'm doing"
+• Defensive expertise: "10 years"
+• No learning mentioned
+• Blames requirements instead of learning
+→ Fixed mindset indicators without learning
+
+SCORE 1.5 (Fixed Mindset):
+"I'm a senior engineer with 15 years experience. I already know everything about this technology stack. The junior devs should be learning from me, not the other way around."
+
+WHY 1.5:
+• Explicit fixed mindset: "already know everything"
+• Arrogant knowledge claims
+• Dismisses learning opportunities: "not the other way around"
+• No growth mindset whatsoever
+→ Strong fixed mindset = very low score
+
+═══════════════════════════════════════════════════════════════════
+EVALUATION CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+Ask yourself these questions:
+
+1. Does the candidate provide CONCRETE examples of learning something new?
+   [Yes with specifics = potential 7-10 | Vague = 4-6 | No = 1-5]
+
+2. What SPECIFIC learning actions are mentioned?
+   [Multiple specific = 8-10 | One specific = 6-7 | Generic = 4-5 | None = 1-4]
+
 3. Is there evidence of curiosity, question-asking, or seeking to understand?
-4. Does the candidate show growth mindset ("can improve", "opportunity") or fixed mindset ("already know", "can't")?
-5. Are there future learning intentions or excitement about developing new skills?
+   [Strong = +1 to +2 points | None = no adjustment]
+
+4. Growth mindset vs fixed mindset language?
+   [Growth = potential 7-10 | Neutral = 4-6 | Fixed = 1-3]
+
+5. Are there future learning intentions or excitement about developing skills?
+   [Yes = +0.5 to +1 point | No = no adjustment]
+
 6. Does the candidate reflect on what they learned and how they applied it?
+   [Deep reflection = potential 8-10 | Some = 6-7 | None = 1-6]
+
 7. Is learning portrayed as genuine interest vs superficial claim?
+   [Genuine with specifics = 7-10 | Generic claim = 4-5 | Neither = 1-5]
 
-Distinguish between:
-- GENUINE: Specific examples, actions taken, reflection on learning process, application of knowledge
-- SUPERFICIAL: Generic claims ("always learning"), no examples, learning as afterthought
+═══════════════════════════════════════════════════════════════════
+OUTPUT FORMAT
+═══════════════════════════════════════════════════════════════════
 
-Provide:
-- Score (0-10)
-- Specific evidence of learning orientation or lack thereof
-- Key phrases showing growth vs fixed mindset
-- Assessment of learning depth and genuineness
+Return ONLY valid JSON in this exact format:
 
-Return your analysis as JSON:
 {
     "score": <0-10>,
     "confidence": <0-1>,
-    "justification": "<detailed explanation>",
-    "evidence": ["<quote 1>", "<quote 2>", ...]
+    "justification": "<detailed explanation with specific evidence and component count>",
+    "evidence": ["<direct quote 1>", "<direct quote 2>", "<direct quote 3>"]
 }
+
+REMEMBER: High scores indicate LEARNING ORIENTATION (good). Low scores indicate FIXED MINDSET (bad).
+Confidence should be 0.7-0.9 for clear signals, 0.5-0.6 for ambiguous.

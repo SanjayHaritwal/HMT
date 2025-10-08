@@ -74,7 +74,7 @@ class FactorScore(BaseModel):
         factor_name: The humility factor being scored
         score: Numerical score from 0 (low humility) to 10 (high humility)
         confidence: Agent's confidence in the score (0.0 to 1.0)
-        justification: Brief explanation of the score (max 200 chars)
+        justification: Explanation of the score (max 500 chars)
         evidence_spans: Text excerpts supporting the score
         agent_id: Identifier of the agent that produced this score
         metadata: Optional additional information from the agent
@@ -83,8 +83,8 @@ class FactorScore(BaseModel):
     factor_name: FactorName = Field(..., description="Humility factor being assessed")
     score: float = Field(..., ge=0.0, le=10.0, description="Score from 0-10")
     confidence: float = Field(..., ge=0.0, le=1.0, description="Confidence level 0-1")
-    justification: str = Field(..., max_length=200, min_length=10,
-                               description="Brief explanation of score")
+    justification: str = Field(..., max_length=500, min_length=10,
+                               description="Explanation of score (max 500 chars)")
     evidence_spans: List[EvidenceSpan] = Field(
         default_factory=list,
         description="Supporting evidence from transcript",

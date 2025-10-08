@@ -43,42 +43,114 @@ class ShareCreditAgent(LLMAgent):
     the contributions of others, particularly in team settings.
     """
 
-    # Credit-sharing patterns (positive indicators)
+    # Credit-sharing patterns (positive indicators) - EXPANDED FOR BETTER DETECTION
     CREDIT_PATTERNS = {
         'explicit_credit': [
+            # Tier 1: Strong explicit credit (15 patterns)
             r'\b(?:thanks? to|credit (?:goes )?to|couldn\'?t have (?:done|achieved) (?:it )?without)\b',
             r'\b(?:with (?:the )?help (?:of|from)|helped by|supported by|assisted by)\b',
-            r'\b(?:because of|due to|thanks to) (?:my )?(team|colleague|manager|mentor)\b',
-            r'\b(?:they|he|she|colleague) (?:really )?(?:helped|contributed|made it possible)\b',
+            r'\b(?:because of|due to|enabled by|made possible by)\b',
+            r'\b(?:they|he|she|colleague|teammate) (?:really )?(?:helped|contributed|made it possible)\b',
+            r'\b(?:grateful|thankful|owe (?:it )?to|indebted to)\b',
+            r'\b(?:appreciate|value|recognize) (?:the )?(?:help|support|contribution)\b',
+            r'\b(?:their|his|her) (?:idea|work|design|code|effort|contribution)\b',
+            r'\b(?:wouldn\'?t|couldn\'?t) (?:have )?(done|succeeded|achieved) (?:it )?without\b',
+            r'\b(?:all credit|full credit|credit) (?:goes )?to (?:them|him|her)\b',
+            r'\b(?:they did|he did|she did) (?:the|most of the|all the)\b',
+            r'\b(?:big|huge|major) (?:thanks|shoutout|credit) to\b',
+            r'\b(?:props to|kudos to|hat tip to|acknowledgment to)\b',
+            r'\b(?:inspired by|built on|learned from|guided by)\b',
+            r'\b(?:their expertise|their knowledge|their skills) (?:was|were) (?:crucial|key|essential)\b',
+            r'\b(?:leaned on|relied on|depended on) (?:them|him|her|the team)\b',
         ],
         'team_achievement': [
+            # Tier 2: Team effort mentions (20 patterns)
             r'\b(?:(?:our|the) team|we as a team|team effort|collective effort)\b',
             r'\b(?:we (?:all )?(?:worked|collaborated|achieved|accomplished|succeeded))\b',
             r'\b(?:together (?:we|with)|collaborative|jointly|combined efforts?)\b',
             r'\b(?:group achievement|shared success|team success|collective win)\b',
+            r'\b(?:team (?:really )?(?:pulled through|came together|delivered|succeeded))\b',
+            r'\b(?:collaboration (?:with|between)|coordinated (?:with|effort))\b',
+            r'\b(?:cross-functional|multi-team|inter-team) (?:effort|collaboration|work)\b',
+            r'\b(?:everyone|whole team|entire team) (?:contributed|pitched in|helped)\b',
+            r'\b(?:team\'?s|our) (?:combined|collective|joint) (?:effort|work|success)\b',
+            r'\b(?:working|partnering|collaborating) (?:closely )?with (?:the team|others)\b',
+            r'\b(?:group|team) (?:brainstorming|discussion|collaboration|synergy)\b',
+            r'\b(?:it|this) was (?:a |an )?(?:team|group|collective|joint) (?:effort|achievement)\b',
+            r'\b(?:we|us) (?:as a )?(?:unit|whole|group|team)\b',
+            r'\b(?:our|the) (?:shared|common|collective) (?:goal|vision|objective)\b',
+            r'\b(?:pooled|combined|joined) (?:our )?(?:resources|efforts|expertise|knowledge)\b',
+            r'\b(?:team|group|collective) (?:dynamic|chemistry|collaboration|coordination)\b',
+            r'\b(?:distributed|shared|divided) (?:the )?(?:work|tasks|responsibilities)\b',
+            r'\b(?:each|every) (?:team )?member (?:contributed|played a role|helped)\b',
+            r'\b(?:mutual|reciprocal|two-way) (?:support|collaboration|effort)\b',
+            r'\b(?:win|success|achievement) for (?:the |our )?team\b',
         ],
         'individual_acknowledgment': [
-            r'\b(?:my (?:colleague|teammate|manager|mentor)|(?:a )?team member) (?:\w+ )?(?:suggested|helped|contributed|provided)\b',
-            r'\b(?:one of|another) (?:my )?(?:colleague|teammate) (?:came up with|had the idea|figured out)\b',
-            r'\b(?:learned|got help|received guidance|was mentored) (?:from|by)\b',
+            # Tier 1: Naming specific people (15 patterns)
+            r'\b(?:my (?:colleague|teammate|manager|mentor|lead|senior)|(?:a )?team member) (?:\w+ )?(?:suggested|helped|contributed|provided)\b',
+            r'\b(?:one of|another) (?:my )?(?:colleague|teammate|peer) (?:came up with|had the idea|figured out)\b',
+            r'\b(?:learned|got help|received guidance|was mentored|was coached) (?:from|by)\b',
+            r'\b\w+\'?s (?:idea|suggestion|design|work|code|approach|solution)\b',  # Possessive names
+            r'\b(?:asked|consulted|reached out to) (?:\w+ |my )?(?:colleague|teammate|mentor|expert)\b',
+            r'\b(?:input|feedback|advice|guidance) from (?:\w+ |my )?(?:colleague|peer|senior|manager)\b',
+            r'\b(?:worked (?:closely )?with|paired with|collaborated with) \w+\b',  # Specific name
+            r'\b\w+ (?:was|proved) (?:invaluable|crucial|instrumental|key|essential)\b',
+            r'\b(?:leverage|leveraged|used|applied) \w+\'?s (?:expertise|knowledge|skills|experience)\b',
+            r'\b(?:benefited from|gained from) \w+\'?s (?:help|support|guidance|mentorship)\b',
+            r'\b\w+ (?:taught|showed|explained|demonstrated) (?:me|us|the team)\b',
+            r'\b(?:couldn\'?t have done it without) \w+\b',
+            r'\b\w+ (?:deserves|gets|earned) (?:the )?credit\b',
+            r'\b(?:shoutout|props|thanks) to \w+\b',
+            r'\b\w+ (?:really )?(?:helped|supported|guided|mentored) (?:me|us)\b',
         ],
         'shared_responsibility': [
+            # Tier 3: Shared work indicators (10 patterns)
             r'\b(?:we (?:all )?(?:share|split|divide[d]?) (?:the )?(work|responsibility|tasks?))\b',
             r'\b(?:everyone (?:played|had) (?:a )?(?:role|part|contribution))\b',
             r'\b(?:it was a joint|combined|shared) (?:effort|project|initiative)\b',
+            r'\b(?:distributed|delegated|allocated) (?:tasks|work|responsibilities)\b',
+            r'\b(?:each|every) (?:person|member) (?:owned|handled|took) (?:a |their )(?:part|piece|section)\b',
+            r'\b(?:collaborative|cooperative|team-based) (?:approach|work|effort)\b',
+            r'\b(?:different|various) (?:people|members|teammates) (?:contributed|handled)\b',
+            r'\b(?:no single|not one) person (?:did|could do|was responsible for) (?:it all|everything)\b',
+            r'\b(?:multiple|many|several) (?:contributors|people|members) (?:involved|participated)\b',
+            r'\b(?:shared|collective|joint) (?:ownership|accountability|responsibility)\b',
         ]
     }
 
-    # Solo/self-attribution patterns (negative indicators)
+    # Solo/self-attribution patterns (negative indicators) - EXPANDED
     SOLO_PATTERNS = {
         'exclusive_claims': [
+            # Strong solo claims (15 patterns)
             r'\bI (?:single-handedly|alone|by myself|personally|independently) (?:did|built|created|achieved|completed|solved)\b',
-            r'\b(?:all|entirely|solely|only) (?:my|me)\b',
+            r'\b(?:all|entirely|solely|only|purely|completely) (?:my|me)\b',
             r'\bI (?:was|am) (?:the )?(?:only one|sole person) (?:who|to)\b',
+            r'\bI did (?:it |this |that )?(?:all |everything |the whole thing)?(?:alone|myself|independently)\b',
+            r'\b(?:no one|nobody) else (?:did|contributed|helped|was involved)\b',
+            r'\bI (?:was|am) (?:the )?(?:sole|only) (?:contributor|developer|designer|architect)\b',
+            r'\b(?:100%|completely|totally|entirely) (?:my|me|mine)\b',
+            r'\bI took (?:all |full )?(?:responsibility|ownership|charge) (?:of|for) (?:everything|it all)\b',
+            r'\b(?:everything|all of it) was (?:done |completed |built )?by me\b',
+            r'\bI (?:owned|controlled|managed) (?:the )?(?:entire|whole|complete) (?:project|process)\b',
+            r'\b(?:without|with no) (?:any |significant )?(?:help|assistance|support|input) (?:from others|from anyone)\b',
+            r'\bI (?:handled|managed|completed) (?:every|all) (?:aspect|part|piece|detail)\b',
+            r'\bstart to finish,? (?:it was )?all me\b',
+            r'\b(?:my|I) (?:solo|individual|independent) (?:work|project|effort|achievement)\b',
+            r'\bI (?:never|didn\'?t) (?:need|require|use|get) (?:any )?help\b',
         ],
         'possessive_claims': [
+            # Self-attribution without team (10 patterns)
             r'\b(?:my|I) (?:idea|concept|innovation|invention|solution|approach)\b(?! (?:was|came) (?:from|inspired))',
             r'\bI (?:came up with|invented|created|developed|designed) (?:the|this|that)\b',
+            r'\b(?:my|I) (?:creation|design|architecture|implementation)\b',
+            r'\bI (?:built|made|wrote|coded|developed) (?:it |this |that |the )?(?:all |everything)?(?:from scratch)?\b',
+            r'\b(?:my|I) (?:breakthrough|discovery|finding|insight)\b',
+            r'\bI (?:figured out|solved|cracked|resolved) (?:the|this|that) (?:by myself|on my own)\b',
+            r'\b(?:my|I) (?:unique|novel|original|innovative) (?:approach|solution|method)\b',
+            r'\bI (?:pioneered|innovated|originated|initiated) (?:this|that|the)\b',
+            r'\b(?:my|I) (?:proprietary|exclusive|signature) (?:method|technique|approach)\b',
+            r'\bI (?:am|was) (?:the )?(?:originator|creator|inventor|author) of\b',
         ],
     }
 
@@ -95,9 +167,9 @@ class ShareCreditAgent(LLMAgent):
             agent_id="share_credit_agent",
             factors=[FactorName.SHARE_CREDIT],
             config={
-                "model": "gpt-4o-mini",
-                "temperature": 0.3,
-                "max_tokens": 2000
+                "model": "openai/gpt-5-mini",
+                "temperature": 0.0,
+                "max_tokens": 1000
             }
         )
 
@@ -187,49 +259,100 @@ class ShareCreditAgent(LLMAgent):
         metadata['team_references_count'] = team_count
         metadata['i_to_we_ratio'] = round(i_count / we_count, 2) if we_count > 0 else i_count
 
-        # Calculate base score from credit patterns
-        score = 5.0  # Start neutral
+        # TIER-BASED SCORING LOGIC (improved from static adjustments)
+        total_explicit = metadata['explicit_credit_count']
+        total_individual = metadata['individual_acknowledgment_count']
+        total_team = metadata['team_achievement_count']
+        total_shared = metadata['shared_responsibility_count']
+        total_exclusive = metadata['exclusive_claims_count']
+        total_possessive = metadata['possessive_claims_count']
 
-        # Positive adjustments for credit-sharing
-        if metadata['explicit_credit_count'] > 0:
-            score += min(metadata['explicit_credit_count'] * 1.5, 3.0)
+        # Calculate total positive and negative signals
+        total_credit = total_explicit + total_individual
+        total_generic_team = total_team + total_shared
+        total_solo = total_exclusive + total_possessive
 
-        if metadata['individual_acknowledgment_count'] > 0:
-            score += min(metadata['individual_acknowledgment_count'] * 1.0, 2.0)
+        # COMPREHENSIVE LOGGING
+        self.logger.info(f"[share_credit] Pattern matches:")
+        self.logger.info(f"  Explicit credit: {total_explicit}")
+        self.logger.info(f"  Individual acknowledgment: {total_individual}")
+        self.logger.info(f"  Team achievement: {total_team}")
+        self.logger.info(f"  Shared responsibility: {total_shared}")
+        self.logger.info(f"  Exclusive claims: {total_exclusive}")
+        self.logger.info(f"  Possessive claims: {total_possessive}")
+        self.logger.info(f"  Total credit signals: {total_credit}")
+        self.logger.info(f"  Total generic team: {total_generic_team}")
+        self.logger.info(f"  Total solo signals: {total_solo}")
 
-        if metadata['team_achievement_count'] > 0:
-            score += min(metadata['team_achievement_count'] * 0.5, 1.5)
+        # TIER-BASED DECISION TREE
+        score = 5.0  # Default neutral
+        confidence = 0.7
 
-        if metadata['shared_responsibility_count'] > 0:
-            score += min(metadata['shared_responsibility_count'] * 0.5, 1.0)
+        # Exceptional credit-sharing (8.5-10)
+        if total_credit >= 3:
+            score = 9.5
+            confidence = 0.95
+        elif total_credit >= 2:
+            score = 9.0
+            confidence = 0.90
+        elif total_credit >= 1 and total_individual >= 1:
+            score = 8.5
+            confidence = 0.88
+        elif total_credit >= 1:
+            score = 8.0
+            confidence = 0.85
 
-        # Negative adjustments for solo patterns
-        if metadata['exclusive_claims_count'] > 0:
-            score -= metadata['exclusive_claims_count'] * 2.0
+        # Good credit-sharing with team mentions (7.0-8.0)
+        elif total_generic_team >= 3:
+            score = 7.5
+            confidence = 0.80
+        elif total_generic_team >= 2:
+            score = 7.0
+            confidence = 0.78
+        elif total_generic_team >= 1:
+            score = 6.5
+            confidence = 0.75
 
-        if metadata['possessive_claims_count'] > 0:
-            score -= min(metadata['possessive_claims_count'] * 1.0, 2.0)
+        # Solo/taking credit (1.0-3.0)
+        elif total_solo >= 3:
+            score = 1.5
+            confidence = 0.92
+        elif total_solo >= 2:
+            score = 2.5
+            confidence = 0.88
+        elif total_solo >= 1:
+            score = 3.5
+            confidence = 0.82
 
-        # Pronoun ratio adjustment
+        # Neutral - no strong signals
+        else:
+            score = 5.0
+            confidence = 0.65
+
+        # Pronoun ratio adjustment (fine-tune)
         if i_count > 0 and we_count > 0:
             ratio = i_count / we_count
-            if ratio > 3:
-                score -= 1.0
-            elif ratio < 0.5:
-                score += 0.5
-        elif i_count > 5 and we_count == 0:
-            score -= 1.5
+            if ratio > 4:
+                score -= 0.5  # Slight penalty for very I-focused
+            elif ratio < 0.3:
+                score += 0.3  # Slight bonus for very we-focused
+        elif i_count > 8 and we_count == 0 and total_solo == 0:
+            score -= 0.8  # Penalty for no "we" at all
 
         # Ensure score is in valid range
         score = max(0.0, min(10.0, score))
 
         # Build justification
         justification_parts = []
-        if metadata['explicit_credit_count'] > 0:
-            justification_parts.append(f"Credited others {metadata['explicit_credit_count']} times")
-        if metadata['exclusive_claims_count'] > 0:
-            justification_parts.append(f"Made {metadata['exclusive_claims_count']} exclusive claims")
-        justification_parts.append(f"I/We ratio: {metadata['i_to_we_ratio']}")
+        if total_credit > 0:
+            justification_parts.append(f"{total_credit} explicit credit instances")
+        if total_generic_team > 0:
+            justification_parts.append(f"{total_generic_team} team mentions")
+        if total_solo > 0:
+            justification_parts.append(f"{total_solo} solo claims")
+        justification_parts.append(f"I/We={metadata['i_to_we_ratio']}")
+
+        self.logger.info(f"[share_credit] Final rule score: {score} (confidence: {confidence})")
 
         return FactorScore(
             factor_name=FactorName.SHARE_CREDIT,
@@ -310,10 +433,22 @@ class ShareCreditAgent(LLMAgent):
 
             # 3. Merge analyses
             if llm_score:
-                # Weighted average: 60% LLM, 40% rules
-                llm_weight = 0.6
-                rule_weight = 0.4
-                
+                # DYNAMIC confidence-based weighting
+                base_llm_weight = 0.6
+                base_rule_weight = 0.4
+
+                total_conf = llm_score.confidence + rule_score.confidence
+                if total_conf > 0.1:
+                    conf_llm_weight = llm_score.confidence / total_conf
+                    conf_rule_weight = rule_score.confidence / total_conf
+
+                    # Blend (80% confidence-based, 20% base)
+                    llm_weight = 0.8 * conf_llm_weight + 0.2 * base_llm_weight
+                    rule_weight = 0.8 * conf_rule_weight + 0.2 * base_rule_weight
+                else:
+                    llm_weight = base_llm_weight
+                    rule_weight = base_rule_weight
+
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
                 
                 # Adjust confidence based on agreement

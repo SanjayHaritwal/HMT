@@ -407,7 +407,25 @@ class SessionManager:
             if isinstance(agent_responses, dict):
                 # Store aggregated results directly
                 question_data.analysis_results = agent_responses
-                logger.info(f"Stored aggregated scores for Q{question_num}")
+
+                # Also extract factor scores from aggregated dict if present
+                factor_scores_dict = agent_responses.get('factor_scores', {})
+                if factor_scores_dict:
+                    # Store individual factor scores
+                    for factor_name, factor_data in factor_scores_dict.items():
+                        if isinstance(factor_data, dict) and 'score' in factor_data:
+                            # Create a minimal FactorScore-like object
+                            question_data.factor_scores[factor_name] = type('obj', (object,), {
+                                'score': factor_data.get('score', 0),
+                                'confidence': factor_data.get('confidence', 0),
+                                'justification': factor_data.get('justification', 'No justification'),
+                                'evidence_spans': [],
+                                'agent_id': 'aggregated',
+                                'metadata': factor_data.get('metadata', {}),
+                                'factor_name': type('obj', (object,), {'value': factor_name})()
+                            })()
+
+                logger.info(f"Stored aggregated scores for Q{question_num}: {len(question_data.factor_scores)} factors")
             elif isinstance(agent_responses, list):
                 # Store analysis results
                 question_data.analysis_results = agent_responses

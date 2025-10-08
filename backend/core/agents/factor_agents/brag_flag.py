@@ -111,7 +111,7 @@ class BragFlagAgent(LLMAgent):
             agent_id="brag_flag_agent",
             factors=[FactorName.BRAG_FLAG],
             config={
-                "model": "gpt-4o-mini",
+                "model": "gpt-5-mini",
                 "temperature": 0.3,
                 "max_tokens": 2000
             }

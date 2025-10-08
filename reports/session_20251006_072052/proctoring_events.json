@@ -1,0 +1,110 @@
+[
+  {
+    "timestamp": "2025-10-06T12:50:52",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 0.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:50:56",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:50:59",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:51:02",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:51:05",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:51:09",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:51:12",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:51:15",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  },
+  {
+    "timestamp": "2025-10-06T12:51:18",
+    "event_type": "speech_no_mouth_motion",
+    "severity": "high",
+    "description": "Speech detected while face/mouth inactive. Possible background speaker.",
+    "confidence": 0.9,
+    "metadata": {
+      "speech_ratio": 1.0,
+      "face_ratio": 1.0,
+      "mouth_moving_ratio": 0.0
+    }
+  }
+]

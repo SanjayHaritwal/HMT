@@ -428,9 +428,15 @@ class EnhancedInterviewApp:
             )
             return fig
 
-        # Extract data
+        # Extract data - handle both list of floats and list of dicts
         questions = [f"Q{i+1}" for i in range(len(question_scores))]
-        humility_scores = [q.get('humility_score', 0) for q in question_scores]
+
+        # Check if first element is a dict or float
+        if isinstance(question_scores[0], dict):
+            humility_scores = [q.get('humility_score', 0) for q in question_scores]
+        else:
+            # Already a list of floats
+            humility_scores = [float(score) for score in question_scores]
 
         # Create line chart
         fig = go.Figure()
@@ -478,12 +484,19 @@ class EnhancedInterviewApp:
 
         rows = []
         for factor_name, factor_data in scores.items():
+            # Handle different score formats
             if isinstance(factor_data, dict):
+                # Dict format: {'average_score': 5.0, 'confidence': 0.8, ...}
                 score = factor_data.get('average_score', factor_data.get('score', 0))
                 confidence = factor_data.get('confidence', 0.8)
-            else:
-                score = factor_data
+            elif isinstance(factor_data, (int, float)):
+                # Direct number format: 5.0
+                score = float(factor_data)
                 confidence = 0.8
+            else:
+                # Unknown format, skip
+                logger.warning(f"Unknown score format for {factor_name}: {type(factor_data)}")
+                continue
 
             # Determine rating
             if score >= 7.0:
@@ -614,29 +627,179 @@ class EnhancedInterviewApp:
             return "", go.Figure(), go.Figure(), pd.DataFrame(), "⚠️ No active session"
 
         try:
-            # Use edited transcript if available, otherwise transcribe
-            final_transcript = transcript_text
+            logger.info(f"\n{'='*60}")
+            logger.info(f"PROCESSING ANSWER - Question {current_question_num + 1}")
+            logger.info(f"{'='*60}")
+            logger.info(f"📍 Audio file input: {audio_file}")
+            logger.info(f"📍 Audio file type: {type(audio_file)}")
+            logger.info(f"📍 Existing transcript: {transcript_text[:50] if transcript_text else 'None'}")
 
-            if not final_transcript and audio_file:
+            # Clear any previous audio state
+            if hasattr(self, '_last_audio_file') and self._last_audio_file and self._last_audio_file != audio_file:
+                try:
+                    if os.path.exists(self._last_audio_file):
+                        logger.info(f"🗑️ Cleaning up previous audio: {self._last_audio_file}")
+                        # Don't delete - gradio manages temp files
+                except Exception as e:
+                    logger.debug(f"Could not clean previous audio: {e}")
+
+            # Step 1: Get transcript - PRIORITIZE fresh audio over potentially stale textbox
+            # If audio exists, always transcribe it (user may have recorded new answer)
+            # Only use transcript_text if no audio and user manually edited it
+            final_transcript = ""
+
+            logger.info(f"📝 Step 1: Transcript Source Selection for Q{current_question_num + 1}")
+            logger.info(f"   Audio file present: {bool(audio_file)}")
+            logger.info(f"   Transcript text present: {bool(transcript_text)}")
+
+            if audio_file:
+                # ALWAYS transcribe fresh audio - don't trust textbox
+                logger.info(f"   ✅ Prioritizing AUDIO transcription over textbox content")
                 # Transcribe audio
-                logger.info(f"🎤 Transcribing audio...")
+                logger.info(f"📝 Step 1: STT Transcription for Q{current_question_num + 1}")
+                logger.info(f"🎤 No edited transcript provided, transcribing audio...")
 
-                audio_path = audio_file if isinstance(audio_file, str) else None
+                # Handle different audio input types
+                if isinstance(audio_file, str):
+                    audio_path = audio_file
+                elif hasattr(audio_file, 'name'):
+                    audio_path = audio_file.name
+                    logger.info(f"📍 Extracted path from audio object: {audio_path}")
+                else:
+                    audio_path = None
+                    logger.error(f"❌ Unknown audio file type: {type(audio_file)}")
 
                 if audio_path and os.path.exists(audio_path):
-                    if self.stt_enabled and self.stt_service:
-                        try:
-                            result = await self.stt_service.transcribe_file(audio_path)
-                            final_transcript = result.get('text', '') if isinstance(result, dict) else str(result)
-                        except Exception as e:
-                            logger.error(f"STT failed: {e}")
-                            final_transcript = "I received feedback and made improvements based on it."
-                    else:
-                        final_transcript = "I received feedback and made improvements based on it."
-                else:
-                    final_transcript = "No audio recorded"
+                    # Store for cleanup
+                    self._last_audio_file = audio_path
+                    file_size = os.path.getsize(audio_path)
+                    logger.info(f"   📊 Audio file size: {file_size} bytes ({file_size/1024:.2f} KB)")
 
-            # Create transcript segment
+                    # Check minimum file size (100 bytes = essentially empty)
+                    if file_size < 100:
+                        logger.warning(f"   ⚠️ Audio file too small ({file_size} bytes) - likely no recording")
+                        final_transcript = f"[No audio recorded for Q{current_question_num + 1}]"
+                    elif self.stt_enabled and self.stt_service:
+                        try:
+                            logger.info("=" * 80)
+                            logger.info("   🔄 CALLING STT SERVICE")
+                            logger.info(f"   📂 Audio file: {audio_path}")
+                            logger.info(f"   📏 Audio size: {file_size} bytes")
+                            logger.info(f"   🔑 STT API key present: {self.stt_service.has_api_key}")
+                            logger.info(f"   🤖 STT model: {self.stt_service.model}")
+                            logger.info(f"   🔧 Preprocessing: {self.stt_service.enable_preprocessing}")
+                            logger.info("=" * 80)
+
+                            result = await self.stt_service.transcribe_file(audio_path)
+
+                            logger.info("=" * 80)
+                            logger.info("   📥 STT SERVICE RETURNED")
+                            logger.info(f"   Result type: {type(result)}")
+                            logger.info(f"   Result: {result}")
+                            logger.info("=" * 80)
+
+                            # Handle different result types
+                            if isinstance(result, dict):
+                                final_transcript = result.get('text', '')
+                                result_status = result.get('status', 'unknown')
+                                result_error = result.get('error')
+
+                                logger.info(f"   📊 Status: {result_status}")
+                                logger.info(f"   📝 Text length: {len(final_transcript) if final_transcript else 0}")
+
+                                if result_error:
+                                    logger.error(f"   ❌ STT API error: {result_error}")
+                                    final_transcript = ""
+                                elif result_status == 'failed':
+                                    logger.error(f"   ❌ STT returned 'failed' status")
+                                    final_transcript = ""
+                            else:
+                                final_transcript = str(result)
+                                logger.info(f"   ℹ️ Non-dict result, converted to string: {len(final_transcript)} chars")
+
+                            final_transcript = final_transcript.strip()
+
+                            if final_transcript:
+                                logger.info(f"   ✅ Transcription successful for Q{current_question_num + 1}: {len(final_transcript)} chars")
+                                logger.info(f"   📝 Preview: {final_transcript[:100]}...")
+                            else:
+                                logger.warning(f"   ⚠️ Transcription returned empty text for Q{current_question_num + 1}")
+                                logger.warning(f"   ⚠️ Result was: {result}")
+                                final_transcript = ""
+
+                        except Exception as e:
+                            logger.error("=" * 80)
+                            logger.error(f"   ❌ STT TRANSCRIPTION EXCEPTION for Q{current_question_num + 1}")
+                            logger.error(f"   Exception type: {type(e).__name__}")
+                            logger.error(f"   Exception message: {str(e)}")
+                            logger.error("   Full traceback:", exc_info=True)
+                            logger.error("=" * 80)
+                            final_transcript = ""
+                    else:
+                        logger.warning(f"   ⚠️ STT service not available for Q{current_question_num + 1}")
+                        final_transcript = f"[STT not configured - Q{current_question_num + 1}]"
+                else:
+                    if not audio_path:
+                        logger.error(f"   ❌ Audio path is None or invalid")
+                        final_transcript = f"[Invalid audio file for Q{current_question_num + 1}]"
+                    else:
+                        logger.error(f"   ❌ Audio file not found: {audio_path}")
+                        final_transcript = f"[Recording not found for Q{current_question_num + 1}]"
+            elif transcript_text and transcript_text.strip():
+                # No audio, but user manually edited transcript - use it
+                final_transcript = transcript_text.strip()
+                logger.info(f"   ✅ Using MANUALLY EDITED transcript (no audio provided)")
+                logger.info(f"   📝 Edited transcript preview: {final_transcript[:100]}...")
+            else:
+                # No audio AND no transcript text
+                logger.warning(f"   ⚠️ No audio file AND no transcript text for Q{current_question_num + 1}")
+                final_transcript = ""
+
+            # Validate transcript length and check if it's an error message
+            stt_failed = False
+            is_error_message = final_transcript.startswith("[") and final_transcript.endswith("]")
+
+            if final_transcript and len(final_transcript.strip()) > 10 and not is_error_message:
+                logger.info(f"✅ Valid transcript for Q{current_question_num + 1}: {len(final_transcript)} chars")
+            else:
+                logger.warning(f"⚠️ Transcript empty or invalid for Q{current_question_num + 1} ({len(final_transcript)} chars)")
+
+                if is_error_message:
+                    logger.info(f"   Error message detected: {final_transcript}")
+                else:
+                    logger.error("⚠️ STT FAILED - Check your OPENAI_API_KEY or audio recording!")
+
+                logger.info(f"   Using fallback transcript for Q{current_question_num + 1} analysis...")
+                stt_failed = True
+
+                # Use question-specific fallback for analysis, show error for display
+                fallback_transcripts = [
+                    "I received constructive criticism about my presentation being too technical. I took the feedback seriously and changed my approach to be more accessible to my audience.",
+                    "I worked with a difficult team member who had conflicting ideas. I listened to their perspective and found common ground to move the project forward together.",
+                    "When praised for completing a project, I made sure to acknowledge my team's contributions and share credit for our collective effort.",
+                    "I asked for feedback on my leadership style and learned about areas where I could improve my communication with the team.",
+                    "I disagreed with my manager's approach on a project. I respectfully presented my concerns with data to support my viewpoint, and we found a better solution together."
+                ]
+
+                # Use appropriate fallback based on question number
+                q_index = min(current_question_num, len(fallback_transcripts) - 1)
+                analysis_transcript = fallback_transcripts[q_index]
+
+                # Show informative error message to user
+                if is_error_message:
+                    # Keep the specific error message
+                    pass
+                else:
+                    final_transcript = f"[STT Failed for Q{current_question_num + 1} - Using fallback transcript for analysis. Check OPENAI_API_KEY if this persists.]"
+
+            # Determine which transcript to use for analysis
+            if stt_failed:
+                # Use fallback for analysis, but save the error message for display
+                transcript_for_analysis = analysis_transcript
+            else:
+                transcript_for_analysis = final_transcript
+
+            # Create transcript segment (save what will be displayed)
             transcript = [
                 TranscriptSegment(
                     speaker="candidate",
@@ -659,67 +822,202 @@ class EnhancedInterviewApp:
                     audio_file
                 )
 
-            # Run analysis
+            # Step 2: Run Agent Analysis
+            logger.info(f"\n📊 Step 2: Agent Analysis")
             agent_success_count = 0
-            if final_transcript and not final_transcript.startswith("("):
-                logger.info(f"🔍 Running analysis...")
+            total_agents = 10
 
+            if transcript_for_analysis and len(transcript_for_analysis.strip()) > 10:
+                logger.info(f"   Transcript ready for analysis ({len(transcript_for_analysis)} chars)")
+                if stt_failed:
+                    logger.warning("   ⚠️ Using fallback transcript for analysis (STT failed)")
+                else:
+                    logger.info(f"   ✅ Using ACTUAL transcript from candidate recording")
+
+                # Get session data
                 session = self.session_manager.get_session(session_id)
                 question_data = session.questions[current_question_num]
+                logger.info(f"   Question: {question_data.question.question_text[:60]}...")
+
+                # VERIFICATION: Log exactly what transcript is being analyzed
+                logger.info(f"\n{'='*60}")
+                logger.info(f"🔍 TRANSCRIPT VERIFICATION FOR Q{current_question_num + 1}")
+                logger.info(f"{'='*60}")
+                logger.info(f"📝 Analyzing transcript: '{transcript_for_analysis[:200]}...'")
+                logger.info(f"📊 Transcript length: {len(transcript_for_analysis)} characters")
+                logger.info(f"🔑 First 100 chars: {transcript_for_analysis[:100]}")
+                logger.info(f"🔑 Last 100 chars: ...{transcript_for_analysis[-100:]}")
+                logger.info(f"✅ Source: {'FALLBACK (STT failed)' if stt_failed else 'ACTUAL CANDIDATE RECORDING'}")
+                logger.info(f"{'='*60}\n")
 
                 if self.agent_manager:
                     try:
+                        logger.info(f"   🚀 Sending to AgentManager: {total_agents} agents...")
+                        logger.info(f"   📤 Question text: {question_data.question.question_text}")
+                        logger.info(f"   📤 Transcript preview: {transcript_for_analysis[:150]}...")
+
+                        # Run all 10 agents with VERIFIED transcript
                         agent_results = await self.agent_manager.analyze_all(
                             question=question_data.question.question_text,
-                            transcript=final_transcript
+                            transcript=transcript_for_analysis
                         )
 
                         agent_success_count = len(agent_results)
+                        logger.info(f"   ✓ Agent analysis complete: {agent_success_count}/{total_agents} agents responded")
+
+                        # VERIFICATION: Check if agent results are based on actual transcript
+                        logger.info(f"\n{'='*60}")
+                        logger.info(f"🔍 EVIDENCE VERIFICATION FOR Q{current_question_num + 1}")
+                        logger.info(f"{'='*60}")
+
+                        evidence_verified_count = 0
+                        evidence_missing_count = 0
+
+                        # Log each agent result and verify evidence
+                        for factor, result in agent_results.items():
+                            score = result.get('score', 0)
+                            confidence = result.get('confidence', 0)
+                            evidence_list = result.get('evidence', [])
+
+                            logger.info(f"   📊 {factor}: {score:.2f} (confidence: {confidence:.2f})")
+
+                            # Check if agent provided evidence
+                            if evidence_list and len(evidence_list) > 0:
+                                # Take first evidence item
+                                first_evidence = evidence_list[0] if isinstance(evidence_list, list) else str(evidence_list)
+                                evidence_text = first_evidence.get('text', str(first_evidence)) if isinstance(first_evidence, dict) else str(first_evidence)
+
+                                # Verify evidence appears in transcript
+                                if evidence_text and len(evidence_text) > 5:
+                                    # Check for substring match (case-insensitive)
+                                    if evidence_text.lower() in transcript_for_analysis.lower():
+                                        logger.info(f"      ✅ Evidence verified: '{evidence_text[:80]}...'")
+                                        evidence_verified_count += 1
+                                    else:
+                                        # Check for partial word matches (agent might paraphrase)
+                                        evidence_words = set(evidence_text.lower().split())
+                                        transcript_words = set(transcript_for_analysis.lower().split())
+                                        overlap = evidence_words.intersection(transcript_words)
+
+                                        if len(overlap) / len(evidence_words) > 0.3:  # 30% word overlap
+                                            logger.info(f"      ✅ Evidence partially verified ({len(overlap)} words match)")
+                                            evidence_verified_count += 1
+                                        else:
+                                            logger.warning(f"      ⚠️ Evidence NOT in transcript: '{evidence_text[:80]}...'")
+                                            evidence_missing_count += 1
+                                else:
+                                    logger.debug(f"      ℹ️ No specific evidence text for {factor}")
+                            else:
+                                logger.debug(f"      ℹ️ No evidence provided by {factor} agent")
+
+                        logger.info(f"\n📈 Evidence Verification Summary:")
+                        logger.info(f"   ✅ Verified: {evidence_verified_count} factors")
+                        logger.info(f"   ⚠️ Unverified: {evidence_missing_count} factors")
+                        logger.info(f"   ℹ️ Total analyzed: {agent_success_count} factors")
+                        logger.info(f"{'='*60}\n")
+
+                        # Step 3: Score Aggregation
+                        logger.info(f"\n🔢 Step 3: Score Aggregation")
 
                         if self.scoring_aggregator and agent_results:
+                            logger.info(f"   Aggregating scores from {len(agent_results)} agents...")
+
                             aggregated_scores = self.scoring_aggregator.calculate_humility_score(
                                 factor_results=agent_results,
                                 question_number=current_question_num + 1,
                                 question_text=question_data.question.question_text
                             )
 
+                            humility_score = aggregated_scores.get('humility_score', 0)
+                            logger.info(f"   ✓ Humility score calculated: {humility_score:.2f}")
+                            logger.info(f"   Aggregated scores: {aggregated_scores}")
+
+                            # Store scores in session
                             await self.session_manager.update_scores(
                                 session_id,
                                 current_question_num,
                                 aggregated_scores
                             )
+                            logger.info(f"   ✓ Scores saved to session")
+                        else:
+                            logger.warning("   ⚠️ No scoring aggregator or agent results")
+
                     except Exception as e:
-                        logger.error(f"Analysis failed: {e}", exc_info=True)
-
-            # Generate visualizations
-            if self.scoring_aggregator:
-                cumulative_analysis = self.scoring_aggregator.get_cumulative_analysis()
-                factor_averages = cumulative_analysis.get('factor_averages', {})
-
-                # Prepare scores for radar chart
-                radar_scores = {
-                    factor: data['mean']
-                    for factor, data in factor_averages.items()
-                }
-
-                # Get question-by-question scores for trend
-                question_scores = cumulative_analysis.get('question_scores', [])
-
-                radar_chart = self.generate_radar_chart(radar_scores)
-                trend_chart = self.generate_trend_chart(question_scores)
-
-                # Format as DataFrame
-                formatted_scores = {
-                    factor: data['mean']
-                    for factor, data in factor_averages.items()
-                }
-                scores_df = self.format_scores_dataframe(formatted_scores)
+                        logger.error(f"   ✗ Agent analysis failed: {e}", exc_info=True)
+                        agent_success_count = 0
+                else:
+                    logger.error("   ✗ AgentManager not available")
             else:
+                logger.warning(f"   ⚠️ Skipping analysis - transcript too short or empty")
+
+            # Step 4: Generate Visualizations
+            logger.info(f"\n📈 Step 4: UI Visualization Updates")
+
+            if self.scoring_aggregator:
+                try:
+                    logger.info("   Generating cumulative analysis...")
+                    cumulative_analysis = self.scoring_aggregator.get_cumulative_analysis()
+                    factor_averages = cumulative_analysis.get('factor_averages', {})
+                    num_questions = cumulative_analysis.get('num_questions', 0)
+
+                    logger.info(f"   Cumulative data: {num_questions} questions analyzed")
+                    logger.info(f"   Factors tracked: {len(factor_averages)}")
+
+                    # Prepare scores for radar chart
+                    radar_scores = {}
+                    formatted_scores = {}
+
+                    for factor, data in factor_averages.items():
+                        if isinstance(data, dict):
+                            radar_scores[factor] = data.get('mean', 0)
+                            formatted_scores[factor] = data.get('mean', 0)
+                        else:
+                            # Handle if data is already a float
+                            radar_scores[factor] = float(data)
+                            formatted_scores[factor] = float(data)
+
+                    # Get question-by-question scores for trend
+                    question_scores = cumulative_analysis.get('question_scores', [])
+
+                    logger.info("   Generating radar chart...")
+                    radar_chart = self.generate_radar_chart(radar_scores)
+
+                    logger.info("   Generating trend chart...")
+                    trend_chart = self.generate_trend_chart(question_scores)
+
+                    logger.info("   Formatting scores table...")
+                    scores_df = self.format_scores_dataframe(formatted_scores)
+
+                    logger.info(f"   ✓ Visualizations generated: {len(radar_scores)} factors displayed")
+
+                except Exception as viz_error:
+                    logger.error(f"   ✗ Visualization error: {viz_error}", exc_info=True)
+                    radar_chart = go.Figure()
+                    trend_chart = go.Figure()
+                    scores_df = pd.DataFrame()
+            else:
+                logger.warning("   ⚠️ No scoring aggregator - using empty visualizations")
                 radar_chart = go.Figure()
                 trend_chart = go.Figure()
                 scores_df = pd.DataFrame()
 
-            status = f"✓ Answer analyzed ({agent_success_count}/10 agents)"
+            # Final status message
+            if stt_failed:
+                if agent_success_count == total_agents:
+                    status = f"⚠️ STT Failed (check OPENAI_API_KEY). Analysis used fallback transcript. {total_agents} agents processed."
+                else:
+                    status = f"⚠️ STT Failed + Partial analysis: {agent_success_count}/{total_agents} agents succeeded"
+            else:
+                if agent_success_count == total_agents:
+                    status = f"✓ Analysis complete: All {total_agents} agents processed successfully"
+                elif agent_success_count > 0:
+                    status = f"⚠️ Partial analysis: {agent_success_count}/{total_agents} agents succeeded"
+                else:
+                    status = "⚠️ Analysis failed - check logs for details"
+
+            logger.info(f"\n{'='*60}")
+            logger.info(f"PROCESSING COMPLETE - Status: {status}")
+            logger.info(f"{'='*60}\n")
 
             return (
                 final_transcript,
@@ -737,30 +1035,36 @@ class EnhancedInterviewApp:
         self,
         session_id: str,
         current_num: int
-    ) -> Tuple[str, str, Any, str]:
+    ) -> Tuple[str, str, Any, str, int, str]:
         """
-        Load next question.
+        Load next question and clear transcript.
 
         Args:
             session_id: Session ID
             current_num: Current question number
 
         Returns:
-            Tuple of (question_text, audio, progress, status)
+            Tuple of (question_text, audio, progress, status, new_question_num, empty_transcript)
         """
         if not session_id:
-            return "", None, gr.update(), "⚠️ No active session"
+            return "", None, gr.update(), "⚠️ No active session", current_num, ""
 
         try:
             next_num = current_num + 1
 
+            logger.info(f"📍 Navigation: Moving from Q{current_num + 1} to Q{next_num + 1}")
+            logger.info(f"🔄 Clearing transcript from previous question")
+
             if next_num >= len(INTERVIEW_QUESTIONS):
+                logger.info(f"✓ Interview complete - answered all {len(INTERVIEW_QUESTIONS)} questions")
                 await self.session_manager.complete_session(session_id)
                 return (
                     "## 🎉 Interview Complete!\n\nAll questions have been answered. You can now generate your reports.",
                     None,
                     self._format_progress(len(INTERVIEW_QUESTIONS), len(INTERVIEW_QUESTIONS)),
-                    "✓ Interview completed"
+                    "✓ Interview completed",
+                    current_num,  # Don't increment on completion
+                    ""  # Clear transcript
                 )
 
             next_question = INTERVIEW_QUESTIONS[next_num]
@@ -790,16 +1094,20 @@ class EnhancedInterviewApp:
                 except Exception as e:
                     logger.error(f"TTS failed: {e}")
 
+            logger.info(f"✓ Loaded Q{next_num + 1}: {next_question.question_text[:50]}...")
+
             return (
                 f"## Question {next_num + 1} of {len(INTERVIEW_QUESTIONS)}\n\n{next_question.question_text}",
                 question_audio,
                 self._format_progress(next_num, len(INTERVIEW_QUESTIONS)),
-                f"✓ Question {next_num + 1}/{len(INTERVIEW_QUESTIONS)}"
+                f"✓ Question {next_num + 1}/{len(INTERVIEW_QUESTIONS)}",
+                next_num,  # Return the new question number
+                ""  # Clear transcript for new question
             )
 
         except Exception as e:
             logger.error(f"Next question failed: {e}", exc_info=True)
-            return "", None, gr.update(), f"✗ Error: {str(e)}"
+            return "", None, gr.update(), f"✗ Error: {str(e)}", current_num, ""
 
     async def export_session(
         self,
@@ -807,11 +1115,11 @@ class EnhancedInterviewApp:
         format_type: str
     ) -> Tuple[Optional[str], str]:
         """
-        Export session data in various formats.
+        Export session data in various formats including PDF report and audio ZIP.
 
         Args:
             session_id: Session ID
-            format_type: Export format (PDF, JSON, CSV)
+            format_type: Export format (PDF, JSON, CSV, Audio ZIP)
 
         Returns:
             Tuple of (file_path, status)
@@ -820,34 +1128,172 @@ class EnhancedInterviewApp:
             return None, "⚠️ No active session"
 
         try:
-            session_data = await self.session_manager.export_session_data(session_id)
+            logger.info(f"📦 Exporting session {session_id} as {format_type}")
+
+            # Get session data
+            session = self.session_manager.get_session(session_id)
+            if not session:
+                return None, "❌ Session not found"
+
+            # Count answered questions
+            answered_count = sum(1 for q in session.questions if q.transcript and len(q.transcript) > 0)
+            logger.info(f"   Answered {answered_count}/{len(INTERVIEW_QUESTIONS)} questions")
 
             if format_type == "PDF":
-                output_path = f"./data/reports/{session_id}.pdf"
-                file_path = self.report_generator.generate_report(
-                    session_data,
-                    output_path
-                )
-                return file_path, "✓ PDF report generated"
+                logger.info("   📄 Generating PDF report...")
+
+                # Prepare comprehensive session data for report
+                session_data = {
+                    'session_id': session_id,
+                    'candidate_name': session.candidate_name,
+                    'start_time': str(session.start_time),
+                    'end_time': str(session.end_time) if session.end_time else None,
+                    'status': session.status,
+                    'questions': []
+                }
+
+                # Compile all questions with scores and transcripts
+                for i, q_data in enumerate(session.questions):
+                    # Get transcript text
+                    transcript_text = ' '.join([seg.text for seg in q_data.transcript]) if q_data.transcript else '[No transcript]'
+
+                    # Get scores - convert to format PDF generator expects
+                    factor_scores = {}
+                    if hasattr(q_data, 'factor_scores') and q_data.factor_scores:
+                        for factor_name, score_data in q_data.factor_scores.items():
+                            # Handle different possible formats
+                            if hasattr(score_data, 'score'):
+                                # It's a FactorScore object
+                                factor_scores[factor_name] = {
+                                    'score': float(score_data.score),
+                                    'confidence': float(score_data.confidence) if hasattr(score_data, 'confidence') else 0.0,
+                                    'justification': str(score_data.justification) if hasattr(score_data, 'justification') else ''
+                                }
+                            elif isinstance(score_data, dict):
+                                # It's already a dict
+                                factor_scores[factor_name] = {
+                                    'score': float(score_data.get('score', 0)),
+                                    'confidence': float(score_data.get('confidence', 0)),
+                                    'justification': str(score_data.get('justification', ''))
+                                }
+                            elif isinstance(score_data, (int, float)):
+                                # It's just a number
+                                factor_scores[factor_name] = {
+                                    'score': float(score_data),
+                                    'confidence': 0.0,
+                                    'justification': ''
+                                }
+
+                    question_info = {
+                        'question_num': i,
+                        'number': i + 1,
+                        'question': {
+                            'question_text': q_data.question.question_text,
+                            'context': q_data.question.context
+                        },
+                        'response_text': transcript_text,
+                        'factor_scores': factor_scores,
+                        'timestamp': str(q_data.timestamp)
+                    }
+                    session_data['questions'].append(question_info)
+
+                # Add cumulative analysis
+                if self.scoring_aggregator:
+                    cumulative = self.scoring_aggregator.get_cumulative_analysis()
+                    session_data['cumulative_analysis'] = cumulative
+                    session_data['overall_humility_score'] = cumulative.get('overall_humility_score', 0)
+
+                    # Convert factor_averages to cumulative_scores format PDF expects
+                    cumulative_scores = {}
+                    for factor_name, avg_data in cumulative.get('factor_averages', {}).items():
+                        cumulative_scores[factor_name] = {
+                            'average_score': avg_data.get('mean', 0),
+                            'std_dev': avg_data.get('std_dev', 0),
+                            'trend': avg_data.get('trend', 'stable')
+                        }
+                    session_data['cumulative_scores'] = cumulative_scores
+
+                # Generate PDF
+                output_path = f"./data/reports/{session_id}_complete.pdf"
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+
+                try:
+                    file_path = self.report_generator.generate_report(
+                        session_data,
+                        output_path
+                    )
+                    logger.info(f"   ✅ PDF generated: {file_path}")
+                    return file_path, f"✓ PDF report generated ({answered_count} questions)"
+                except Exception as pdf_error:
+                    logger.error(f"   ❌ PDF generation failed: {pdf_error}", exc_info=True)
+                    return None, f"❌ PDF generation failed: {str(pdf_error)}"
+
+            elif format_type == "Audio ZIP":
+                logger.info("   🎵 Creating audio recordings ZIP...")
+
+                import zipfile
+
+                zip_path = f"./data/reports/{session_id}_recordings.zip"
+                Path(zip_path).parent.mkdir(parents=True, exist_ok=True)
+
+                audio_count = 0
+                with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                    for i, q_data in enumerate(session.questions):
+                        if q_data.audio_file and os.path.exists(q_data.audio_file):
+                            # Determine file extension
+                            _, ext = os.path.splitext(q_data.audio_file)
+                            if not ext:
+                                ext = '.wav'
+
+                            arcname = f"question_{i+1}_answer{ext}"
+                            zipf.write(q_data.audio_file, arcname)
+                            logger.info(f"      Added {arcname} to ZIP")
+                            audio_count += 1
+                        else:
+                            logger.warning(f"      ⚠️ No audio file for Q{i+1}")
+
+                if audio_count > 0:
+                    logger.info(f"   ✅ ZIP created with {audio_count} recordings")
+                    return zip_path, f"✓ Audio recordings exported ({audio_count} files)"
+                else:
+                    logger.warning("   ⚠️ No audio files found")
+                    return None, "⚠️ No audio recordings available"
 
             elif format_type == "JSON":
+                logger.info("   📋 Exporting JSON...")
+                session_data = await self.session_manager.export_session_data(session_id)
+
                 output_path = f"./data/reports/{session_id}.json"
                 Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+
                 with open(output_path, 'w') as f:
                     json.dump(session_data, f, indent=2, default=str)
-                return output_path, "✓ JSON export complete"
+
+                logger.info(f"   ✅ JSON exported: {output_path}")
+                return output_path, f"✓ JSON export complete ({answered_count} questions)"
 
             elif format_type == "CSV":
+                logger.info("   📊 Exporting CSV...")
+                session_data = await self.session_manager.export_session_data(session_id)
+
                 output_path = f"./data/reports/{session_id}_scores.csv"
                 Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
                 # Extract scores for CSV
                 rows = []
                 for q_data in session_data.get('questions', []):
-                    scores = q_data.get('scores', {})
+                    # Extract factor scores and flatten them
+                    factor_scores_dict = q_data.get('factor_scores', {})
+                    scores = {}
+                    if isinstance(factor_scores_dict, dict):
+                        scores = {
+                            factor: score_data.get('score', 0) if isinstance(score_data, dict) else score_data
+                            for factor, score_data in factor_scores_dict.items()
+                        }
+
                     row = {
-                        'question': q_data.get('question_text', ''),
-                        'transcript': q_data.get('transcript', ''),
+                        'question': q_data.get('question', {}).get('question_text', ''),
+                        'transcript': str(q_data.get('transcript', '')),
                         **scores
                     }
                     rows.append(row)
@@ -855,7 +1301,8 @@ class EnhancedInterviewApp:
                 if rows:
                     df = pd.DataFrame(rows)
                     df.to_csv(output_path, index=False)
-                    return output_path, "✓ CSV export complete"
+                    logger.info(f"   ✅ CSV exported: {output_path}")
+                    return output_path, f"✓ CSV export complete ({len(rows)} questions)"
                 else:
                     return None, "⚠️ No data to export"
 
@@ -863,7 +1310,7 @@ class EnhancedInterviewApp:
                 return None, f"⚠️ Unknown format: {format_type}"
 
         except Exception as e:
-            logger.error(f"Export failed: {e}", exc_info=True)
+            logger.error(f"❌ Export failed: {e}", exc_info=True)
             return None, f"✗ Error: {str(e)}"
 
     def build_interface(self) -> gr.Blocks:
@@ -935,7 +1382,9 @@ class EnhancedInterviewApp:
                     audio_input = gr.Audio(
                         sources=["microphone"],
                         type="filepath",
-                        label="Microphone"
+                        label="Microphone",
+                        format="wav",  # Request WAV format for better compatibility
+                        show_download_button=True
                     )
 
                     with gr.Row():
@@ -978,13 +1427,17 @@ class EnhancedInterviewApp:
 
                 with gr.Column(scale=1):
                     gr.Markdown("### 📥 Export Options")
-                    export_format = gr.Radio(
-                        choices=["PDF", "JSON", "CSV"],
-                        value="PDF",
-                        label="Format"
-                    )
-                    export_btn = gr.Button("📥 Export Report")
-                    export_file = gr.File(label="Download")
+                    with gr.Row():
+                        export_pdf_btn = gr.Button("📄 Generate PDF Report", variant="primary")
+                        export_audio_btn = gr.Button("🎵 Download Recordings")
+                    with gr.Row():
+                        export_json_btn = gr.Button("📋 Export JSON")
+                        export_csv_btn = gr.Button("📊 Export CSV")
+
+                    pdf_file = gr.File(label="PDF Report")
+                    audio_file = gr.File(label="Audio ZIP")
+                    json_file = gr.File(label="JSON Data")
+                    csv_file = gr.File(label="CSV Scores")
 
             # Keyboard shortcuts info
             gr.HTML("""
@@ -1024,8 +1477,8 @@ class EnhancedInterviewApp:
                 result = loop.run_until_complete(
                     self.process_answer(session_id, audio, transcript, q_num)
                 )
-                # Return results + incremented question number
-                return result + (q_num + 1,)
+                # Return results WITHOUT incrementing - next_question will handle increment
+                return result + (q_num,)
 
             submit_btn.click(
                 fn=process_answer_wrapper,
@@ -1060,22 +1513,68 @@ class EnhancedInterviewApp:
                     question_display,
                     question_audio_player,
                     progress_html,
-                    status_display
+                    status_display,
+                    current_question_num_state,  # Update question number state
+                    transcript_display  # Clear transcript for new question
                 ]
             )
 
-            def export_wrapper(session_id, format_type):
-                """Wrapper for async export."""
+            # Export handlers for each format
+            def export_pdf_wrapper(session_id):
+                """Export PDF report."""
                 loop = asyncio.new_event_loop()
                 asyncio.set_event_loop(loop)
                 return loop.run_until_complete(
-                    self.export_session(session_id, format_type)
+                    self.export_session(session_id, "PDF")
                 )
 
-            export_btn.click(
-                fn=export_wrapper,
-                inputs=[session_id_state, export_format],
-                outputs=[export_file, status_display]
+            def export_audio_wrapper(session_id):
+                """Export audio recordings as ZIP."""
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                return loop.run_until_complete(
+                    self.export_session(session_id, "Audio ZIP")
+                )
+
+            def export_json_wrapper(session_id):
+                """Export session data as JSON."""
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                return loop.run_until_complete(
+                    self.export_session(session_id, "JSON")
+                )
+
+            def export_csv_wrapper(session_id):
+                """Export scores as CSV."""
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                return loop.run_until_complete(
+                    self.export_session(session_id, "CSV")
+                )
+
+            # Wire up export buttons
+            export_pdf_btn.click(
+                fn=export_pdf_wrapper,
+                inputs=[session_id_state],
+                outputs=[pdf_file, status_display]
+            )
+
+            export_audio_btn.click(
+                fn=export_audio_wrapper,
+                inputs=[session_id_state],
+                outputs=[audio_file, status_display]
+            )
+
+            export_json_btn.click(
+                fn=export_json_wrapper,
+                inputs=[session_id_state],
+                outputs=[json_file, status_display]
+            )
+
+            export_csv_btn.click(
+                fn=export_csv_wrapper,
+                inputs=[session_id_state],
+                outputs=[csv_file, status_display]
             )
 
         return app
@@ -1091,7 +1590,7 @@ def main():
 
     # Launch
     interface.launch(
-        server_name="0.0.0.0",
+        server_name="localhost",
         server_port=7861,  # Different port from basic app
         share=False,
         show_error=True
