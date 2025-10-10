@@ -1,0 +1,477 @@
+{
+  "timestamp": "2025-10-09T01:08:25.078532",
+  "agent": "ShareCredit",
+  "total_tests": 24,
+  "passed": 12,
+  "failed": 12,
+  "pass_rate": "50.0%",
+  "test_suite_info": {
+    "agent": "ShareCredit",
+    "total_tests": 24,
+    "categories": {
+      "strong_credit": 4,
+      "moderate_credit": 4,
+      "weak_credit": 4,
+      "no_credit": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for ShareCredit agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Explicit Credit with Names",
+      "category": "strong_credit",
+      "expected_score_range": "6.4-7.5",
+      "actual_score": 7.3,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 14329.63,
+      "error": null,
+      "tags": [
+        "strong_credit",
+        "explicit_names",
+        "team_collaboration"
+      ]
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Grateful Acknowledgment",
+      "category": "strong_credit",
+      "expected_score_range": "6.4-7.5",
+      "actual_score": 7.3,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 18600.2,
+      "error": null,
+      "tags": [
+        "strong_credit",
+        "gratitude",
+        "team_success"
+      ]
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Shared Success Narrative",
+      "category": "strong_credit",
+      "expected_score_range": "6.4-7.5",
+      "actual_score": 7.04,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 23886.43,
+      "error": null,
+      "tags": [
+        "strong_credit",
+        "cross_functional",
+        "distributed_credit"
+      ]
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Humble Team Player",
+      "category": "strong_credit",
+      "expected_score_range": "6.4-7.5",
+      "actual_score": 6.56,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.6,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 20586.75,
+      "error": null,
+      "tags": [
+        "strong_credit",
+        "humble",
+        "learning"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Team Mentions",
+      "category": "moderate_credit",
+      "expected_score_range": "5.3-6.3",
+      "actual_score": 6.67,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 20561.8,
+      "error": null,
+      "tags": [
+        "moderate_credit",
+        "team_mentions",
+        "mixed"
+      ]
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Partial Acknowledgment",
+      "category": "moderate_credit",
+      "expected_score_range": "5.5-6.5",
+      "actual_score": 5.32,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.7,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 25005.26,
+      "error": null,
+      "tags": [
+        "moderate_credit",
+        "partial_acknowledgment"
+      ]
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "We-focused Language",
+      "category": "moderate_credit",
+      "expected_score_range": "6.0-7.0",
+      "actual_score": 6.28,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 14604.13,
+      "error": null,
+      "tags": [
+        "moderate_credit",
+        "we_focused",
+        "generic_team"
+      ]
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Balanced Self and Team",
+      "category": "moderate_credit",
+      "expected_score_range": "5.0-6.0",
+      "actual_score": 5.53,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 23555.32,
+      "error": null,
+      "tags": [
+        "moderate_credit",
+        "balanced",
+        "mixed_pronouns"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Minimal Team Mention",
+      "category": "weak_credit",
+      "expected_score_range": "5.0-5.8",
+      "actual_score": 5.52,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.6,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 15793.87,
+      "error": null,
+      "tags": [
+        "weak_credit",
+        "self_focused",
+        "token_mention"
+      ]
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Self-Attribution Dominant",
+      "category": "weak_credit",
+      "expected_score_range": "4.8-5.5",
+      "actual_score": 5.15,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.63,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 26791.17,
+      "error": null,
+      "tags": [
+        "weak_credit",
+        "self_attribution",
+        "my_idea"
+      ]
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Surface-level Team Reference",
+      "category": "weak_credit",
+      "expected_score_range": "5.5-6.2",
+      "actual_score": 5.28,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 21314.24,
+      "error": null,
+      "tags": [
+        "weak_credit",
+        "surface_acknowledgment",
+        "I_dominant"
+      ]
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Ownership Without Sharing",
+      "category": "weak_credit",
+      "expected_score_range": "4.8-5.8",
+      "actual_score": 5.28,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 21994.82,
+      "error": null,
+      "tags": [
+        "weak_credit",
+        "full_ownership",
+        "solo_driver"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Exclusive Solo Claims",
+      "category": "no_credit",
+      "expected_score_range": "2.5-3.2",
+      "actual_score": 2.97,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 39934.2,
+      "error": null,
+      "tags": [
+        "no_credit",
+        "solo",
+        "exclusive"
+      ]
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "All Mine",
+      "category": "no_credit",
+      "expected_score_range": "3.0-3.8",
+      "actual_score": 2.72,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 26080.07,
+      "error": null,
+      "tags": [
+        "no_credit",
+        "possessive",
+        "my_achievement"
+      ]
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "No Help Needed",
+      "category": "no_credit",
+      "expected_score_range": "3.0-3.8",
+      "actual_score": 2.72,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 17054.25,
+      "error": null,
+      "tags": [
+        "no_credit",
+        "no_help",
+        "independent"
+      ]
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Solo Genius",
+      "category": "no_credit",
+      "expected_score_range": "5.8-6.8",
+      "actual_score": 6.3,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 28100.48,
+      "error": null,
+      "tags": [
+        "no_credit",
+        "genius",
+        "inventor"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "No Response",
+      "category": "edge_case",
+      "expected_score_range": "4.5-5.5",
+      "actual_score": 0.0,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.0,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 20855.28,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "minimal"
+      ]
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Off-Topic",
+      "category": "edge_case",
+      "expected_score_range": "4.5-6.0",
+      "actual_score": 0.0,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.0,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 12027.11,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "generic",
+        "off_topic"
+      ]
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Very Short",
+      "category": "edge_case",
+      "expected_score_range": "6.0-6.8",
+      "actual_score": 6.23,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 20844.79,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "short",
+        "team_mention"
+      ]
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Contradictory Signals",
+      "category": "edge_case",
+      "expected_score_range": "6.5-7.5",
+      "actual_score": 6.27,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.65,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 21747.43,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "contradictory",
+        "mixed_signals"
+      ]
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "All Credit Keywords",
+      "category": "edge_case",
+      "expected_score_range": "7.0-7.8",
+      "actual_score": 7.3,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 20058.69,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "keywords",
+        "low_substance"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Leadership with Credit",
+      "category": "nuanced",
+      "expected_score_range": "6.2-7.0",
+      "actual_score": 6.81,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 21767.1,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "leadership",
+        "credit_distribution"
+      ]
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Technical Lead Balance",
+      "category": "nuanced",
+      "expected_score_range": "5.8-6.5",
+      "actual_score": 6.02,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.6,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 19458.9,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "technical_lead",
+        "balanced"
+      ]
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Mentorship Recognition",
+      "category": "nuanced",
+      "expected_score_range": "6.4-7.2",
+      "actual_score": 7.3,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 25375.1,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "mentorship",
+        "junior_credit"
+      ]
+    }
+  ]
+}

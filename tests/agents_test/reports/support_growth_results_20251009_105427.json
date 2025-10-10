@@ -1,0 +1,139 @@
+{
+  "timestamp": "2025-10-09T10:54:27.617474",
+  "agent": "SupportGrowth",
+  "total_tests": 6,
+  "passed": 4,
+  "failed": 2,
+  "pass_rate": "66.7%",
+  "test_suite_info": {
+    "agent": "SupportGrowth",
+    "total_tests": 24,
+    "categories": {
+      "strong_support": 4,
+      "moderate_support": 4,
+      "weak_support": 4,
+      "self_focused": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for SupportGrowth agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Active Mentoring Program",
+      "category": "strong_support",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 8.62,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 25496.51,
+      "error": null,
+      "tags": [
+        "strong_support",
+        "mentoring",
+        "enablement",
+        "recognition"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Occasional Help",
+      "category": "moderate_support",
+      "expected_score_range": "6.0-7.0",
+      "actual_score": 6.2,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 25447.54,
+      "error": null,
+      "tags": [
+        "moderate_support",
+        "reactive",
+        "limited"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Too Busy to Help",
+      "category": "weak_support",
+      "expected_score_range": "2.5-4.0",
+      "actual_score": 2.1,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 17883.63,
+      "error": null,
+      "tags": [
+        "weak_support",
+        "too_busy",
+        "self_focused"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Knowledge Hoarding",
+      "category": "self_focused",
+      "expected_score_range": "1.0-2.5",
+      "actual_score": 1.9,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 29268.56,
+      "error": null,
+      "tags": [
+        "self_focused",
+        "hoarding",
+        "competitive"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "No Support Mentioned",
+      "category": "edge_case",
+      "expected_score_range": "4.5-6.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 21683.4,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "no_support_mentioned"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Support with Boundaries",
+      "category": "nuanced",
+      "expected_score_range": "7.0-8.5",
+      "actual_score": 6.5,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 23840.87,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "support",
+        "boundaries",
+        "balanced"
+      ]
+    }
+  ]
+}

@@ -256,94 +256,126 @@ class BlameShiftAgent(LLMAgent):
         question_text: str
     ) -> FactorScore:
         """
-        Apply rule-based blame-shifting detection with INVERTED scoring.
+        Apply rule-based blame-shifting detection with DETECTION-BASED scoring.
 
         Args:
             transcript_text: Full transcript text
             question_text: Question text (unused, for consistency)
 
         Returns:
-            FactorScore with rule-based analysis (INVERTED - high blame = low score)
+            FactorScore with rule-based analysis (DETECTION-BASED - high blame = high score)
         """
         # Analyze accountability
         evidence_spans, metadata = self._analyze_accountability(transcript_text)
 
-        # INVERTED SCORING: Start high (accountable), reduce for blame
-        score = 10.0  # Start assuming accountability
+        # DETECTION-BASED SCORING: Start at neutral, increase for blame detection
+        score = 5.0  # Start at neutral baseline
 
-        # Deduct for blame-shifting (severe penalties)
-        if metadata.get('direct_blame_count', 0) > 0:
-            score -= metadata['direct_blame_count'] * 2.5  # Severe
+        # Calculate total blame signals (increases score)
+        total_blame_signals = (
+            metadata.get('direct_blame_count', 0) * 1.5 +           # Most severe
+            metadata.get('responsibility_deflection_count', 0) * 1.5 +  # Most severe
+            metadata.get('victim_mentality_count', 0) * 1.8 +       # Extremely severe
+            metadata.get('circumstantial_blame_count', 0) * 1.2 +   # Moderate
+            metadata.get('excuse_making_count', 0) * 1.0            # Mild
+        )
 
-        if metadata.get('circumstantial_blame_count', 0) > 0:
-            score -= metadata['circumstantial_blame_count'] * 2.0
+        # Calculate total accountability signals (decreases score)
+        total_accountability_signals = (
+            metadata.get('ownership_statements_count', 0) * 1.5 +
+            metadata.get('proactive_accountability_count', 0) * 1.2 +
+            metadata.get('learning_from_failure_count', 0) * 0.8 +
+            metadata.get('shared_responsibility_count', 0) * 0.6
+        )
 
-        if metadata.get('responsibility_deflection_count', 0) > 0:
-            score -= metadata['responsibility_deflection_count'] * 2.5  # Severe
+        # Apply blame detection (increases score from baseline)
+        if total_blame_signals > 4:
+            # Strong blame-shifting detected
+            score = 8.5 + min(total_blame_signals * 0.3, 1.5)
+        elif total_blame_signals > 2:
+            # Moderate blame detected
+            score = 6.5 + (total_blame_signals * 0.6)
+        elif total_blame_signals > 0:
+            # Some blame detected
+            score = 5.0 + (total_blame_signals * 0.8)
 
-        if metadata.get('excuse_making_count', 0) > 0:
-            score -= metadata['excuse_making_count'] * 1.5
-
-        if metadata.get('victim_mentality_count', 0) > 0:
-            score -= metadata['victim_mentality_count'] * 3.0  # Very severe
-
-        # Add back for accountability (reduces blame penalty)
-        if metadata.get('ownership_statements_count', 0) > 0:
-            score += min(metadata['ownership_statements_count'] * 1.5, 3.0)
-
-        if metadata.get('proactive_accountability_count', 0) > 0:
-            score += min(metadata['proactive_accountability_count'] * 1.0, 2.0)
-
-        if metadata.get('learning_from_failure_count', 0) > 0:
-            score += min(metadata['learning_from_failure_count'] * 0.5, 1.5)
-
-        if metadata.get('shared_responsibility_count', 0) > 0:
-            score += min(metadata['shared_responsibility_count'] * 0.5, 1.0)
+        # Apply accountability adjustment (decreases score from baseline)
+        if total_accountability_signals > 0 and total_blame_signals == 0:
+            # Pure accountability, no blame
+            score = max(1.0, 5.0 - min(total_accountability_signals * 0.8, 3.5))
+        elif total_accountability_signals > 0:
+            # Mixed: has both blame and accountability - reduce blame score slightly
+            reduction = min(total_accountability_signals * 0.4, 2.0)
+            score = max(4.0, score - reduction)
 
         # Ensure score is in valid range
-        score = max(0.0, min(10.0, score))
+        score = max(1.0, min(10.0, score))
 
         # Build justification
         justification_parts = []
 
-        if metadata.get('total_blame_instances', 0) == 0:
-            justification_parts.append("No blame-shifting detected")
-        else:
-            if metadata.get('direct_blame_count', 0) > 0:
-                justification_parts.append(
-                    f"Direct blame: {metadata['direct_blame_count']}"
-                )
+        # Store signal strengths in metadata
+        metadata['total_blame_signals'] = total_blame_signals
+        metadata['total_accountability_signals'] = total_accountability_signals
 
-            if metadata.get('responsibility_deflection_count', 0) > 0:
-                justification_parts.append(
-                    f"Deflection: {metadata['responsibility_deflection_count']}"
-                )
-
-            if metadata.get('victim_mentality_count', 0) > 0:
-                justification_parts.append(
-                    f"Victim mentality: {metadata['victim_mentality_count']}"
-                )
-
-        if metadata.get('total_accountability_instances', 0) > 0:
+        if total_blame_signals == 0 and total_accountability_signals == 0:
+            justification_parts.append("No clear blame or accountability patterns")
+        elif total_blame_signals == 0:
             justification_parts.append(
-                f"Accountability statements: {metadata['total_accountability_instances']}"
+                f"Strong accountability, no blame (accountability signals: {total_accountability_signals:.1f})"
+            )
+        elif total_accountability_signals == 0:
+            justification_parts.append(
+                f"Blame-shifting detected (blame signals: {total_blame_signals:.1f})"
+            )
+        else:
+            justification_parts.append(
+                f"Mixed (blame signals: {total_blame_signals:.1f}, accountability: {total_accountability_signals:.1f})"
             )
 
-        if metadata.get('blame_targets_count', 0) > 0:
+        # Detail blame patterns if present
+        if metadata.get('direct_blame_count', 0) > 0:
             justification_parts.append(
-                f"Targets: {', '.join(metadata.get('blame_targets', []))}"
+                f"Direct blame: {metadata['direct_blame_count']}"
+            )
+
+        if metadata.get('responsibility_deflection_count', 0) > 0:
+            justification_parts.append(
+                f"Deflection: {metadata['responsibility_deflection_count']}"
+            )
+
+        if metadata.get('victim_mentality_count', 0) > 0:
+            justification_parts.append(
+                f"Victim mentality: {metadata['victim_mentality_count']}"
+            )
+
+        # Detail accountability patterns if present
+        if metadata.get('ownership_statements_count', 0) > 0:
+            justification_parts.append(
+                f"Ownership: {metadata['ownership_statements_count']}"
             )
 
         logger.debug(
-            f"Rule-based BlameShift score: {score:.2f} (INVERTED) "
-            f"(blame: {metadata['total_blame_instances']}, "
-            f"accountability: {metadata['total_accountability_instances']})"
+            f"Rule-based BlameShift score: {score:.2f} (DETECTION-BASED) "
+            f"(blame signals: {total_blame_signals:.1f}, "
+            f"accountability signals: {total_accountability_signals:.1f})"
         )
+
+        # Calculate confidence based on signal strength
+        total_signals = total_blame_signals + total_accountability_signals
+        if total_signals > 5:
+            confidence = 0.85
+        elif total_signals > 3:
+            confidence = 0.75
+        elif total_signals > 1:
+            confidence = 0.65
+        else:
+            confidence = 0.50
 
         return FactorScore(
             factor_name=FactorName.BLAME_SHIFT,
             score=round(score, 2),
-            confidence=0.7,
+            confidence=confidence,
             justification="; ".join(justification_parts) if justification_parts else "No significant patterns",
             evidence_spans=evidence_spans[:10],
             agent_id=self.agent_id,
@@ -352,14 +384,14 @@ class BlameShiftAgent(LLMAgent):
 
     async def analyze(self, request_or_question, transcript: Optional[str] = None) -> AgentResponse:
         """
-        Analyze transcript using hybrid LLM + rule-based approach with INVERTED scoring.
+        Analyze transcript using hybrid LLM + rule-based approach with DETECTION-BASED scoring.
 
         Args:
             request_or_question: Either an AnalysisRequest object or a question string
             transcript: Optional transcript string (required if first arg is a question string)
 
         Returns:
-            AgentResponse with hybrid analysis results (INVERTED scores)
+            AgentResponse with hybrid analysis results (DETECTION-BASED scores)
         """
         # Handle both input formats for backward compatibility
         if isinstance(request_or_question, AnalysisRequest):
@@ -445,17 +477,17 @@ class BlameShiftAgent(LLMAgent):
                     'score_diff': round(score_diff, 2)
                 }
 
-                # Combined justification with accountability assessment (INVERTED)
+                # Combined justification with accountability assessment (DETECTION-BASED)
                 if final_score >= 8:
-                    assessment = "Full accountability, no blame-shifting (HIGH humility)"
+                    assessment = "Strong blame-shifting detected (LOW humility)"
                 elif final_score >= 6:
-                    assessment = "Mostly accountable, minimal blame"
+                    assessment = "Moderate blame-shifting (LOW-MODERATE humility)"
                 elif final_score >= 4:
-                    assessment = "Mixed accountability and blame"
+                    assessment = "Mixed accountability and blame (MODERATE humility)"
                 elif final_score >= 2:
-                    assessment = "Frequent blame-shifting (LOW humility)"
+                    assessment = "Mostly accountable, minimal blame (MODERATE-HIGH humility)"
                 else:
-                    assessment = "Constant deflection, no accountability (VERY LOW humility)"
+                    assessment = "Full accountability, no blame-shifting (HIGH humility)"
 
                 justification = f"LLM: {llm_score.justification} | Rules: {rule_score.justification} | {assessment}"
 

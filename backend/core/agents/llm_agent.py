@@ -274,10 +274,12 @@ class LLMAgent(BaseAgent):
         self.logger.debug(f"Full user prompt:\n{user_prompt[:500]}...")
 
         # Call LLM with JSON response format
+        # Use higher max_tokens (2500) for detailed analysis to prevent truncation
         try:
             response_json = await self.llm_client.complete_json(
                 system_prompt=system_prompt,
-                user_prompt=user_prompt
+                user_prompt=user_prompt,
+                max_tokens=2500
             )
 
             # Log raw LLM response
@@ -385,11 +387,15 @@ FACTOR-SPECIFIC INSTRUCTIONS:
         if question_context:
             context_section = f"\n\nQUESTION CONTEXT:\n{question_context}"
 
-        # Fill placeholders
+        # Fill placeholders - match template variable names exactly
         filled_prompt = task_template.replace("{question}", question_text)
         filled_prompt = filled_prompt.replace("{transcript}", transcript_text)
         filled_prompt = filled_prompt.replace("{context}", context_section)
         filled_prompt = filled_prompt.replace("{factor_name}", factor_name)
+
+        # Also support alternative placeholder names for compatibility
+        filled_prompt = filled_prompt.replace("{question_text}", question_text)
+        filled_prompt = filled_prompt.replace("{transcript_text}", transcript_text)
 
         return filled_prompt
 

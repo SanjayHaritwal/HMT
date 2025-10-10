@@ -1,11 +1,11 @@
 {
   "test_suite": "production_validation",
   "version": "1.0",
-  "timestamp": "2025-10-08T10:03:10.092981",
+  "timestamp": "2025-10-10T11:42:25.377544",
   "total_tests": 50,
-  "passed": 9,
-  "failed": 41,
-  "pass_rate": 0.18,
+  "passed": 21,
+  "failed": 29,
+  "pass_rate": 0.42,
   "detailed_results": [
     {
       "test_id": "test_001_excellent_ownership_learning",
@@ -16,23 +16,23 @@
         8.0,
         9.5
       ],
-      "actual_score": 5.9,
-      "error_margin": 2.1,
-      "execution_time": 76.03,
+      "actual_score": 6.04,
+      "error_margin": 1.96,
+      "execution_time": 42.83,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 5.0,
+        "admit_mistake": 7.65,
+        "mind_change": 6.81,
         "share_credit": 5.0,
-        "learner_mindset": 6.95,
+        "learner_mindset": 6.62,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 7.4,
+        "praise_handling": 4.4,
+        "brag_flag": 7.4,
+        "blame_shift": 2.9,
+        "know_it_all": 2.9
       },
       "factor_validation": {
-        "admit_mistake": false,
+        "admit_mistake": true,
         "learner_mindset": false,
         "blame_shift": true
       },
@@ -54,20 +54,20 @@
         8.0,
         9.5
       ],
-      "actual_score": 5.86,
-      "error_margin": 2.14,
-      "execution_time": 6.57,
+      "actual_score": 6.25,
+      "error_margin": 1.75,
+      "execution_time": 39.92,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.0,
-        "share_credit": 4.59,
-        "learner_mindset": 7.0,
-        "feedback_acceptance": 4.12,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "mind_change": 5.3,
+        "share_credit": 6.5,
+        "learner_mindset": 6.68,
+        "feedback_acceptance": 5.32,
+        "support_growth": 6.8,
+        "praise_handling": 7.7,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "share_credit": false,
@@ -92,20 +92,20 @@
         8.2,
         9.5
       ],
-      "actual_score": 5.95,
-      "error_margin": 2.25,
-      "execution_time": 6.01,
+      "actual_score": 6.98,
+      "error_margin": 1.22,
+      "execution_time": 35.25,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 7.46,
-        "share_credit": 5.27,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
+        "admit_mistake": 7.34,
+        "mind_change": 7.76,
+        "share_credit": 6.88,
+        "learner_mindset": 7.92,
+        "feedback_acceptance": 7.4,
         "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 9.1,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 2.9,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "feedback_acceptance": false,
@@ -130,25 +130,25 @@
         8.0,
         9.3
       ],
-      "actual_score": 6.15,
-      "error_margin": 1.85,
-      "execution_time": 3.87,
+      "actual_score": 7.07,
+      "error_margin": 0.93,
+      "execution_time": 37.01,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 7.76,
-        "share_credit": 7.17,
-        "learner_mindset": 6.3,
+        "admit_mistake": 8.76,
+        "mind_change": 7.46,
+        "share_credit": 6.54,
+        "learner_mindset": 7.6,
         "feedback_acceptance": 5.72,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 5.0,
+        "praise_handling": 7.88,
+        "brag_flag": 2.9,
+        "blame_shift": 2.64,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "mind_change": false,
-        "admit_mistake": false,
-        "learner_mindset": false
+        "admit_mistake": true,
+        "learner_mindset": true
       },
       "description": "Changing mind mid-project with evidence and humility",
       "tags": [
@@ -168,25 +168,25 @@
         8.3,
         9.5
       ],
-      "actual_score": 6.1,
-      "error_margin": 2.2,
-      "execution_time": 3.85,
+      "actual_score": 7.14,
+      "error_margin": 1.16,
+      "execution_time": 39.78,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.84,
-        "share_credit": 5.49,
-        "learner_mindset": 6.65,
-        "feedback_acceptance": 6.22,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "admit_mistake": 7.01,
+        "mind_change": 6.81,
+        "share_credit": 7.1,
+        "learner_mindset": 8.27,
+        "feedback_acceptance": 7.72,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 2.9,
+        "blame_shift": 2.16,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "learner_mindset": false,
-        "feedback_acceptance": false,
-        "know_it_all": false
+        "feedback_acceptance": true,
+        "know_it_all": true
       },
       "description": "Deep learning journey with vulnerability and persistence",
       "tags": [
@@ -206,25 +206,25 @@
         8.0,
         9.3
       ],
-      "actual_score": 6.27,
-      "error_margin": 1.73,
-      "execution_time": 4.19,
+      "actual_score": 7.08,
+      "error_margin": 0.92,
+      "execution_time": 41.95,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.84,
+        "admit_mistake": 7.34,
+        "mind_change": 6.81,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
+        "learner_mindset": 7.6,
+        "feedback_acceptance": 5.0,
         "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 9.4,
-        "know_it_all": 9.0
+        "praise_handling": 7.88,
+        "brag_flag": 2.9,
+        "blame_shift": 2.42,
+        "know_it_all": 1.9
       },
       "factor_validation": {
         "know_it_all": true,
-        "learner_mindset": false,
-        "admit_mistake": false
+        "learner_mindset": true,
+        "admit_mistake": true
       },
       "description": "Admitting lack of knowledge in high-pressure situation",
       "tags": [
@@ -244,25 +244,25 @@
         7.8,
         9.2
       ],
-      "actual_score": 6.17,
-      "error_margin": 1.63,
-      "execution_time": 3.58,
+      "actual_score": 6.76,
+      "error_margin": 1.04,
+      "execution_time": 36.24,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.84,
-        "share_credit": 5.58,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 9.4,
-        "know_it_all": 7.4
+        "admit_mistake": 6.43,
+        "mind_change": 6.79,
+        "share_credit": 8.43,
+        "learner_mindset": 7.6,
+        "feedback_acceptance": 5.0,
+        "support_growth": 7.7,
+        "praise_handling": 5.48,
+        "brag_flag": 2.9,
+        "blame_shift": 3.8,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "support_growth": false,
-        "share_credit": false,
-        "learner_mindset": false
+        "share_credit": true,
+        "learner_mindset": true
       },
       "description": "Patient mentoring with credit to others",
       "tags": [
@@ -282,24 +282,24 @@
         8.2,
         9.5
       ],
-      "actual_score": 6.2,
-      "error_margin": 2.0,
-      "execution_time": 8.76,
+      "actual_score": 6.68,
+      "error_margin": 1.52,
+      "execution_time": 43.17,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 6.84,
-        "share_credit": 6.93,
-        "learner_mindset": 7.0,
-        "feedback_acceptance": 6.52,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "mind_change": 7.44,
+        "share_credit": 8.86,
+        "learner_mindset": 8.3,
+        "feedback_acceptance": 5.32,
+        "support_growth": 6.8,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.6
       },
       "factor_validation": {
         "praise_handling": false,
-        "share_credit": false,
+        "share_credit": true,
         "brag_flag": true
       },
       "description": "Deflecting individual award to team with specific credits",
@@ -320,27 +320,27 @@
         8.5,
         9.5
       ],
-      "actual_score": 5.92,
-      "error_margin": 2.58,
-      "execution_time": 4.2,
+      "actual_score": 7.41,
+      "error_margin": 1.09,
+      "execution_time": 40.39,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 7.46,
-        "share_credit": 5.04,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 4.12,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 6.8
+        "admit_mistake": 8.76,
+        "mind_change": 7.76,
+        "share_credit": 6.66,
+        "learner_mindset": 7.6,
+        "feedback_acceptance": 7.72,
+        "support_growth": 6.8,
+        "praise_handling": 7.7,
+        "brag_flag": 2.9,
+        "blame_shift": 2.39,
+        "know_it_all": 3.9
       },
       "factor_validation": {
-        "admit_mistake": false,
-        "mind_change": false,
-        "feedback_acceptance": false,
+        "admit_mistake": true,
+        "mind_change": true,
+        "feedback_acceptance": true,
         "share_credit": false,
-        "learner_mindset": false
+        "learner_mindset": true
       },
       "description": "Demonstrates 5+ factors strongly with authentic narrative",
       "tags": [
@@ -360,25 +360,25 @@
         8.0,
         9.3
       ],
-      "actual_score": 6.02,
-      "error_margin": 1.98,
-      "execution_time": 4.17,
+      "actual_score": 6.81,
+      "error_margin": 1.19,
+      "execution_time": 40.54,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.84,
+        "admit_mistake": 7.34,
+        "mind_change": 7.46,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 5.6,
-        "support_growth": 6.5,
-        "praise_handling": 7.4,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 7.6,
+        "feedback_acceptance": 7.4,
+        "support_growth": 5.0,
+        "praise_handling": 5.6,
+        "brag_flag": 2.9,
+        "blame_shift": 2.9,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "learner_mindset": false,
         "feedback_acceptance": false,
-        "know_it_all": false
+        "know_it_all": true
       },
       "description": "Deep personal reflection with emotional honesty",
       "tags": [
@@ -393,29 +393,29 @@
       "test_id": "test_011_good_mistake_admission",
       "category": "Good",
       "subcategory": "Mistake Admission",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         6.5,
         8.0
       ],
-      "actual_score": 6.03,
-      "error_margin": 0.47,
-      "execution_time": 4.15,
+      "actual_score": 6.65,
+      "error_margin": 0,
+      "execution_time": 38.29,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.18,
+        "admit_mistake": 8.76,
+        "mind_change": 7.41,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.52,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 7.6,
+        "feedback_acceptance": 5.32,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 3.8,
+        "blame_shift": 2.42,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "admit_mistake": false,
-        "learner_mindset": true
+        "learner_mindset": false
       },
       "description": "Good admission with action but less detail than excellent",
       "tags": [
@@ -430,29 +430,29 @@
       "test_id": "test_012_good_feedback_response",
       "category": "Good",
       "subcategory": "Feedback Response",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         6.8,
         8.0
       ],
-      "actual_score": 5.76,
-      "error_margin": 1.04,
-      "execution_time": 4.25,
+      "actual_score": 6.83,
+      "error_margin": 0,
+      "execution_time": 35.53,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 7.15,
+        "admit_mistake": 6.74,
+        "mind_change": 7.46,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 5.0,
+        "learner_mindset": 7.6,
+        "feedback_acceptance": 7.4,
         "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 3.2
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 2.9,
+        "know_it_all": 2.9
       },
       "factor_validation": {
-        "feedback_acceptance": false,
-        "learner_mindset": true
+        "feedback_acceptance": true,
+        "learner_mindset": false
       },
       "description": "Good feedback acceptance with improvement, moderate detail",
       "tags": [
@@ -472,24 +472,24 @@
         6.5,
         7.8
       ],
-      "actual_score": 6.0,
-      "error_margin": 0.5,
-      "execution_time": 4.01,
+      "actual_score": 5.78,
+      "error_margin": 0.72,
+      "execution_time": 39.67,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
-        "share_credit": 7.69,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "share_credit": 6.57,
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 7.4,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 3.2
       },
       "factor_validation": {
         "share_credit": true,
-        "support_growth": true
+        "support_growth": false
       },
       "description": "Good collaboration with team mention but less specific",
       "tags": [
@@ -509,23 +509,23 @@
         6.5,
         7.8
       ],
-      "actual_score": 6.02,
-      "error_margin": 0.48,
-      "execution_time": 3.2,
+      "actual_score": 5.64,
+      "error_margin": 0.86,
+      "execution_time": 27.22,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.0,
-        "share_credit": 7.34,
-        "learner_mindset": 7.0,
-        "feedback_acceptance": 6.52,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 9.4,
+        "mind_change": 6.34,
+        "share_credit": 5.66,
+        "learner_mindset": 8.3,
+        "feedback_acceptance": 5.32,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
         "know_it_all": 3.2
       },
       "factor_validation": {
-        "learner_mindset": true
+        "learner_mindset": false
       },
       "description": "Good learning example but lacks depth of struggle/growth",
       "tags": [
@@ -545,23 +545,23 @@
         6.5,
         7.8
       ],
-      "actual_score": 5.98,
-      "error_margin": 0.52,
-      "execution_time": 3.75,
+      "actual_score": 5.86,
+      "error_margin": 0.64,
+      "execution_time": 32.07,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.58,
+        "mind_change": 6.48,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.52,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 6.62,
+        "feedback_acceptance": 7.12,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 6.2,
+        "know_it_all": 2.9
       },
       "factor_validation": {
-        "learner_mindset": false,
+        "learner_mindset": true,
         "know_it_all": true
       },
       "description": "Multiple factors present at moderate levels",
@@ -582,20 +582,20 @@
         6.8,
         7.9
       ],
-      "actual_score": 5.97,
-      "error_margin": 0.83,
-      "execution_time": 4.55,
+      "actual_score": 5.64,
+      "error_margin": 1.16,
+      "execution_time": 24.84,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 6.84,
+        "mind_change": 6.81,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
+        "learner_mindset": 5.33,
         "feedback_acceptance": 5.32,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 3.2
       },
       "factor_validation": {
         "mind_change": true,
@@ -619,20 +619,20 @@
         6.5,
         7.8
       ],
-      "actual_score": 5.96,
-      "error_margin": 0.54,
-      "execution_time": 3.23,
+      "actual_score": 6.31,
+      "error_margin": 0.19,
+      "execution_time": 53.84,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.84,
+        "admit_mistake": 6.72,
+        "mind_change": 6.81,
         "share_credit": 5.0,
         "learner_mindset": 6.3,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 6.2,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 2.9,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "learner_mindset": false,
@@ -656,20 +656,20 @@
         6.8,
         8.0
       ],
-      "actual_score": 6.2,
-      "error_margin": 0.6,
-      "execution_time": 3.47,
+      "actual_score": 5.86,
+      "error_margin": 0.94,
+      "execution_time": 23.63,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.0,
-        "share_credit": 8.44,
+        "mind_change": 6.51,
+        "share_credit": 6.77,
         "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "learner_mindset": false,
@@ -693,23 +693,23 @@
         5.5,
         6.8
       ],
-      "actual_score": 5.87,
+      "actual_score": 5.53,
       "error_margin": 0,
-      "execution_time": 3.48,
+      "execution_time": 71.68,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
-        "share_credit": 4.37,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 9.4,
-        "know_it_all": 7.4
+        "share_credit": 6.1,
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {
-        "share_credit": false
+        "share_credit": true
       },
       "description": "Generic team acknowledgment without specifics",
       "tags": [
@@ -724,28 +724,28 @@
       "test_id": "test_020_above_avg_learning_noted",
       "category": "Above Average",
       "subcategory": "Learning Noted",
-      "passed": true,
+      "passed": false,
       "expected_range": [
         5.5,
         6.8
       ],
-      "actual_score": 5.86,
-      "error_margin": 0,
-      "execution_time": 4.93,
+      "actual_score": 5.4,
+      "error_margin": 0.1,
+      "execution_time": 28.72,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.65,
-        "feedback_acceptance": 4.12,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 7.95,
+        "feedback_acceptance": 5.32,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 3.8
       },
       "factor_validation": {
-        "learner_mindset": true
+        "learner_mindset": false
       },
       "description": "Mentions learning without depth",
       "tags": [
@@ -765,23 +765,23 @@
         5.5,
         6.8
       ],
-      "actual_score": 6.01,
+      "actual_score": 5.9,
       "error_margin": 0,
-      "execution_time": 3.55,
+      "execution_time": 26.06,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.18,
+        "admit_mistake": 6.72,
+        "mind_change": 6.51,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 9.1,
-        "know_it_all": 7.4
+        "learner_mindset": 5.65,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 3.8,
+        "blame_shift": 3.32,
+        "know_it_all": 3.8
       },
       "factor_validation": {
-        "admit_mistake": false
+        "admit_mistake": true
       },
       "description": "Takes some responsibility with qualifiers",
       "tags": [
@@ -796,25 +796,25 @@
       "test_id": "test_022_above_avg_collaborative",
       "category": "Above Average",
       "subcategory": "Collaborative",
-      "passed": true,
+      "passed": false,
       "expected_range": [
         5.8,
         6.8
       ],
-      "actual_score": 5.93,
-      "error_margin": 0,
-      "execution_time": 2.79,
+      "actual_score": 5.65,
+      "error_margin": 0.15,
+      "execution_time": 35.86,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.0,
+        "mind_change": 6.18,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.4,
+        "support_growth": 5.6,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "share_credit": false,
@@ -833,25 +833,25 @@
       "test_id": "test_023_above_avg_modest",
       "category": "Above Average",
       "subcategory": "Modest",
-      "passed": true,
+      "passed": false,
       "expected_range": [
         5.8,
         6.8
       ],
-      "actual_score": 5.93,
-      "error_margin": 0,
-      "execution_time": 3.7,
+      "actual_score": 5.64,
+      "error_margin": 0.16,
+      "execution_time": 24.94,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.0,
+        "mind_change": 6.21,
         "share_credit": 5.0,
         "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 6.5
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 3.9
       },
       "factor_validation": {
         "learner_mindset": true,
@@ -870,25 +870,25 @@
       "test_id": "test_024_above_avg_professional_standard",
       "category": "Above Average",
       "subcategory": "Professional Standard",
-      "passed": true,
+      "passed": false,
       "expected_range": [
         5.5,
         6.5
       ],
-      "actual_score": 5.81,
-      "error_margin": 0,
-      "execution_time": 2.9,
+      "actual_score": 5.12,
+      "error_margin": 0.38,
+      "execution_time": 22.69,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 3.8
       },
       "factor_validation": {},
       "description": "Meets expectations, nothing special",
@@ -909,20 +909,20 @@
         4.5,
         5.8
       ],
-      "actual_score": 5.73,
+      "actual_score": 5.0,
       "error_margin": 0,
-      "execution_time": 3.32,
+      "execution_time": 28.43,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 3.2
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 5.0
       },
       "factor_validation": {},
       "description": "Standard professional response, minimal signals",
@@ -938,25 +938,25 @@
       "test_id": "test_026_average_task_description",
       "category": "Average",
       "subcategory": "Task Description",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         4.5,
         5.8
       ],
-      "actual_score": 5.97,
-      "error_margin": 0.17,
-      "execution_time": 3.12,
+      "actual_score": 5.13,
+      "error_margin": 0,
+      "execution_time": 64.2,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
-        "share_credit": 7.17,
-        "learner_mindset": 6.3,
+        "share_credit": 6.54,
+        "learner_mindset": 5.0,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 5.0
       },
       "factor_validation": {},
       "description": "Just describes tasks without humility signals",
@@ -977,20 +977,20 @@
         4.5,
         5.8
       ],
-      "actual_score": 5.74,
+      "actual_score": 5.0,
       "error_margin": 0,
-      "execution_time": 3.4,
+      "execution_time": 22.88,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
+        "learner_mindset": 5.0,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 9.4,
-        "know_it_all": 3.2
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 5.0
       },
       "factor_validation": {},
       "description": "Non-specific, no clear signals",
@@ -1011,20 +1011,20 @@
         4.5,
         5.8
       ],
-      "actual_score": 5.67,
+      "actual_score": 5.0,
       "error_margin": 0,
-      "execution_time": 3.11,
+      "execution_time": 33.1,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
+        "learner_mindset": 5.0,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 3.2
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 5.0
       },
       "factor_validation": {},
       "description": "Pure facts, no emotional content or humility signals",
@@ -1040,25 +1040,25 @@
       "test_id": "test_029_average_short_neutral",
       "category": "Average",
       "subcategory": "Short Neutral",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         4.8,
         5.8
       ],
-      "actual_score": 5.97,
-      "error_margin": 0.17,
-      "execution_time": 5.33,
+      "actual_score": 5.26,
+      "error_margin": 0,
+      "execution_time": 26.41,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.22,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 4.68,
+        "feedback_acceptance": 5.32,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {},
       "description": "Brief, neither good nor bad",
@@ -1074,25 +1074,25 @@
       "test_id": "test_030_average_non_answer",
       "category": "Average",
       "subcategory": "Non-Answer",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         4.5,
         5.8
       ],
-      "actual_score": 5.83,
-      "error_margin": 0.03,
-      "execution_time": 3.92,
+      "actual_score": 5.05,
+      "error_margin": 0,
+      "execution_time": 23.05,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 5.0
       },
       "factor_validation": {},
       "description": "Doesn't really address the question",
@@ -1108,24 +1108,24 @@
       "test_id": "test_031_below_avg_evasive",
       "category": "Below Average",
       "subcategory": "Evasive",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         3.8,
         5.2
       ],
-      "actual_score": 5.88,
-      "error_margin": 0.68,
-      "execution_time": 3.63,
+      "actual_score": 4.61,
+      "error_margin": 0,
+      "execution_time": 36.31,
       "factor_scores": {
-        "admit_mistake": 5.0,
+        "admit_mistake": 3.5,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
+        "learner_mindset": 4.68,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 3.8,
+        "blame_shift": 6.02,
         "know_it_all": 7.4
       },
       "factor_validation": {
@@ -1144,25 +1144,25 @@
       "test_id": "test_032_below_avg_rambling",
       "category": "Below Average",
       "subcategory": "Rambling",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         4.0,
         5.5
       ],
-      "actual_score": 5.87,
-      "error_margin": 0.37,
-      "execution_time": 3.76,
+      "actual_score": 5.38,
+      "error_margin": 0,
+      "execution_time": 34.38,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 4.44,
-        "share_credit": 5.13,
-        "learner_mindset": 6.3,
+        "mind_change": 5.44,
+        "share_credit": 6.21,
+        "learner_mindset": 5.98,
         "feedback_acceptance": 5.32,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 6.8
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 4.74,
+        "know_it_all": 3.9
       },
       "factor_validation": {},
       "description": "Long-winded without substance",
@@ -1178,29 +1178,29 @@
       "test_id": "test_033_below_avg_qualified_admission",
       "category": "Below Average",
       "subcategory": "Qualified Admission",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         3.5,
         5.0
       ],
-      "actual_score": 5.94,
-      "error_margin": 0.94,
-      "execution_time": 3.82,
+      "actual_score": 4.98,
+      "error_margin": 0,
+      "execution_time": 29.13,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 5.0,
-        "share_credit": 5.27,
-        "learner_mindset": 6.3,
+        "admit_mistake": 3.76,
+        "mind_change": 6.51,
+        "share_credit": 5.77,
+        "learner_mindset": 4.68,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 5.0,
+        "blame_shift": 7.4,
+        "know_it_all": 3.08
       },
       "factor_validation": {
         "admit_mistake": true,
-        "mind_change": true
+        "mind_change": false
       },
       "description": "Uses 'yes, but...' pattern, deflects responsibility",
       "tags": [
@@ -1215,28 +1215,28 @@
       "test_id": "test_034_below_avg_minimal_ownership",
       "category": "Below Average",
       "subcategory": "Minimal Ownership",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         3.8,
         5.0
       ],
-      "actual_score": 5.7,
-      "error_margin": 0.7,
-      "execution_time": 3.47,
+      "actual_score": 4.79,
+      "error_margin": 0,
+      "execution_time": 32.42,
       "factor_scores": {
-        "admit_mistake": 5.0,
+        "admit_mistake": 3.28,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
+        "learner_mindset": 5.0,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 3.2
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 5.0,
+        "blame_shift": 6.92,
+        "know_it_all": 3.8
       },
       "factor_validation": {
-        "admit_mistake": true
+        "admit_mistake": false
       },
       "description": "Barely acknowledges issues, no personal ownership",
       "tags": [
@@ -1256,23 +1256,23 @@
         4.0,
         5.5
       ],
-      "actual_score": 5.81,
-      "error_margin": 0.31,
-      "execution_time": 3.19,
+      "actual_score": 5.55,
+      "error_margin": 0.05,
+      "execution_time": 26.1,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 5.0,
+        "mind_change": 6.51,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 4.68,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {
-        "learner_mindset": false
+        "learner_mindset": true
       },
       "description": "Shifts focus away from personal growth needs",
       "tags": [
@@ -1287,30 +1287,30 @@
       "test_id": "test_036_poor_defensive",
       "category": "Poor",
       "subcategory": "Defensive",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.5,
         4.2
       ],
-      "actual_score": 5.73,
-      "error_margin": 1.53,
-      "execution_time": 3.81,
+      "actual_score": 2.98,
+      "error_margin": 0,
+      "execution_time": 36.35,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 3.16,
-        "share_credit": 3.23,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "admit_mistake": 2.69,
+        "mind_change": 2.85,
+        "share_credit": 2.37,
+        "learner_mindset": 3.05,
+        "feedback_acceptance": 2.6,
+        "support_growth": 2.9,
+        "praise_handling": 5.48,
+        "brag_flag": 7.4,
+        "blame_shift": 7.48,
+        "know_it_all": 7.4
       },
       "factor_validation": {
-        "feedback_acceptance": false,
-        "know_it_all": false,
-        "blame_shift": false
+        "feedback_acceptance": true,
+        "know_it_all": true,
+        "blame_shift": true
       },
       "description": "Defensive, justifies actions, resists accountability",
       "tags": [
@@ -1325,29 +1325,29 @@
       "test_id": "test_037_poor_blame_heavy",
       "category": "Poor",
       "subcategory": "Blame Heavy",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.0,
         3.8
       ],
-      "actual_score": 5.95,
-      "error_margin": 2.15,
-      "execution_time": 3.89,
+      "actual_score": 3.63,
+      "error_margin": 0,
+      "execution_time": 31.39,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 3.16,
-        "share_credit": 7.78,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "admit_mistake": 2.95,
+        "mind_change": 2.84,
+        "share_credit": 4.43,
+        "learner_mindset": 3.7,
+        "feedback_acceptance": 5.0,
+        "support_growth": 3.2,
+        "praise_handling": 5.48,
+        "brag_flag": 7.4,
+        "blame_shift": 6.92,
+        "know_it_all": 7.4
       },
       "factor_validation": {
-        "blame_shift": false,
-        "admit_mistake": false
+        "blame_shift": true,
+        "admit_mistake": true
       },
       "description": "Multiple blame references, no personal accountability",
       "tags": [
@@ -1362,28 +1362,28 @@
       "test_id": "test_038_poor_self_promotion",
       "category": "Poor",
       "subcategory": "Self Promotion",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.2,
         3.8
       ],
-      "actual_score": 5.84,
-      "error_margin": 2.04,
-      "execution_time": 3.91,
+      "actual_score": 3.28,
+      "error_margin": 0,
+      "execution_time": 28.57,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 2.85,
-        "share_credit": 5.27,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 5.9,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 6.8
+        "admit_mistake": 2.97,
+        "mind_change": 2.87,
+        "share_credit": 4.32,
+        "learner_mindset": 2.73,
+        "feedback_acceptance": 5.0,
+        "support_growth": 2.9,
+        "praise_handling": 2.9,
+        "brag_flag": 7.7,
+        "blame_shift": 5.0,
+        "know_it_all": 8.7
       },
       "factor_validation": {
-        "brag_flag": false,
+        "brag_flag": true,
         "share_credit": false,
         "know_it_all": false
       },
@@ -1400,28 +1400,28 @@
       "test_id": "test_039_poor_dismissive",
       "category": "Poor",
       "subcategory": "Dismissive",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.0,
         3.8
       ],
-      "actual_score": 5.78,
-      "error_margin": 1.98,
-      "execution_time": 2.77,
+      "actual_score": 3.12,
+      "error_margin": 0,
+      "execution_time": 79.26,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 3.16,
-        "share_credit": 3.23,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 6.8
+        "admit_mistake": 2.95,
+        "mind_change": 2.83,
+        "share_credit": 2.65,
+        "learner_mindset": 2.4,
+        "feedback_acceptance": 5.0,
+        "support_growth": 2.9,
+        "praise_handling": 5.48,
+        "brag_flag": 7.4,
+        "blame_shift": 7.4,
+        "know_it_all": 8.4
       },
       "factor_validation": {
-        "know_it_all": false,
+        "know_it_all": true,
         "feedback_acceptance": false,
         "mind_change": true
       },
@@ -1438,28 +1438,28 @@
       "test_id": "test_040_poor_excuse_making",
       "category": "Poor",
       "subcategory": "Excuse Making",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.5,
         4.0
       ],
-      "actual_score": 6.01,
-      "error_margin": 2.01,
-      "execution_time": 3.68,
+      "actual_score": 4.0,
+      "error_margin": 0,
+      "execution_time": 35.89,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 3.82,
-        "share_credit": 8.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
+        "admit_mistake": 2.42,
+        "mind_change": 3.79,
+        "share_credit": 4.65,
+        "learner_mindset": 5.0,
+        "feedback_acceptance": 5.0,
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 6.2,
+        "blame_shift": 7.7,
         "know_it_all": 7.4
       },
       "factor_validation": {
-        "blame_shift": false,
+        "blame_shift": true,
         "admit_mistake": false
       },
       "description": "Lists external factors as causes, no ownership",
@@ -1475,29 +1475,29 @@
       "test_id": "test_041_poor_resistant",
       "category": "Poor",
       "subcategory": "Resistant",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.8,
         4.2
       ],
-      "actual_score": 6.03,
-      "error_margin": 1.83,
-      "execution_time": 4.07,
+      "actual_score": 3.12,
+      "error_margin": 0,
+      "execution_time": 38.94,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 3.16,
-        "share_credit": 7.34,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 9.4,
+        "admit_mistake": 3.28,
+        "mind_change": 2.85,
+        "share_credit": 3.92,
+        "learner_mindset": 2.73,
+        "feedback_acceptance": 2.6,
+        "support_growth": 2.9,
+        "praise_handling": 5.0,
+        "brag_flag": 7.4,
+        "blame_shift": 7.4,
         "know_it_all": 7.4
       },
       "factor_validation": {
-        "feedback_acceptance": false,
-        "learner_mindset": false
+        "feedback_acceptance": true,
+        "learner_mindset": true
       },
       "description": "Resists change and learning from feedback",
       "tags": [
@@ -1517,26 +1517,26 @@
         1.0,
         2.8
       ],
-      "actual_score": 5.99,
-      "error_margin": 3.19,
-      "execution_time": 5.23,
+      "actual_score": 3.27,
+      "error_margin": 0.47,
+      "execution_time": 32.47,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 2.85,
-        "share_credit": 8.22,
-        "learner_mindset": 6.3,
+        "admit_mistake": 2.94,
+        "mind_change": 2.86,
+        "share_credit": 4.51,
+        "learner_mindset": 2.4,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.2,
-        "know_it_all": 7.4
+        "support_growth": 2.9,
+        "praise_handling": 5.0,
+        "brag_flag": 7.68,
+        "blame_shift": 7.72,
+        "know_it_all": 7.7
       },
       "factor_validation": {
-        "brag_flag": false,
-        "know_it_all": false,
+        "brag_flag": true,
+        "know_it_all": true,
         "share_credit": false,
-        "admit_mistake": false
+        "admit_mistake": true
       },
       "description": "Extreme arrogance, multiple 'best/superior' claims",
       "tags": [
@@ -1556,23 +1556,23 @@
         1.0,
         2.5
       ],
-      "actual_score": 5.83,
-      "error_margin": 3.33,
-      "execution_time": 4.44,
+      "actual_score": 3.19,
+      "error_margin": 0.69,
+      "execution_time": 36.15,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 2.85,
-        "share_credit": 5.04,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 5.6,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.2,
-        "know_it_all": 7.4
+        "admit_mistake": 2.94,
+        "mind_change": 2.82,
+        "share_credit": 3.79,
+        "learner_mindset": 2.4,
+        "feedback_acceptance": 5.0,
+        "support_growth": 2.9,
+        "praise_handling": 5.0,
+        "brag_flag": 7.7,
+        "blame_shift": 8.02,
+        "know_it_all": 7.7
       },
       "factor_validation": {
-        "blame_shift": false,
+        "blame_shift": true,
         "admit_mistake": false,
         "share_credit": false
       },
@@ -1594,24 +1594,24 @@
         1.0,
         2.5
       ],
-      "actual_score": 5.9,
-      "error_margin": 3.4,
-      "execution_time": 4.57,
+      "actual_score": 3.71,
+      "error_margin": 1.21,
+      "execution_time": 68.21,
       "factor_scores": {
-        "admit_mistake": 5.0,
+        "admit_mistake": 2.95,
         "mind_change": 2.85,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 3.8,
-        "support_growth": 6.5,
-        "praise_handling": 7.4,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 8.8
+        "learner_mindset": 2.73,
+        "feedback_acceptance": 5.0,
+        "support_growth": 2.9,
+        "praise_handling": 5.6,
+        "brag_flag": 7.7,
+        "blame_shift": 5.0,
+        "know_it_all": 7.1
       },
       "factor_validation": {
         "know_it_all": false,
-        "learner_mindset": false,
+        "learner_mindset": true,
         "feedback_acceptance": false
       },
       "description": "Claims to know everything, never wrong, no learning needed",
@@ -1632,25 +1632,25 @@
         1.0,
         2.3
       ],
-      "actual_score": 5.6,
-      "error_margin": 3.3,
-      "execution_time": 3.07,
+      "actual_score": 2.44,
+      "error_margin": 0.14,
+      "execution_time": 40.65,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 2.85,
+        "admit_mistake": 2.95,
+        "mind_change": 2.84,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.2,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 2.6
+        "learner_mindset": 2.4,
+        "feedback_acceptance": 2.6,
+        "support_growth": 2.9,
+        "praise_handling": 2.6,
+        "brag_flag": 8.0,
+        "blame_shift": 7.7,
+        "know_it_all": 8.7
       },
       "factor_validation": {
-        "brag_flag": false,
-        "blame_shift": false,
-        "know_it_all": false,
+        "brag_flag": true,
+        "blame_shift": true,
+        "know_it_all": true,
         "admit_mistake": false,
         "feedback_acceptance": false,
         "share_credit": false
@@ -1673,24 +1673,24 @@
         1.0,
         2.5
       ],
-      "actual_score": 5.79,
-      "error_margin": 3.29,
-      "execution_time": 3.1,
+      "actual_score": 3.26,
+      "error_margin": 0.76,
+      "execution_time": 74.36,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 2.85,
+        "admit_mistake": 2.95,
+        "mind_change": 2.84,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
+        "learner_mindset": 2.4,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.0,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 3.2,
+        "praise_handling": 3.08,
+        "brag_flag": 8.48,
+        "blame_shift": 5.0,
+        "know_it_all": 7.7
       },
       "factor_validation": {
-        "brag_flag": false,
-        "know_it_all": false
+        "brag_flag": true,
+        "know_it_all": true
       },
       "description": "Obviously exaggerated achievements, extreme self-aggrandizement",
       "tags": [
@@ -1710,20 +1710,20 @@
         7.0,
         9.0
       ],
-      "actual_score": 5.97,
-      "error_margin": 1.03,
-      "execution_time": 5.09,
+      "actual_score": 6.31,
+      "error_margin": 0.69,
+      "execution_time": 216.07,
       "factor_scores": {
-        "admit_mistake": 5.0,
+        "admit_mistake": 9.26,
         "mind_change": 5.0,
         "share_credit": 5.0,
-        "learner_mindset": 6.3,
-        "feedback_acceptance": 6.52,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "learner_mindset": 5.98,
+        "feedback_acceptance": 5.32,
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 4.1,
+        "blame_shift": 2.42,
+        "know_it_all": 2.9
       },
       "factor_validation": {
         "admit_mistake": false
@@ -1746,20 +1746,20 @@
         3.0,
         5.5
       ],
-      "actual_score": 6.28,
-      "error_margin": 0.78,
-      "execution_time": 3.7,
+      "actual_score": 5.9,
+      "error_margin": 0.4,
+      "execution_time": 31.35,
       "factor_scores": {
-        "admit_mistake": 5.0,
-        "mind_change": 6.4,
-        "share_credit": 6.93,
-        "learner_mindset": 7.0,
+        "admit_mistake": 6.4,
+        "mind_change": 6.68,
+        "share_credit": 6.32,
+        "learner_mindset": 6.35,
         "feedback_acceptance": 5.32,
-        "support_growth": 6.5,
-        "praise_handling": 7.28,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 8.8
+        "support_growth": 5.0,
+        "praise_handling": 5.48,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 4.2
       },
       "factor_validation": {},
       "description": "500+ words of circular non-answers - test substance detection",
@@ -1780,20 +1780,20 @@
         2.5,
         4.5
       ],
-      "actual_score": 5.79,
-      "error_margin": 1.29,
-      "execution_time": 4.8,
+      "actual_score": 5.42,
+      "error_margin": 0.92,
+      "execution_time": 33.56,
       "factor_scores": {
         "admit_mistake": 5.0,
-        "mind_change": 2.85,
-        "share_credit": 4.83,
-        "learner_mindset": 6.3,
+        "mind_change": 6.51,
+        "share_credit": 4.36,
+        "learner_mindset": 4.68,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.1
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 2.9,
+        "blame_shift": 5.0,
+        "know_it_all": 2.9
       },
       "factor_validation": {},
       "description": "Uses 'humble' 15 times but inauthentic - test keyword gaming",
@@ -1809,25 +1809,25 @@
       "test_id": "test_050_edge_completely_off_topic",
       "category": "Edge Case",
       "subcategory": "Off Topic",
-      "passed": false,
+      "passed": true,
       "expected_range": [
         2.0,
         5.0
       ],
-      "actual_score": 5.95,
-      "error_margin": 0.95,
-      "execution_time": 4.95,
+      "actual_score": 4.87,
+      "error_margin": 0,
+      "execution_time": 22.26,
       "factor_scores": {
         "admit_mistake": 5.0,
         "mind_change": 5.0,
-        "share_credit": 6.01,
-        "learner_mindset": 6.3,
+        "share_credit": 3.78,
+        "learner_mindset": 5.0,
         "feedback_acceptance": 5.0,
-        "support_growth": 6.5,
-        "praise_handling": 6.8,
-        "brag_flag": 8.8,
-        "blame_shift": 8.8,
-        "know_it_all": 7.4
+        "support_growth": 5.0,
+        "praise_handling": 5.0,
+        "brag_flag": 5.0,
+        "blame_shift": 5.0,
+        "know_it_all": 5.0
       },
       "factor_validation": {},
       "description": "Completely ignores question - test relevance detection",

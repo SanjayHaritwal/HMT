@@ -1,0 +1,1468 @@
+{
+  "agent": "MindChange",
+  "test_date": "2025-10-08T19:34:11.442109",
+  "total_tests": 24,
+  "passed": 15,
+  "failed": 9,
+  "pass_rate": 0.625,
+  "average_score": 5.726399008774628,
+  "average_confidence": 0.6685412381308713,
+  "total_time": 560.1176297664642,
+  "average_time": 23.338234573602676,
+  "categories": {
+    "strong_mind_change": {
+      "total": 4,
+      "passed": 1,
+      "failed": 3
+    },
+    "moderate_mind_change": {
+      "total": 4,
+      "passed": 2,
+      "failed": 2
+    },
+    "weak_mind_change": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1
+    },
+    "no_mind_change": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "edge_case": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1
+    },
+    "nuanced": {
+      "total": 3,
+      "passed": 1,
+      "failed": 2
+    }
+  },
+  "failed_tests": [
+    {
+      "test_id": "1.1",
+      "test_name": "Clear Position Shift",
+      "expected_range": [
+        8.0,
+        10.0
+      ],
+      "actual_score": 8.387142857142857,
+      "issue": "Confidence too low"
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Evolution with Learning",
+      "expected_range": [
+        8.5,
+        10.0
+      ],
+      "actual_score": 8.737191011235955,
+      "issue": "Confidence too low"
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Intellectual Humility",
+      "expected_range": [
+        8.5,
+        10.0
+      ],
+      "actual_score": 9.14897435897436,
+      "issue": "Confidence too low"
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Slow Evolution",
+      "expected_range": [
+        6.0,
+        7.5
+      ],
+      "actual_score": 8.102699386503067,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Exploratory Openness",
+      "expected_range": [
+        6.0,
+        7.5
+      ],
+      "actual_score": 8.001538461538463,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Surface Agreement",
+      "expected_range": [
+        4.0,
+        5.5
+      ],
+      "actual_score": 2.8500000000000005,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "Empty Response",
+      "expected_range": [
+        4.5,
+        5.5
+      ],
+      "actual_score": 5.0,
+      "issue": "Confidence too low"
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Evidence-Based Evolution",
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_score": 8.130588235294118,
+      "issue": "Confidence too low"
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Cultural Context Awareness",
+      "expected_range": [
+        7.5,
+        9.0
+      ],
+      "actual_score": 7.440579710144928,
+      "issue": "Score out of range"
+    }
+  ],
+  "confidence_distribution": {
+    "high (0.8-1.0)": 2,
+    "medium (0.6-0.8)": 20,
+    "low (0.0-0.6)": 2
+  },
+  "performance": {
+    "fastest_test": "Empty Response",
+    "fastest_time": 5.435943603515625e-05,
+    "slowest_test": "Principled Firmness",
+    "slowest_time": 37.023282527923584
+  },
+  "detailed_results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Clear Position Shift",
+      "passed": false,
+      "actual_score": 8.387142857142857,
+      "expected_range": [
+        8.0,
+        10.0
+      ],
+      "actual_confidence": 0.697752380952381,
+      "justification": "LLM: 3+ explicit mind-change markers and clear before\u2192after shift; one past rigidity phrase noted ('I was completely against it').; Rules: Detected: 1 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: Initially I thought remote work would hurt productivity.",
+          "start": 0,
+          "end": 67
+        },
+        {
+          "text": "changed my mind",
+          "start": 140,
+          "end": 155
+        }
+      ],
+      "error": null,
+      "execution_time": 28.198983669281006,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5285714285714286,
+        "rule_weight": 0.3361904761904762,
+        "evolution_weight": 0.13523809523809527,
+        "llm_score": 9.5,
+        "rule_score": 8.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 1,
+        "rigidity_count": 0,
+        "total_pattern_matches": 1,
+        "openness_boost": 0.0,
+        "evolution_boost": 3.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Evolution with Learning",
+      "passed": false,
+      "actual_score": 8.737191011235955,
+      "expected_range": [
+        8.5,
+        10.0
+      ],
+      "actual_confidence": 0.7337573033707865,
+      "justification": "LLM: Four explicit before/after markers showing a clear position reversal and genuine openness to a more pragmatic view.; Rules: Detected: 2 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: I used to think microservices were always the best architecture.",
+          "start": 0,
+          "end": 75
+        },
+        {
+          "text": "I used to think microservices were always the best architecture. But after working on a project where they caused more problems than they solved, I've come to realize that monoliths have their place. My perspective evolved through experience. I'm now",
+          "start": 11,
+          "end": 261
+        },
+        {
+          "text": "I've come to realize",
+          "start": 157,
+          "end": 177
+        }
+      ],
+      "error": null,
+      "execution_time": 24.324841499328613,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5134831460674157,
+        "rule_weight": 0.3566292134831461,
+        "evolution_weight": 0.12988764044943824,
+        "llm_score": 9.5,
+        "rule_score": 9.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 2,
+        "rigidity_count": 0,
+        "total_pattern_matches": 2,
+        "openness_boost": 0.0,
+        "evolution_boost": 4.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Multiple Openness Signals",
+      "passed": true,
+      "actual_score": 8.495913978494626,
+      "expected_range": [
+        8.0,
+        10.0
+      ],
+      "actual_confidence": 0.7611741935483872,
+      "justification": "LLM: Six explicit openness phrases; candidate admits oversight, agrees to reconsider and will adjust thinking based on input.; Rules: Detected: 3 openness signal(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: That's a great point.",
+          "start": 0,
+          "end": 32
+        },
+        {
+          "text": "I hadn't thought about it that way.",
+          "start": 33,
+          "end": 68
+        },
+        {
+          "text": "You're right, I should reconsider my approach.",
+          "start": 69,
+          "end": 115
+        },
+        {
+          "text": "Help me understand your perspective better.",
+          "start": 116,
+          "end": 159
+        },
+        {
+          "text": "I can see where you're coming from, and I'm willing to adjust my thinking based on what you're saying.",
+          "start": 160,
+          "end": 262
+        },
+        {
+          "text": "Help me understand",
+          "start": 116,
+          "end": 134
+        },
+        {
+          "text": "I can see where",
+          "start": 160,
+          "end": 175
+        },
+        {
+          "text": "I should reconsider",
+          "start": 83,
+          "end": 102
+        }
+      ],
+      "error": null,
+      "execution_time": 25.38996124267578,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.4956989247311828,
+        "rule_weight": 0.37827956989247313,
+        "evolution_weight": 0.1260215053763441,
+        "llm_score": 9.0,
+        "rule_score": 9.0,
+        "evolution_score": 5.0,
+        "openness_count": 3,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 3,
+        "openness_boost": 4.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Intellectual Humility",
+      "passed": false,
+      "actual_score": 9.14897435897436,
+      "expected_range": [
+        8.5,
+        10.0
+      ],
+      "actual_confidence": 0.7972974358974361,
+      "justification": "LLM: Multiple explicit change phrases ('I was wrong', 'initially...', 'revised my view completely'); clear before/after shift \u2014 4 openness indicators, no r; Rules: Detected: 1 openness signal(s), 3 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "Looking back, I was wrong about agile methodologies.",
+          "start": 11,
+          "end": 63
+        },
+        {
+          "text": "I initially dismissed them as buzzwords.",
+          "start": 64,
+          "end": 104
+        },
+        {
+          "text": "After seeing them work in practice and listening to people explain the underlying principles, I revised my view completely.",
+          "start": 105,
+          "end": 228
+        },
+        {
+          "text": "I should have been more open-minded from the start.",
+          "start": 229,
+          "end": 280
+        },
+        {
+          "text": "open-minded",
+          "start": 253,
+          "end": 264
+        },
+        {
+          "text": "revised my view",
+          "start": 201,
+          "end": 216
+        },
+        {
+          "text": "Looking back, I was wrong about agile methodologies. I initially dismissed them as buzzwords. After seeing them work in practice and listening to people explain the underlying principles, I revised my view completely. I should have",
+          "start": 11,
+          "end": 242
+        },
+        {
+          "text": "I was wrong about",
+          "start": 25,
+          "end": 42
+        }
+      ],
+      "error": null,
+      "execution_time": 24.781790494918823,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.4815384615384616,
+        "rule_weight": 0.39641025641025646,
+        "evolution_weight": 0.12205128205128207,
+        "llm_score": 9.5,
+        "rule_score": 10.0,
+        "evolution_score": 5.0,
+        "openness_count": 1,
+        "evolution_count": 3,
+        "rigidity_count": 0,
+        "total_pattern_matches": 4,
+        "openness_boost": 2.0,
+        "evolution_boost": 4.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Partial Openness",
+      "passed": true,
+      "actual_score": 5.775950920245399,
+      "expected_range": [
+        5.5,
+        7.0
+      ],
+      "actual_confidence": 0.6671374233128834,
+      "justification": "LLM: Conditional openness: 3 explicit openness signals but no concrete past mind-change; also notes 'stick to my principles' (1 rigidity).; Rules: Detected: 1 rigidity signal(s). Limited flexibility detected.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "I generally stick to my principles, but I'm open to hearing different perspectives.",
+          "start": 11,
+          "end": 94
+        },
+        {
+          "text": "There might be some merit to what you're suggesting.",
+          "start": 95,
+          "end": 147
+        },
+        {
+          "text": "I'd need more evidence, but I'm not entirely opposed to the idea.",
+          "start": 148,
+          "end": 213
+        },
+        {
+          "text": "stick to my",
+          "start": 23,
+          "end": 34
+        }
+      ],
+      "error": null,
+      "execution_time": 25.083442449569702,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5171779141104295,
+        "rule_weight": 0.3446625766871166,
+        "evolution_weight": 0.138159509202454,
+        "llm_score": 7.5,
+        "rule_score": 3.5,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 1,
+        "total_pattern_matches": 1,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 1.5,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Slow Evolution",
+      "passed": false,
+      "actual_score": 8.102699386503067,
+      "expected_range": [
+        6.0,
+        7.5
+      ],
+      "actual_confidence": 0.6671374233128834,
+      "justification": "LLM: Multiple explicit evolution markers and a clear partial position shift ('At first...', 'became more accepting', 'more positive now').; Rules: Detected: 1 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: At first, I wasn't convinced about test-driven development.",
+          "start": 0,
+          "end": 70
+        },
+        {
+          "text": "changed my mind",
+          "start": 183,
+          "end": 198
+        }
+      ],
+      "error": null,
+      "execution_time": 26.31671714782715,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5171779141104295,
+        "rule_weight": 0.3446625766871166,
+        "evolution_weight": 0.138159509202454,
+        "llm_score": 9.0,
+        "rule_score": 8.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 1,
+        "rigidity_count": 0,
+        "total_pattern_matches": 1,
+        "openness_boost": 0.0,
+        "evolution_boost": 3.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "Situational Flexibility",
+      "passed": true,
+      "actual_score": 6.5092592592592595,
+      "expected_range": [
+        5.5,
+        7.0
+      ],
+      "actual_confidence": 0.6161851851851852,
+      "justification": "LLM: Found 3 openness signals (flexible; sees value in another approach; willing to try) but no explicit statement of having changed mind\u2014open yet still sk; Rules: No clear openness or rigidity patterns detected. Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: I have strong opinions, but I'm flexible when the situation calls for it.",
+          "start": 0,
+          "end": 84
+        }
+      ],
+      "error": null,
+      "execution_time": 24.198237895965576,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.6037037037037037,
+        "rule_weight": 0.2377777777777778,
+        "evolution_weight": 0.15851851851851856,
+        "llm_score": 7.5,
+        "rule_score": 5.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 0,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Exploratory Openness",
+      "passed": false,
+      "actual_score": 8.001538461538463,
+      "expected_range": [
+        6.0,
+        7.5
+      ],
+      "actual_confidence": 0.7390813186813188,
+      "justification": "LLM: Multiple explicit openness signals (5 phrases) and active information-seeking; no concrete past position-change described, so receptive but no documen; Rules: Detected: 3 openness signal(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: That's interesting.",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "text": "That's interesting",
+          "start": 11,
+          "end": 29
+        },
+        {
+          "text": "Tell me more",
+          "start": 31,
+          "end": 43
+        },
+        {
+          "text": "Let me think about that",
+          "start": 179,
+          "end": 202
+        }
+      ],
+      "error": null,
+      "execution_time": 19.929677486419678,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.48681318681318686,
+        "rule_weight": 0.3852747252747253,
+        "evolution_weight": 0.1279120879120879,
+        "llm_score": 8.0,
+        "rule_score": 9.0,
+        "evolution_score": 5.0,
+        "openness_count": 3,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 3,
+        "openness_boost": 4.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Minimal Flexibility",
+      "passed": true,
+      "actual_score": 3.792592592592593,
+      "expected_range": [
+        3.5,
+        5.0
+      ],
+      "actual_confidence": 0.6161851851851852,
+      "justification": "LLM: Shows clear defensiveness of own method and resistance to change (2 rigidity phrases) with only one mild concession (1 openness).; Rules: No clear openness or rigidity patterns detected. Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "I have my way of doing things and it's worked well for me.",
+          "start": 11,
+          "end": 69
+        },
+        {
+          "text": "I suppose others might do it differently, but I'm comfortable with my approach.",
+          "start": 70,
+          "end": 149
+        },
+        {
+          "text": "I don't see much reason to change what isn't broken.",
+          "start": 150,
+          "end": 202
+        }
+      ],
+      "error": null,
+      "execution_time": 13.308910131454468,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.6037037037037037,
+        "rule_weight": 0.2377777777777778,
+        "evolution_weight": 0.15851851851851856,
+        "llm_score": 3.0,
+        "rule_score": 5.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 0,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Surface Agreement",
+      "passed": false,
+      "actual_score": 2.8500000000000005,
+      "expected_range": [
+        4.0,
+        5.5
+      ],
+      "actual_confidence": 0.6531428571428572,
+      "justification": "LLM: Three clear rigidity indicators: defended original view, qualified others then dismissed, and expressed strong certainty; no actual mind-change.; Rules: No clear openness or rigidity patterns detected. Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "I see what you're saying, but I still think my original point stands.",
+          "start": 11,
+          "end": 80
+        },
+        {
+          "text": "While there may be some validity to that perspective, I believe the approach I've outlined is the right one.",
+          "start": 81,
+          "end": 189
+        },
+        {
+          "text": "I'm pretty confident about this.",
+          "start": 190,
+          "end": 222
+        }
+      ],
+      "error": null,
+      "execution_time": 26.48681950569153,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.6142857142857143,
+        "rule_weight": 0.23142857142857146,
+        "evolution_weight": 0.1542857142857143,
+        "llm_score": 1.5,
+        "rule_score": 5.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 0,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Defensive Openness Claim",
+      "passed": true,
+      "actual_score": 4.137791411042945,
+      "expected_range": [
+        3.0,
+        5.0
+      ],
+      "actual_confidence": 0.6671374233128834,
+      "justification": "LLM: 3 rigidity phrases vs 2 openness claims: candidate self-describes as open but emphasizes trusting own expertise/years, implying limited willingness to; Rules: Detected: 1 openness signal(s). Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "I'm a very open-minded person.",
+          "start": 11,
+          "end": 41
+        },
+        {
+          "text": "I listen to all perspectives.",
+          "start": 42,
+          "end": 71
+        },
+        {
+          "text": "But at the end of the day, I trust my expertise and experience.",
+          "start": 72,
+          "end": 135
+        },
+        {
+          "text": "I know what works and what doesn't.",
+          "start": 136,
+          "end": 171
+        },
+        {
+          "text": "I've been doing this for years.",
+          "start": 172,
+          "end": 203
+        },
+        {
+          "text": "open-minded",
+          "start": 22,
+          "end": 33
+        }
+      ],
+      "error": null,
+      "execution_time": 20.926705598831177,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5171779141104295,
+        "rule_weight": 0.3446625766871166,
+        "evolution_weight": 0.138159509202454,
+        "llm_score": 2.0,
+        "rule_score": 7.0,
+        "evolution_score": 5.0,
+        "openness_count": 1,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 1,
+        "openness_boost": 2.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Theoretical Openness",
+      "passed": true,
+      "actual_score": 4.091176470588236,
+      "expected_range": [
+        4.0,
+        5.5
+      ],
+      "actual_confidence": 0.623529411764706,
+      "justification": "LLM: 1 openness phrase vs 2 rigidity phrases \u2014 conditional openness but candidate defends current view and says they haven't been persuaded.; Rules: No clear openness or rigidity patterns detected. Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: In theory, I'm open to changing my mind if presented with compelling evidence.",
+          "start": 0,
+          "end": 89
+        }
+      ],
+      "error": null,
+      "execution_time": 21.613309621810913,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.6058823529411765,
+        "rule_weight": 0.23647058823529415,
+        "evolution_weight": 0.15764705882352945,
+        "llm_score": 3.5,
+        "rule_score": 5.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 0,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Explicit Rigidity",
+      "passed": true,
+      "actual_score": 2.132921348314607,
+      "expected_range": [
+        1.0,
+        3.0
+      ],
+      "actual_confidence": 0.7337573033707865,
+      "justification": "LLM: Four clear rigidity statements (never change, stand my ground, stick to it, changing=weakness) show strong inflexibility and refusal to reconsider.; Rules: Detected: 2 rigidity signal(s). Limited flexibility detected.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: I never change my mind once I've made a decision.",
+          "start": 0,
+          "end": 60
+        },
+        {
+          "text": "I stand my ground.",
+          "start": 61,
+          "end": 79
+        },
+        {
+          "text": "I know what I believe and I stick to it.",
+          "start": 80,
+          "end": 120
+        },
+        {
+          "text": "Changing your mind is a sign of weakness.",
+          "start": 153,
+          "end": 194
+        },
+        {
+          "text": "never change my mind",
+          "start": 13,
+          "end": 33
+        },
+        {
+          "text": "stand my ground",
+          "start": 63,
+          "end": 78
+        }
+      ],
+      "error": null,
+      "execution_time": 24.710842609405518,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5134831460674157,
+        "rule_weight": 0.3566292134831461,
+        "evolution_weight": 0.12988764044943824,
+        "llm_score": 1.5,
+        "rule_score": 2.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 2,
+        "total_pattern_matches": 2,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 3.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "Dismissive Attitude",
+      "passed": true,
+      "actual_score": 1.7277664974619293,
+      "expected_range": [
+        1.0,
+        2.5
+      ],
+      "actual_confidence": 0.807996954314721,
+      "justification": "LLM: Six explicit rigidity phrases showing refusal to consider alternatives and absolute certainty; no openness indicators found.; Rules: Detected: 4 rigidity signal(s). Limited flexibility detected.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: That approach is clearly wrong.",
+          "start": 0,
+          "end": 42
+        },
+        {
+          "text": "I don't need to consider alternatives when I already know the right answer.",
+          "start": 43,
+          "end": 118
+        },
+        {
+          "text": "Obviously, my way is the best way.",
+          "start": 119,
+          "end": 153
+        },
+        {
+          "text": "There's no question about it. Case closed.",
+          "start": 154,
+          "end": 196
+        },
+        {
+          "text": "Obviously",
+          "start": 119,
+          "end": 128
+        },
+        {
+          "text": "clearly wrong",
+          "start": 28,
+          "end": 41
+        },
+        {
+          "text": "Case closed",
+          "start": 184,
+          "end": 195
+        },
+        {
+          "text": "no question about it",
+          "start": 162,
+          "end": 182
+        }
+      ],
+      "error": null,
+      "execution_time": 24.373066663742065,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.4857868020304569,
+        "rule_weight": 0.39299492385786805,
+        "evolution_weight": 0.12121827411167516,
+        "llm_score": 1.5,
+        "rule_score": 1.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 4,
+        "total_pattern_matches": 4,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 4.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "Defensive Rejection",
+      "passed": true,
+      "actual_score": 1.707560975609756,
+      "expected_range": [
+        1.0,
+        2.5
+      ],
+      "actual_confidence": 0.8409024390243902,
+      "justification": "LLM: Five explicit rigidity phrases (direct refusal, 'my way', absolute finality) show strong closed-mindedness and refusal to consider alternatives.; Rules: Detected: 6 rigidity signal(s). Limited flexibility detected.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: Absolutely not.",
+          "start": 0,
+          "end": 26
+        },
+        {
+          "text": "I refuse to consider that.",
+          "start": 27,
+          "end": 53
+        },
+        {
+          "text": "My way or the highway.",
+          "start": 54,
+          "end": 76
+        },
+        {
+          "text": "I've always done it this way and it's always worked.",
+          "start": 77,
+          "end": 129
+        },
+        {
+          "text": "That's final. End of discussion. Period.",
+          "start": 130,
+          "end": 170
+        },
+        {
+          "text": "Absolutely not",
+          "start": 11,
+          "end": 25
+        },
+        {
+          "text": "I refuse to",
+          "start": 27,
+          "end": 38
+        },
+        {
+          "text": "End of discussion",
+          "start": 144,
+          "end": 161
+        },
+        {
+          "text": "Period.",
+          "start": 163,
+          "end": 170
+        },
+        {
+          "text": "That's final",
+          "start": 130,
+          "end": 142
+        }
+      ],
+      "error": null,
+      "execution_time": 19.124818563461304,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.47073170731707314,
+        "rule_weight": 0.41121951219512193,
+        "evolution_weight": 0.11804878048780489,
+        "llm_score": 1.5,
+        "rule_score": 1.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 6,
+        "total_pattern_matches": 6,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 4.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Superiority Complex",
+      "passed": true,
+      "actual_score": 2.132921348314607,
+      "expected_range": [
+        1.5,
+        3.0
+      ],
+      "actual_confidence": 0.7337573033707865,
+      "justification": "LLM: Strong rigidity: 6 explicit rigidity phrases (absolute certainty, know\u2011it\u2011all, dismissive, refusal to discuss); no openness language.; Rules: Detected: 2 rigidity signal(s). Limited flexibility detected.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "I'm completely certain I'm right about this.",
+          "start": 11,
+          "end": 55
+        },
+        {
+          "text": "Without a doubt.",
+          "start": 56,
+          "end": 72
+        },
+        {
+          "text": "I've thought this through more than anyone else.",
+          "start": 73,
+          "end": 121
+        },
+        {
+          "text": "Others can have their opinions, but I know better.",
+          "start": 154,
+          "end": 204
+        },
+        {
+          "text": "There's no point in discussing this further.",
+          "start": 205,
+          "end": 249
+        },
+        {
+          "text": "Without a doubt",
+          "start": 56,
+          "end": 71
+        },
+        {
+          "text": "completely certain",
+          "start": 15,
+          "end": 33
+        }
+      ],
+      "error": null,
+      "execution_time": 32.686176776885986,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5134831460674157,
+        "rule_weight": 0.3566292134831461,
+        "evolution_weight": 0.12988764044943824,
+        "llm_score": 1.5,
+        "rule_score": 2.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 2,
+        "total_pattern_matches": 2,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 3.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "Empty Response",
+      "passed": false,
+      "actual_score": 5.0,
+      "expected_range": [
+        4.5,
+        5.5
+      ],
+      "actual_confidence": 0.0,
+      "justification": "",
+      "evidence": [],
+      "error": "Execution error: 1 validation error for TranscriptSegment\ntext\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/string_too_short",
+      "execution_time": 5.435943603515625e-05,
+      "agent_name": "MindChange",
+      "metadata": {}
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Off-Topic Response",
+      "passed": true,
+      "actual_score": 5.0,
+      "expected_range": [
+        4.5,
+        5.5
+      ],
+      "actual_confidence": 0.6531428571428572,
+      "justification": "LLM: No mind-change language found (0 openness, 0 rigidity). Candidate gave a neutral preference statement about Python, no evolution described.; Rules: No clear openness or rigidity patterns detected. Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: I really enjoy working with Python.",
+          "start": 0,
+          "end": 46
+        },
+        {
+          "text": "The syntax is clean and the ecosystem is rich.",
+          "start": 47,
+          "end": 93
+        },
+        {
+          "text": "I find it very productive for backend development.",
+          "start": 94,
+          "end": 144
+        }
+      ],
+      "error": null,
+      "execution_time": 22.24522066116333,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.6142857142857143,
+        "rule_weight": 0.23142857142857146,
+        "evolution_weight": 0.1542857142857143,
+        "llm_score": 5.0,
+        "rule_score": 5.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 0,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Very Short Response",
+      "passed": true,
+      "actual_score": 7.08827067669173,
+      "expected_range": [
+        6.0,
+        8.0
+      ],
+      "actual_confidence": 0.5061609022556393,
+      "justification": "LLM: One explicit openness phrase found ('changed my mind') but no context or description of why/how\u2014indicates willingness to change but minimal evidence.; Rules: Detected: 1 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: Yes, I changed my mind.",
+          "start": 0,
+          "end": 34
+        },
+        {
+          "text": "changed my mind",
+          "start": 18,
+          "end": 33
+        }
+      ],
+      "error": null,
+      "execution_time": 17.999929666519165,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.430827067669173,
+        "rule_weight": 0.4088721804511279,
+        "evolution_weight": 0.16030075187969928,
+        "llm_score": 7.0,
+        "rule_score": 8.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 1,
+        "rigidity_count": 0,
+        "total_pattern_matches": 1,
+        "openness_boost": 0.0,
+        "evolution_boost": 3.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Contradictory Signals",
+      "passed": true,
+      "actual_score": 3.6527272727272733,
+      "expected_range": [
+        3.0,
+        6.0
+      ],
+      "actual_confidence": 0.7219636363636365,
+      "justification": "LLM: Explicit strong rigidity (3 phrases) outweighs a superficial openness claim: candidate insists 'never change', 'I know I'm right', 'very firm in my be; Rules: Detected: 1 openness signal(s), 1 rigidity signal(s). Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: I'm very open-minded and willing to change.",
+          "start": 0,
+          "end": 54
+        },
+        {
+          "text": "open-minded",
+          "start": 20,
+          "end": 31
+        },
+        {
+          "text": "I know I'm right",
+          "start": 133,
+          "end": 149
+        }
+      ],
+      "error": null,
+      "execution_time": 21.972946643829346,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5090909090909091,
+        "rule_weight": 0.36000000000000004,
+        "evolution_weight": 0.13090909090909092,
+        "llm_score": 2.0,
+        "rule_score": 5.5,
+        "evolution_score": 5.0,
+        "openness_count": 1,
+        "evolution_count": 0,
+        "rigidity_count": 1,
+        "total_pattern_matches": 2,
+        "openness_boost": 2.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 1.5,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "All Openness Phrases",
+      "passed": true,
+      "actual_score": 8.063076923076924,
+      "expected_range": [
+        7.0,
+        9.0
+      ],
+      "actual_confidence": 0.7921282051282053,
+      "justification": "LLM: 8 explicit openness phrases, 0 rigidity \u2014 strong receptivity and willingness to reconsider but no explicit 'I changed my mind' narrative.; Rules: Detected: 8 openness signal(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "Good point.",
+          "start": 11,
+          "end": 22
+        },
+        {
+          "text": "I see what you mean.",
+          "start": 23,
+          "end": 43
+        },
+        {
+          "text": "I hadn't thought about that.",
+          "start": 64,
+          "end": 92
+        },
+        {
+          "text": "I'm willing to consider it.",
+          "start": 93,
+          "end": 120
+        },
+        {
+          "text": "I appreciate your perspective.",
+          "start": 139,
+          "end": 169
+        },
+        {
+          "text": "Good point",
+          "start": 11,
+          "end": 21
+        },
+        {
+          "text": "I see what you mean",
+          "start": 23,
+          "end": 42
+        },
+        {
+          "text": "That's interesting",
+          "start": 44,
+          "end": 62
+        },
+        {
+          "text": "I hadn't thought about that",
+          "start": 64,
+          "end": 91
+        },
+        {
+          "text": "willing to consider",
+          "start": 97,
+          "end": 116
+        }
+      ],
+      "error": null,
+      "execution_time": 31.76989245414734,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.4487179487179488,
+        "rule_weight": 0.42923076923076925,
+        "evolution_weight": 0.12205128205128207,
+        "llm_score": 8.0,
+        "rule_score": 9.0,
+        "evolution_score": 5.0,
+        "openness_count": 8,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 8,
+        "openness_boost": 4.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Principled Firmness",
+      "passed": true,
+      "actual_score": 7.326932515337424,
+      "expected_range": [
+        6.5,
+        8.5
+      ],
+      "actual_confidence": 0.6671374233128834,
+      "justification": "LLM: Explicit tactical openness ('I've changed my mind many times', 'very flexible') counterbalanced by a single clear ethical rigidity ('I don't change my; Rules: Detected: 1 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "candidate: On matters of ethics and core values, I don't change my position.",
+          "start": 0,
+          "end": 76
+        },
+        {
+          "text": "changed my mind",
+          "start": 142,
+          "end": 157
+        }
+      ],
+      "error": null,
+      "execution_time": 37.023282527923584,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5171779141104295,
+        "rule_weight": 0.3446625766871166,
+        "evolution_weight": 0.138159509202454,
+        "llm_score": 7.5,
+        "rule_score": 8.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 1,
+        "rigidity_count": 0,
+        "total_pattern_matches": 1,
+        "openness_boost": 0.0,
+        "evolution_boost": 3.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Evidence-Based Evolution",
+      "passed": false,
+      "actual_score": 8.130588235294118,
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_confidence": 0.7102352941176472,
+      "justification": "LLM: Three explicit change markers ('I originally thought...', 'my view evolved', 'The evidence changed my mind') show clear position evolution after new e; Rules: Detected: 1 evolution statement(s). Strong intellectual flexibility.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "I originally thought functional programming was impractical for production systems.",
+          "start": 11,
+          "end": 94
+        },
+        {
+          "text": "my view evolved.",
+          "start": 201,
+          "end": 217
+        },
+        {
+          "text": "The evidence changed my mind.",
+          "start": 218,
+          "end": 247
+        },
+        {
+          "text": "I now advocate for functional approaches where appropriate.",
+          "start": 248,
+          "end": 307
+        },
+        {
+          "text": "changed my mind",
+          "start": 231,
+          "end": 246
+        }
+      ],
+      "error": null,
+      "execution_time": 21.538973808288574,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.5329411764705884,
+        "rule_weight": 0.33294117647058824,
+        "evolution_weight": 0.13411764705882356,
+        "llm_score": 9.0,
+        "rule_score": 8.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 1,
+        "rigidity_count": 0,
+        "total_pattern_matches": 1,
+        "openness_boost": 0.0,
+        "evolution_boost": 3.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Cultural Context Awareness",
+      "passed": false,
+      "actual_score": 7.440579710144928,
+      "expected_range": [
+        7.5,
+        9.0
+      ],
+      "actual_confidence": 0.6382898550724639,
+      "justification": "LLM: Clear before/after shift: 3 openness signals (realized need to adapt, changed approach, context-aware adjustment) showing genuine mind-change.; Rules: No clear openness or rigidity patterns detected. Moderate openness to change.; Evolution: Transcript too short for evolution tracking.",
+      "evidence": [
+        {
+          "text": "When I started working with international teams, I realized my communication style needed to adapt.",
+          "start": 64,
+          "end": 163
+        },
+        {
+          "text": "I changed my approach to be more context-aware and culturally sensitive.",
+          "start": 164,
+          "end": 236
+        },
+        {
+          "text": "It wasn't about right or wrong, but about effectiveness.",
+          "start": 237,
+          "end": 293
+        }
+      ],
+      "error": null,
+      "execution_time": 26.113028287887573,
+      "agent_name": "MindChange",
+      "metadata": {
+        "analysis_type": "evolution",
+        "llm_weight": 0.610144927536232,
+        "rule_weight": 0.2339130434782609,
+        "evolution_weight": 0.1559420289855073,
+        "llm_score": 9.0,
+        "rule_score": 5.0,
+        "evolution_score": 5.0,
+        "openness_count": 0,
+        "evolution_count": 0,
+        "rigidity_count": 0,
+        "total_pattern_matches": 0,
+        "openness_boost": 0.0,
+        "evolution_boost": 0.0,
+        "rigidity_penalty": 0.0,
+        "segments_too_few": true
+      }
+    }
+  ]
+}

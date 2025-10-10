@@ -1,0 +1,157 @@
+{
+  "timestamp": "2025-10-09T14:51:57.804185",
+  "agent": "BragFlag",
+  "total_tests": 7,
+  "passed": 7,
+  "failed": 0,
+  "pass_rate": "100.0%",
+  "test_suite_info": {
+    "agent": "BragFlag",
+    "total_tests": 28,
+    "categories": {
+      "strong_modesty": 4,
+      "moderate_modesty": 4,
+      "mixed": 4,
+      "frequent_bragging": 4,
+      "excessive_bragging": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for BragFlag agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Team Credit Focus",
+      "category": "strong_modesty",
+      "expected_score_range": "2.0-3.5",
+      "actual_score": 2.58,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.75,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 22892.35,
+      "error": null,
+      "tags": [
+        "strong_modesty",
+        "team_credit",
+        "humble"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Appropriate Confidence",
+      "category": "moderate_modesty",
+      "expected_score_range": "3.0-5.5",
+      "actual_score": 3.2,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.7,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 22570.21,
+      "error": null,
+      "tags": [
+        "moderate_modesty",
+        "appropriate_confidence",
+        "balanced"
+      ]
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Humble Brag",
+      "category": "mixed",
+      "expected_score_range": "6.5-8.0",
+      "actual_score": 7.4,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.7,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 33383.06,
+      "error": null,
+      "tags": [
+        "mixed",
+        "humble_brag",
+        "superiority"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Superiority Claims",
+      "category": "frequent_bragging",
+      "expected_score_range": "7.5-9.0",
+      "actual_score": 7.7,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.75,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 29743.26,
+      "error": null,
+      "tags": [
+        "frequent_bragging",
+        "superiority",
+        "arrogance"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "Grandiose Claims",
+      "category": "excessive_bragging",
+      "expected_score_range": "7.5-8.5",
+      "actual_score": 7.7,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 28331.22,
+      "error": null,
+      "tags": [
+        "excessive_bragging",
+        "grandiose",
+        "delusional"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "No Achievement Mentioned",
+      "category": "edge_case",
+      "expected_score_range": "3.0-5.0",
+      "actual_score": 3.8,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.86,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 26379.59,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "vague"
+      ]
+    },
+    {
+      "test_id": "7.1",
+      "test_name": "Confident But Balanced",
+      "category": "nuanced",
+      "expected_score_range": "2.0-3.5",
+      "actual_score": 2.42,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.75,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 29241.29,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "balanced",
+        "appropriate_confidence"
+      ]
+    }
+  ]
+}

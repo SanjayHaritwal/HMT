@@ -69,7 +69,7 @@ from backend.services.audio.stt_service_v2 import STTServiceV2
 
 # Import all other services
 from backend.services.storage.session_manager import SessionManager
-from backend.services.reporting.report_generator import ReportGenerator
+from backend.services.reporting.report_generator_v2 import ReportGeneratorV2
 from backend.services.audio.tts_service import TTSService
 from backend.core.orchestration.agent_manager import AgentManager
 from backend.core.scoring.aggregator import ScoringAggregator
@@ -310,7 +310,7 @@ class EnhancedInterviewApp:
         """Initialize the enhanced interview application."""
         # Initialize services
         self.session_manager = SessionManager()
-        self.report_generator = ReportGenerator()
+        self.report_generator = ReportGeneratorV2()
 
         # Initialize TTS service
         try:

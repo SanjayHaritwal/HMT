@@ -187,32 +187,56 @@ class ScoringAggregator:
         normalized_results: Dict[str, Dict]
     ) -> Tuple[float, float, Dict[str, float]]:
         """
-        Calculate weighted average score.
-        
+        Calculate weighted average score, handling inverted factors correctly.
+
+        For DETECTION factors (inverted=True): High score = detected negative behavior = LOW humility
+        These need to be inverted: humility_contribution = 10.0 - detection_score
+
+        For POSITIVE factors (inverted=False): High score = positive behavior = HIGH humility
+        These are used as-is.
+
         Returns:
             (weighted_score, total_weight, factor_contributions)
         """
         total_score = 0.0
         total_weight = 0.0
         factor_contributions = {}
-        
+
+        logger.debug("=" * 80)
+        logger.debug("SCORE AGGREGATION - WEIGHTED AVERAGE CALCULATION")
+        logger.debug("=" * 80)
+
         for factor_name, result in normalized_results.items():
             factor_config = self.ALL_FACTORS[factor_name]
             weight = factor_config['weight']
-            score = result['score']
+            raw_score = result['score']
             confidence = result['confidence']
-            
+            is_inverted = factor_config['inverted']
+
+            # CRITICAL FIX: Invert detection factors for humility scoring
+            # Detection factors: high score = bad behavior = low humility
+            # So we need: humility_score = 10.0 - detection_score
+            if is_inverted:
+                humility_score = 10.0 - raw_score
+                logger.debug(f"  {factor_name}: {raw_score:.2f} (DETECTION) → {humility_score:.2f} (INVERTED for humility)")
+            else:
+                humility_score = raw_score
+                logger.debug(f"  {factor_name}: {raw_score:.2f} (POSITIVE, no inversion)")
+
             # Weight by both factor weight and confidence
             effective_weight = weight * max(confidence, 0.1)  # Min 10% weight even for low confidence
-            
-            contribution = score * effective_weight
+
+            contribution = humility_score * effective_weight
             total_score += contribution
             total_weight += effective_weight
-            
-            factor_contributions[factor_name] = contribution / effective_weight if effective_weight > 0 else 0.0
-        
+
+            factor_contributions[factor_name] = humility_score
+
         weighted_score = total_score / total_weight if total_weight > 0 else 5.0
-        
+
+        logger.debug(f"\nWeighted humility score: {weighted_score:.2f}")
+        logger.debug("=" * 80)
+
         return weighted_score, total_weight, factor_contributions
     
     def _apply_confidence_weighting(
@@ -221,19 +245,32 @@ class ScoringAggregator:
         base_score: float
     ) -> float:
         """
-        Apply confidence weighting to adjust score based on overall confidence.
-        
-        Low confidence scores are pulled toward neutral (5.0).
+        Apply MINIMAL confidence adjustment - preserve score spread.
+
+        CRITICAL FIX: Previous version was crushing all scores toward 5.0!
+        Now only applies gentle adjustment for very low confidence (<0.4).
+
+        Confidence is already baked into weighted average via effective_weight.
+        We don't need to pull scores toward neutral - that destroys differentiation.
         """
         confidences = [r['confidence'] for r in normalized_results.values()]
         avg_confidence = statistics.mean(confidences) if confidences else 0.5
-        
-        # Pull toward neutral based on confidence
-        # High confidence (0.9): score stays at base_score
-        # Low confidence (0.1): score pulls 70% toward 5.0
-        pull_factor = 1.0 - (avg_confidence * 0.7)
-        adjusted_score = base_score * (1 - pull_factor) + 5.0 * pull_factor
-        
+
+        logger.debug(f"Average confidence: {avg_confidence:.2f}")
+
+        # Only pull toward neutral if confidence is VERY low (<0.4)
+        # Even then, only pull slightly (max 15% toward 5.0)
+        if avg_confidence < 0.4:
+            # Low confidence: gentle pull toward neutral
+            pull_strength = (0.4 - avg_confidence) / 0.4  # 0.0 to 1.0
+            pull_factor = pull_strength * 0.15  # Max 15% pull
+            adjusted_score = base_score * (1 - pull_factor) + 5.0 * pull_factor
+            logger.debug(f"Low confidence adjustment: {base_score:.2f} → {adjusted_score:.2f} (pulled {pull_factor*100:.1f}% toward 5.0)")
+        else:
+            # Normal/high confidence: no adjustment - preserve score spread!
+            adjusted_score = base_score
+            logger.debug(f"No confidence adjustment needed (confidence >= 0.4)")
+
         return adjusted_score
     
     def _calculate_statistics(self, normalized_results: Dict[str, Dict]) -> Dict:

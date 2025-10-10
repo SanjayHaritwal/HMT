@@ -964,32 +964,32 @@ class KnowItAllAgent(LLMAgent):
         question_text: str
     ) -> FactorScore:
         """
-        Apply rule-based know-it-all detection with INVERTED scoring.
+        Apply rule-based know-it-all detection with DETECTION scoring.
 
         Args:
             transcript_text: Full transcript text
             question_text: Question text (unused, for consistency)
 
         Returns:
-            FactorScore with rule-based analysis (INVERTED - high know-it-all = low score)
+            FactorScore with rule-based analysis (DETECTION - high know-it-all = high score)
         """
         # Detect patterns
         evidence_spans, metadata = self._detect_intellectual_humility(transcript_text)
 
-        # Calculate tier counts for INVERTED scoring
-        # Tier 1 = NEGATIVE (know-it-all behavior - reduces humility score)
+        # Calculate tier counts for DETECTION scoring
+        # Tier 1 = Strong know-it-all signals (increases score)
         total_tier1 = sum([
             metadata.get('absolute_statements_count', 0),
             metadata.get('dismissive_language_count', 0),
             metadata.get('overconfidence_absolute_count', 0),
         ])
-        # Tier 2 = moderate negative
+        # Tier 2 = Moderate know-it-all signals (moderately increases score)
         total_tier2 = sum([
             metadata.get('condescending_expertise_count', 0),
             metadata.get('expertise_claims_count', 0),
         ])
-        # Positive = humility signals (increases score)
-        total_positive = sum([
+        # Humility signals (decreases score)
+        total_humility = sum([
             metadata.get('knowledge_gap_admission_count', 0),
             metadata.get('openness_to_learning_count', 0),
             metadata.get('deference_to_others_count', 0),
@@ -999,50 +999,50 @@ class KnowItAllAgent(LLMAgent):
         logger.info(f"[know_it_all] Pattern matches:")
         logger.info(f"  Tier 1 (strong know-it-all): {total_tier1}")
         logger.info(f"  Tier 2 (moderate know-it-all): {total_tier2}")
-        logger.info(f"  Humility signals: {total_positive}")
+        logger.info(f"  Humility signals: {total_humility}")
 
-        # TIER-BASED DECISION TREE (INVERTED - high know-it-all = low score)
+        # TIER-BASED DECISION TREE (DETECTION - high know-it-all = high score)
         score = 5.0
         confidence = 0.7
 
-        # Strong humility signals (high scores 8.5-9.5)
-        if total_positive >= 3:
+        # Strong know-it-all signals (high scores 8.5-9.5)
+        if total_tier1 >= 3:
             score = 9.5
-            confidence = 0.95
-        elif total_positive >= 2:
-            score = 9.0
-            confidence = 0.90
-        elif total_positive >= 1:
+            confidence = 0.92
+        elif total_tier1 >= 2:
             score = 8.5
             confidence = 0.88
+        elif total_tier1 >= 1:
+            score = 7.5
+            confidence = 0.82
         # Moderate know-it-all (mid scores 6.5-7.5)
         elif total_tier2 >= 3 and total_tier1 == 0:
-            score = 6.5
+            score = 7.5
             confidence = 0.75
         elif total_tier2 >= 2 and total_tier1 == 0:
             score = 7.0
             confidence = 0.78
         elif total_tier2 >= 1 and total_tier1 == 0:
-            score = 7.5
+            score = 6.5
             confidence = 0.80
-        # Strong know-it-all (low scores 1.5-3.5)
-        elif total_tier1 >= 3:
+        # Strong humility signals (low scores 1.5-3.5)
+        elif total_humility >= 3:
             score = 1.5
-            confidence = 0.92
-        elif total_tier1 >= 2:
+            confidence = 0.95
+        elif total_humility >= 2:
             score = 2.5
-            confidence = 0.88
-        elif total_tier1 >= 1:
+            confidence = 0.90
+        elif total_humility >= 1:
             score = 3.5
-            confidence = 0.82
+            confidence = 0.88
         else:
             score = 5.0
             confidence = 0.65
 
         # Ensure score is in valid range
-        score = max(0.0, min(10.0, score))
+        score = max(1.0, min(10.0, score))
 
-        logger.info(f"[know_it_all] Final rule score: {score} (confidence: {confidence})")
+        logger.info(f"[know_it_all] Final rule score (DETECTION): {score} (confidence: {confidence})")
 
         # Build justification
         justification_parts = []
@@ -1078,7 +1078,7 @@ class KnowItAllAgent(LLMAgent):
         # Update metadata with tier counts
         metadata['tier1_count'] = total_tier1
         metadata['tier2_count'] = total_tier2
-        metadata['positive_count'] = total_positive
+        metadata['humility_count'] = total_humility
 
         return FactorScore(
             factor_name=FactorName.KNOW_IT_ALL,
@@ -1092,14 +1092,14 @@ class KnowItAllAgent(LLMAgent):
 
     async def analyze(self, request_or_question, transcript: Optional[str] = None) -> AgentResponse:
         """
-        Analyze transcript using hybrid LLM + rule-based approach with INVERTED scoring.
+        Analyze transcript using hybrid LLM + rule-based approach with DETECTION scoring.
 
         Args:
             request_or_question: Either an AnalysisRequest object or a question string
             transcript: Optional transcript string (required if first arg is a question string)
 
         Returns:
-            AgentResponse with hybrid analysis results (INVERTED scores)
+            AgentResponse with hybrid analysis results (DETECTION scores - high know-it-all = high score)
         """
         # Handle both input formats for backward compatibility
         if isinstance(request_or_question, AnalysisRequest):

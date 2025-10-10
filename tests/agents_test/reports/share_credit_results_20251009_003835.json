@@ -1,0 +1,136 @@
+{
+  "timestamp": "2025-10-09T00:38:35.469823",
+  "agent": "ShareCredit",
+  "total_tests": 6,
+  "passed": 0,
+  "failed": 6,
+  "pass_rate": "0.0%",
+  "test_suite_info": {
+    "agent": "ShareCredit",
+    "total_tests": 24,
+    "categories": {
+      "strong_credit": 4,
+      "moderate_credit": 4,
+      "weak_credit": 4,
+      "no_credit": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for ShareCredit agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Explicit Credit with Names",
+      "category": "strong_credit",
+      "expected_score_range": "8.5-10.0",
+      "actual_score": 6.43,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.7,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 17967.32,
+      "error": null,
+      "tags": [
+        "strong_credit",
+        "explicit_names",
+        "team_collaboration"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Team Mentions",
+      "category": "moderate_credit",
+      "expected_score_range": "6.0-7.5",
+      "actual_score": 5.79,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 33108.25,
+      "error": null,
+      "tags": [
+        "moderate_credit",
+        "team_mentions",
+        "mixed"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Minimal Team Mention",
+      "category": "weak_credit",
+      "expected_score_range": "3.5-5.5",
+      "actual_score": 5.77,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.6,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 12608.34,
+      "error": null,
+      "tags": [
+        "weak_credit",
+        "self_focused",
+        "token_mention"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Exclusive Solo Claims",
+      "category": "no_credit",
+      "expected_score_range": "1.0-3.0",
+      "actual_score": 3.21,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 10426.99,
+      "error": null,
+      "tags": [
+        "no_credit",
+        "solo",
+        "exclusive"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "No Response",
+      "category": "edge_case",
+      "expected_score_range": "4.5-5.5",
+      "actual_score": 0.0,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.0,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 14840.08,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "minimal"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Leadership with Credit",
+      "category": "nuanced",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 6.81,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 19032.03,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "leadership",
+        "credit_distribution"
+      ]
+    }
+  ]
+}

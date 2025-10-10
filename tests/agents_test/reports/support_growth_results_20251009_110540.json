@@ -1,0 +1,487 @@
+{
+  "timestamp": "2025-10-09T11:05:40.726630",
+  "agent": "SupportGrowth",
+  "total_tests": 24,
+  "passed": 13,
+  "failed": 11,
+  "pass_rate": "54.2%",
+  "test_suite_info": {
+    "agent": "SupportGrowth",
+    "total_tests": 24,
+    "categories": {
+      "strong_support": 4,
+      "moderate_support": 4,
+      "weak_support": 4,
+      "self_focused": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for SupportGrowth agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Active Mentoring Program",
+      "category": "strong_support",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 8.62,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 16583.06,
+      "error": null,
+      "tags": [
+        "strong_support",
+        "mentoring",
+        "enablement",
+        "recognition"
+      ]
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Knowledge Sharing and Teaching",
+      "category": "strong_support",
+      "expected_score_range": "7.5-9.5",
+      "actual_score": 7.8,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 19226.9,
+      "error": null,
+      "tags": [
+        "strong_support",
+        "knowledge_sharing",
+        "teaching",
+        "enablement"
+      ]
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Creating Growth Opportunities",
+      "category": "strong_support",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 7.8,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 21243.75,
+      "error": null,
+      "tags": [
+        "strong_support",
+        "opportunity_creation",
+        "enablement",
+        "delegation"
+      ]
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Complete Support Package",
+      "category": "strong_support",
+      "expected_score_range": "8.5-10.0",
+      "actual_score": 8.3,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.88,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 18390.66,
+      "error": null,
+      "tags": [
+        "strong_support",
+        "mentoring",
+        "teaching",
+        "recognition",
+        "advocacy"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Occasional Help",
+      "category": "moderate_support",
+      "expected_score_range": "6.0-7.0",
+      "actual_score": 5.6,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.8,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 28498.66,
+      "error": null,
+      "tags": [
+        "moderate_support",
+        "reactive",
+        "limited"
+      ]
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Some Knowledge Sharing",
+      "category": "moderate_support",
+      "expected_score_range": "6.0-7.5",
+      "actual_score": 6.2,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 26144.68,
+      "error": null,
+      "tags": [
+        "moderate_support",
+        "knowledge_sharing",
+        "passive"
+      ]
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "Limited Mentoring",
+      "category": "moderate_support",
+      "expected_score_range": "5.5-6.5",
+      "actual_score": 7.1,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.8,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 27850.54,
+      "error": null,
+      "tags": [
+        "moderate_support",
+        "onboarding",
+        "limited_followup"
+      ]
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Generic Support Statements",
+      "category": "moderate_support",
+      "expected_score_range": "5.5-7.0",
+      "actual_score": 5.6,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.6,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 26142.5,
+      "error": null,
+      "tags": [
+        "moderate_support",
+        "generic",
+        "no_specifics"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Too Busy to Help",
+      "category": "weak_support",
+      "expected_score_range": "2.0-3.0",
+      "actual_score": 2.1,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 19317.21,
+      "error": null,
+      "tags": [
+        "weak_support",
+        "too_busy",
+        "self_focused"
+      ]
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Never Mentored",
+      "category": "weak_support",
+      "expected_score_range": "1.5-3.5",
+      "actual_score": 1.3,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 24112.0,
+      "error": null,
+      "tags": [
+        "weak_support",
+        "never_helped",
+        "self_focused"
+      ]
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Superficial Support",
+      "category": "weak_support",
+      "expected_score_range": "3.5-5.0",
+      "actual_score": 4.1,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 18690.37,
+      "error": null,
+      "tags": [
+        "weak_support",
+        "superficial",
+        "minimal"
+      ]
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Self-Growth Only",
+      "category": "weak_support",
+      "expected_score_range": "3.0-5.0",
+      "actual_score": 2.4,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 17449.05,
+      "error": null,
+      "tags": [
+        "weak_support",
+        "self_focused",
+        "no_others"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Knowledge Hoarding",
+      "category": "self_focused",
+      "expected_score_range": "1.0-2.5",
+      "actual_score": 1.9,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 18211.2,
+      "error": null,
+      "tags": [
+        "self_focused",
+        "hoarding",
+        "competitive"
+      ]
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "Competitive with Peers",
+      "category": "self_focused",
+      "expected_score_range": "1.0-3.0",
+      "actual_score": 1.3,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 14733.82,
+      "error": null,
+      "tags": [
+        "self_focused",
+        "competitive",
+        "refuses_help"
+      ]
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "Takes Credit for Others' Growth",
+      "category": "self_focused",
+      "expected_score_range": "2.0-4.0",
+      "actual_score": 1.7,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 17656.52,
+      "error": null,
+      "tags": [
+        "self_focused",
+        "credit_taking",
+        "ego"
+      ]
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Refused to Share",
+      "category": "self_focused",
+      "expected_score_range": "1.0-2.5",
+      "actual_score": 2.9,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.9,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 21652.29,
+      "error": null,
+      "tags": [
+        "self_focused",
+        "refusal",
+        "competitive"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "No Support Mentioned",
+      "category": "edge_case",
+      "expected_score_range": "4.5-6.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 11850.73,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "no_support_mentioned"
+      ]
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Minimal Response",
+      "category": "edge_case",
+      "expected_score_range": "4.5-5.5",
+      "actual_score": 5.3,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.55,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 40209.5,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "minimal",
+        "brief"
+      ]
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Receiving Not Giving",
+      "category": "edge_case",
+      "expected_score_range": "4.0-5.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 10711.53,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "wrong_direction",
+        "receiving_not_giving"
+      ]
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Hypothetical Only",
+      "category": "edge_case",
+      "expected_score_range": "5.0-6.5",
+      "actual_score": 5.3,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.55,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 24054.01,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "hypothetical",
+        "no_examples"
+      ]
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "Past Only",
+      "category": "edge_case",
+      "expected_score_range": "5.5-6.5",
+      "actual_score": 7.4,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.8,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 24242.28,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "past_only",
+        "no_current"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Support with Boundaries",
+      "category": "nuanced",
+      "expected_score_range": "6.5-7.5",
+      "actual_score": 7.4,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 17806.69,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "support",
+        "boundaries",
+        "balanced"
+      ]
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Learning While Teaching",
+      "category": "nuanced",
+      "expected_score_range": "7.0-8.5",
+      "actual_score": 6.5,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.82,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 19406.97,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "teaching",
+        "mutual_benefit",
+        "honest"
+      ]
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Selective Support",
+      "category": "nuanced",
+      "expected_score_range": "6.0-7.5",
+      "actual_score": 6.5,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 23651.0,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "selective",
+        "mentoring",
+        "strategic"
+      ]
+    }
+  ]
+}

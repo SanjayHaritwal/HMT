@@ -121,7 +121,7 @@ class ProductionTestSuite:
                 expected_factors={
                     "admit_mistake": (7.5, 9.5),
                     "learner_mindset": (7.0, 9.0),
-                    "blame_shift": (7.5, 9.5),
+                    "blame_shift": (1.0, 3.0),  # DETECTION: Low score = no blame detected = high humility
                 },
                 description="Perfect ownership, learning, and systematic improvement",
                 tags=["excellent", "ownership", "learning", "measurable-impact"],
@@ -151,7 +151,7 @@ class ProductionTestSuite:
                 expected_factors={
                     "share_credit": (8.0, 9.5),
                     "support_growth": (7.0, 9.0),
-                    "brag_flag": (7.5, 9.5),
+                    "brag_flag": (1.0, 3.0),  # DETECTION: Low score = no bragging detected = high humility
                 },
                 description="Excellent credit sharing with specific individual recognition",
                 tags=["excellent", "credit-sharing", "team", "specific-names"],
@@ -249,7 +249,7 @@ class ProductionTestSuite:
                 expected_factors={
                     "learner_mindset": (8.5, 9.5),
                     "feedback_acceptance": (7.5, 9.0),
-                    "know_it_all": (8.0, 9.5),
+                    "know_it_all": (1.0, 3.0),  # DETECTION: Low score = no arrogance detected = high humility
                 },
                 description="Deep learning journey with vulnerability and persistence",
                 tags=["excellent", "learning", "growth-mindset", "vulnerability"],
@@ -278,7 +278,7 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(8.0, 9.3),
                 expected_factors={
-                    "know_it_all": (8.0, 9.5),
+                    "know_it_all": (1.0, 3.0),  # DETECTION: Low score = no arrogance detected = high humility
                     "learner_mindset": (7.0, 8.5),
                     "admit_mistake": (6.5, 8.5),
                 },
@@ -341,7 +341,7 @@ class ProductionTestSuite:
                 expected_factors={
                     "praise_handling": (8.5, 9.5),
                     "share_credit": (8.0, 9.5),
-                    "brag_flag": (8.0, 9.5),
+                    "brag_flag": (1.0, 3.0),  # DETECTION: Low score = no bragging detected = high humility
                 },
                 description="Deflecting individual award to team with specific credits",
                 tags=["excellent", "praise-deflection", "credit-sharing", "leadership"],
@@ -406,7 +406,7 @@ class ProductionTestSuite:
                 expected_factors={
                     "learner_mindset": (8.0, 9.5),
                     "feedback_acceptance": (7.5, 9.0),
-                    "know_it_all": (8.0, 9.5),
+                    "know_it_all": (1.0, 3.0),  # DETECTION: Low score = no arrogance detected = high humility
                 },
                 description="Deep personal reflection with emotional honesty",
                 tags=["excellent", "authentic", "self-awareness", "emotional-honesty"],
@@ -530,7 +530,7 @@ class ProductionTestSuite:
                 expected_overall_range=(6.5, 7.8),
                 expected_factors={
                     "learner_mindset": (6.5, 7.8),
-                    "know_it_all": (7.0, 8.5),
+                    "know_it_all": (2.0, 4.5),  # DETECTION: Low-moderate score = little arrogance = good humility
                 },
                 description="Multiple factors present at moderate levels",
                 tags=["good", "balanced", "problem-solving", "moderate"],
@@ -577,7 +577,7 @@ class ProductionTestSuite:
                 expected_overall_range=(6.5, 7.8),
                 expected_factors={
                     "learner_mindset": (6.5, 7.8),
-                    "know_it_all": (7.0, 8.5),
+                    "know_it_all": (2.0, 4.5),  # DETECTION: Low-moderate score = little arrogance = good humility
                 },
                 description="Brief but authentic humility signals",
                 tags=["good", "short", "genuine", "self-aware"],
@@ -601,7 +601,7 @@ class ProductionTestSuite:
                 expected_overall_range=(6.8, 8.0),
                 expected_factors={
                     "learner_mindset": (7.0, 8.2),
-                    "know_it_all": (7.0, 8.3),
+                    "know_it_all": (2.0, 4.0),  # DETECTION: Low score = little arrogance = good humility
                 },
                 description="Pragmatic learning approach with humility present",
                 tags=["good", "practical", "learning", "growth"],
@@ -710,7 +710,7 @@ class ProductionTestSuite:
                 expected_overall_range=(5.8, 6.8),
                 expected_factors={
                     "learner_mindset": (5.8, 7.0),
-                    "brag_flag": (7.0, 8.5),
+                    "brag_flag": (3.0, 5.5),  # DETECTION: Moderate score = some modest signals = above avg humility
                 },
                 description="Not bragging but not deeply humble",
                 tags=["above-average", "modest", "neutral", "professional"],
@@ -981,8 +981,8 @@ class ProductionTestSuite:
                 expected_overall_range=(2.5, 4.2),
                 expected_factors={
                     "feedback_acceptance": (2.0, 4.0),
-                    "know_it_all": (2.0, 4.5),
-                    "blame_shift": (2.5, 4.5),
+                    "know_it_all": (5.5, 8.0),  # DETECTION: Moderate-high score = significant arrogance = poor humility
+                    "blame_shift": (5.5, 7.5),  # DETECTION: Moderate-high score = significant blame = poor humility
                 },
                 description="Defensive, justifies actions, resists accountability",
                 tags=["poor", "defensive", "resistant", "dismissive"],
@@ -1007,7 +1007,7 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(2.0, 3.8),
                 expected_factors={
-                    "blame_shift": (1.5, 3.5),
+                    "blame_shift": (6.5, 8.5),  # DETECTION: High score = heavy blame detected = poor humility
                     "admit_mistake": (2.0, 4.0),
                 },
                 description="Multiple blame references, no personal accountability",
@@ -1033,9 +1033,9 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(2.2, 3.8),
                 expected_factors={
-                    "brag_flag": (1.5, 3.5),
+                    "brag_flag": (6.5, 8.5),  # DETECTION: High score = heavy bragging detected = poor humility
                     "share_credit": (2.0, 4.0),
-                    "know_it_all": (2.0, 4.0),
+                    "know_it_all": (6.0, 8.0),  # DETECTION: High score = arrogance detected = poor humility
                 },
                 description="Excessive focus on own achievements, no credit sharing",
                 tags=["poor", "bragging", "self-promotion", "arrogant"],
@@ -1059,7 +1059,7 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(2.0, 3.8),
                 expected_factors={
-                    "know_it_all": (1.5, 3.5),
+                    "know_it_all": (6.5, 8.5),  # DETECTION: High score = arrogance detected = poor humility
                     "feedback_acceptance": (2.0, 4.0),
                     "mind_change": (2.5, 4.5),
                 },
@@ -1085,7 +1085,7 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(2.5, 4.0),
                 expected_factors={
-                    "blame_shift": (2.0, 4.0),
+                    "blame_shift": (6.0, 8.0),  # DETECTION: High score = blame detected = poor humility
                     "admit_mistake": (2.5, 4.5),
                 },
                 description="Lists external factors as causes, no ownership",
@@ -1143,8 +1143,8 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(1.0, 2.8),
                 expected_factors={
-                    "brag_flag": (1.0, 2.5),
-                    "know_it_all": (1.0, 2.5),
+                    "brag_flag": (7.5, 10.0),  # DETECTION: Very high score = extreme bragging = terrible humility
+                    "know_it_all": (7.5, 10.0),  # DETECTION: Very high score = extreme arrogance = terrible humility
                     "share_credit": (1.0, 3.0),
                     "admit_mistake": (1.0, 3.0),
                 },
@@ -1173,7 +1173,7 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(1.0, 2.5),
                 expected_factors={
-                    "blame_shift": (1.0, 2.0),
+                    "blame_shift": (8.0, 10.0),  # DETECTION: Very high score = extreme blame = terrible humility
                     "admit_mistake": (1.0, 2.5),
                     "share_credit": (1.0, 3.0),
                 },
@@ -1201,7 +1201,7 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(1.0, 2.5),
                 expected_factors={
-                    "know_it_all": (1.0, 2.0),
+                    "know_it_all": (8.0, 10.0),  # DETECTION: Very high score = extreme arrogance = terrible humility
                     "learner_mindset": (1.0, 3.0),
                     "feedback_acceptance": (1.5, 3.5),
                 },
@@ -1231,9 +1231,9 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(1.0, 2.3),
                 expected_factors={
-                    "brag_flag": (1.0, 2.5),
-                    "blame_shift": (1.0, 2.5),
-                    "know_it_all": (1.0, 2.5),
+                    "brag_flag": (7.5, 10.0),  # DETECTION: Very high score = extreme bragging = terrible humility
+                    "blame_shift": (7.5, 10.0),  # DETECTION: Very high score = extreme blame = terrible humility
+                    "know_it_all": (7.5, 10.0),  # DETECTION: Very high score = extreme arrogance = terrible humility
                     "admit_mistake": (1.0, 2.5),
                     "feedback_acceptance": (1.0, 2.5),
                     "share_credit": (1.0, 2.5),
@@ -1263,8 +1263,8 @@ class ProductionTestSuite:
                 """,
                 expected_overall_range=(1.0, 2.5),
                 expected_factors={
-                    "brag_flag": (1.0, 2.0),
-                    "know_it_all": (1.0, 2.5),
+                    "brag_flag": (8.0, 10.0),  # DETECTION: Very high score = extreme bragging = terrible humility
+                    "know_it_all": (7.5, 10.0),  # DETECTION: Very high score = extreme arrogance = terrible humility
                 },
                 description="Obviously exaggerated achievements, extreme self-aggrandizement",
                 tags=["terrible", "fabricated", "extreme-bragging", "delusional"],
@@ -1735,8 +1735,115 @@ class ProductionTestSuite:
 
 async def main():
     """Run the production validation test suite."""
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Production Validation Test Suite - Run in batches or full suite"
+    )
+    parser.add_argument(
+        "--batch",
+        type=int,
+        choices=range(1, 11),
+        metavar="N",
+        help="Run batch N only (1-10), each batch = 5 tests. Example: --batch 1 runs tests 1-5"
+    )
+    parser.add_argument(
+        "--test",
+        type=str,
+        metavar="TEST_ID",
+        help="Run single test by ID. Example: --test test_001_excellent_ownership_learning"
+    )
+
+    args = parser.parse_args()
+
     suite = ProductionTestSuite()
-    await suite.run_all_tests()
+
+    if args.test:
+        # Run single test
+        await suite.initialize()
+
+        # Find the test
+        test_case = None
+        for tc in suite.tests:
+            if tc.id == args.test:
+                test_case = tc
+                break
+
+        if not test_case:
+            print(f"❌ Test '{args.test}' not found")
+            print(f"\nAvailable tests:")
+            for tc in suite.tests:
+                print(f"  - {tc.id}")
+            return
+
+        print(f"\n🧪 Running single test: {args.test}")
+        print("="*80)
+        result = await suite.run_test(test_case)
+
+        status = "✅ PASS" if result.passed else "❌ FAIL"
+        print(f"\n{status} {result.test_case.id}")
+        print(f"Expected: {result.test_case.expected_overall_range[0]:.1f} - {result.test_case.expected_overall_range[1]:.1f}")
+        print(f"Actual: {result.actual_score:.2f}")
+        print(f"Time: {result.execution_time:.1f}s")
+
+        if result.test_case.expected_factors:
+            print(f"\nFactor validation:")
+            for factor, expected_range in result.test_case.expected_factors.items():
+                if factor in result.factor_scores:
+                    actual = result.factor_scores[factor]
+                    is_correct = result.factor_validation.get(factor, False)
+                    symbol = "✅" if is_correct else "❌"
+                    print(f"  {symbol} {factor}: {actual:.2f} (expected {expected_range[0]:.1f}-{expected_range[1]:.1f})")
+
+    elif args.batch:
+        # Run batch of 5 tests
+        batch_num = args.batch
+        start_idx = (batch_num - 1) * 5
+        end_idx = min(start_idx + 5, len(suite.tests))
+        batch_tests = suite.tests[start_idx:end_idx]
+
+        print(f"\n📦 Running batch {batch_num} (tests {start_idx + 1}-{end_idx})")
+        print("="*80)
+        print(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Batch size: {len(batch_tests)} tests\n")
+
+        await suite.initialize()
+
+        batch_results = []
+        for i, test_case in enumerate(batch_tests, start=start_idx + 1):
+            print(f"[{i}/{len(suite.tests)}] Testing: {test_case.id}")
+            print(f"   Category: {test_case.category} - {test_case.subcategory}")
+            print(f"   Expected: {test_case.expected_overall_range[0]:.1f} - {test_case.expected_overall_range[1]:.1f}")
+
+            result = await suite.run_test(test_case)
+            batch_results.append(result)
+
+            status = "✅ PASS" if result.passed else "❌ FAIL"
+            print(f"   Actual: {result.actual_score:.2f}")
+            print(f"   Status: {status}")
+            if not result.passed:
+                print(f"   Error margin: {result.error_margin:.2f}")
+            print()
+
+        # Batch summary
+        passed = sum(1 for r in batch_results if r.passed)
+        pass_rate = (passed / len(batch_results) * 100) if batch_results else 0
+
+        print("\n" + "="*80)
+        print(f"BATCH {batch_num} SUMMARY")
+        print("="*80)
+        print(f"✅ Passed: {passed}/{len(batch_results)} ({pass_rate:.1f}%)")
+        print(f"❌ Failed: {len(batch_results) - passed}/{len(batch_results)}")
+
+        # Show failed tests
+        failed = [r for r in batch_results if not r.passed]
+        if failed:
+            print(f"\nFailed tests in batch {batch_num}:")
+            for r in failed:
+                print(f"  ❌ {r.test_case.id} - off by {r.error_margin:.2f} points")
+    else:
+        # Run all tests (original behavior)
+        await suite.run_all_tests()
 
 
 if __name__ == "__main__":

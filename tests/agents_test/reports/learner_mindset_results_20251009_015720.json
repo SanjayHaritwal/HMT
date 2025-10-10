@@ -1,0 +1,479 @@
+{
+  "timestamp": "2025-10-09T01:57:20.694278",
+  "agent": "LearnerMindset",
+  "total_tests": 24,
+  "passed": 2,
+  "failed": 22,
+  "pass_rate": "8.3%",
+  "test_suite_info": {
+    "agent": "LearnerMindset",
+    "total_tests": 24,
+    "categories": {
+      "strong_growth": 4,
+      "moderate_growth": 4,
+      "weak_growth": 4,
+      "fixed_mindset": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for LearnerMindset agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Concrete Learning Actions",
+      "category": "strong_growth",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 5.7,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.25,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 19181.3,
+      "error": null,
+      "tags": [
+        "strong_growth",
+        "learning_actions",
+        "specific_skills"
+      ]
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Eager Continuous Learner",
+      "category": "strong_growth",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 5.35,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.35,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 7631.6,
+      "error": null,
+      "tags": [
+        "strong_growth",
+        "eagerness",
+        "continuous"
+      ]
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Curiosity Driven Growth",
+      "category": "strong_growth",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 5.7,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.25,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 16329.78,
+      "error": null,
+      "tags": [
+        "strong_growth",
+        "curiosity",
+        "hands_on"
+      ]
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Self-Directed Learning",
+      "category": "strong_growth",
+      "expected_score_range": "8.0-10.0",
+      "actual_score": 5.7,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.15,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 13013.88,
+      "error": null,
+      "tags": [
+        "strong_growth",
+        "self_taught",
+        "upskilling"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Some Learning Mentioned",
+      "category": "moderate_growth",
+      "expected_score_range": "6.0-7.5",
+      "actual_score": 6.05,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 19560.76,
+      "error": null,
+      "tags": [
+        "moderate_growth",
+        "passive",
+        "limited_examples"
+      ]
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Learning When Needed",
+      "category": "moderate_growth",
+      "expected_score_range": "6.0-7.5",
+      "actual_score": 5.35,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.35,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 22720.92,
+      "error": null,
+      "tags": [
+        "moderate_growth",
+        "reactive",
+        "necessity_driven"
+      ]
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "General Growth Mindset",
+      "category": "moderate_growth",
+      "expected_score_range": "5.5-7.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.55,
+      "actual_confidence": 0.35,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 15393.07,
+      "error": null,
+      "tags": [
+        "moderate_growth",
+        "generic",
+        "no_specifics"
+      ]
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Occasional Learning",
+      "category": "moderate_growth",
+      "expected_score_range": "6.0-7.5",
+      "actual_score": 6.05,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.5,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 15256.87,
+      "error": null,
+      "tags": [
+        "moderate_growth",
+        "occasional",
+        "conditional"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Task Focus Over Learning",
+      "category": "weak_growth",
+      "expected_score_range": "4.0-5.5",
+      "actual_score": 1.22,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 10436.2,
+      "error": null,
+      "tags": [
+        "weak_growth",
+        "task_focused",
+        "comfortable"
+      ]
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Minimal Learning Interest",
+      "category": "weak_growth",
+      "expected_score_range": "3.5-5.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.65,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 13938.96,
+      "error": null,
+      "tags": [
+        "weak_growth",
+        "resistance",
+        "familiar_preference"
+      ]
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Superficial Learning Claims",
+      "category": "weak_growth",
+      "expected_score_range": "4.5-6.0",
+      "actual_score": 1.75,
+      "expected_confidence_min": 0.55,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 13373.56,
+      "error": null,
+      "tags": [
+        "weak_growth",
+        "superficial",
+        "no_action"
+      ]
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Passive About Growth",
+      "category": "weak_growth",
+      "expected_score_range": "4.0-5.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 0.3,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 12926.88,
+      "error": null,
+      "tags": [
+        "weak_growth",
+        "passive",
+        "no_initiative"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Explicit Resistance",
+      "category": "fixed_mindset",
+      "expected_score_range": "1.0-3.0",
+      "actual_score": 4.12,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 14898.5,
+      "error": null,
+      "tags": [
+        "fixed_mindset",
+        "resistance",
+        "know_it_all"
+      ]
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "Fixed Ability Beliefs",
+      "category": "fixed_mindset",
+      "expected_score_range": "1.0-3.0",
+      "actual_score": 4.12,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 12499.59,
+      "error": null,
+      "tags": [
+        "fixed_mindset",
+        "fixed_ability",
+        "natural_talent"
+      ]
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "Learning Unnecessary",
+      "category": "fixed_mindset",
+      "expected_score_range": "1.0-3.0",
+      "actual_score": 4.47,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.2,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 14501.03,
+      "error": null,
+      "tags": [
+        "fixed_mindset",
+        "expert_claims",
+        "no_need"
+      ]
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Age-Based Resistance",
+      "category": "fixed_mindset",
+      "expected_score_range": "1.5-3.5",
+      "actual_score": 4.47,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.15,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 10505.88,
+      "error": null,
+      "tags": [
+        "fixed_mindset",
+        "age_resistance",
+        "set_ways"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "Minimal Response",
+      "category": "edge_case",
+      "expected_score_range": "4.5-5.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.45,
+      "actual_confidence": 0.35,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 16048.03,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "minimal",
+        "neutral"
+      ]
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Off-Topic",
+      "category": "edge_case",
+      "expected_score_range": "4.0-6.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.45,
+      "actual_confidence": 0.65,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 22074.65,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "generic"
+      ]
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Mixed Signals",
+      "category": "edge_case",
+      "expected_score_range": "5.0-6.5",
+      "actual_score": 5.35,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.35,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 26233.91,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "mixed",
+        "contradictory"
+      ]
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Past Learning Only",
+      "category": "edge_case",
+      "expected_score_range": "5.0-6.5",
+      "actual_score": 2.1,
+      "expected_confidence_min": 0.55,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 16545.34,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "past_only",
+        "no_current"
+      ]
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "Learning Keywords Only",
+      "category": "edge_case",
+      "expected_score_range": "5.0-7.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.32,
+      "score_passed": true,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 10786.1,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "keywords",
+        "no_context"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Balanced Learner",
+      "category": "nuanced",
+      "expected_score_range": "7.5-9.0",
+      "actual_score": 6.05,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.5,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 17064.99,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "strategic",
+        "applied"
+      ]
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Experienced Learner",
+      "category": "nuanced",
+      "expected_score_range": "7.5-9.5",
+      "actual_score": 5.35,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.9,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 11744.16,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "experienced",
+        "intentional"
+      ]
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Learning Through Teaching",
+      "category": "nuanced",
+      "expected_score_range": "7.0-8.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.35,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 17264.74,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "teaching",
+        "mentorship"
+      ]
+    }
+  ]
+}

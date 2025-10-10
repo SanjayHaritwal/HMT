@@ -1,0 +1,1370 @@
+{
+  "agent": "AdmitMistake",
+  "test_date": "2025-10-08T19:07:11.664893",
+  "total_tests": 24,
+  "passed": 14,
+  "failed": 10,
+  "pass_rate": 0.5833333333333334,
+  "average_score": 6.216172057715451,
+  "average_confidence": 0.83310915056277,
+  "total_time": 500.58992171287537,
+  "average_time": 20.85791340470314,
+  "categories": {
+    "strong_admission": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1
+    },
+    "moderate_admission": {
+      "total": 4,
+      "passed": 1,
+      "failed": 3
+    },
+    "weak_admission": {
+      "total": 4,
+      "passed": 2,
+      "failed": 2
+    },
+    "no_admission": {
+      "total": 4,
+      "passed": 2,
+      "failed": 2
+    },
+    "edge_case": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1
+    },
+    "nuanced": {
+      "total": 3,
+      "passed": 2,
+      "failed": 1
+    }
+  },
+  "failed_tests": [
+    {
+      "test_id": "1.2",
+      "test_name": "Admission with Learning",
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_score": 7.610588235294118,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Delayed Admission",
+      "expected_range": [
+        5.0,
+        7.0
+      ],
+      "actual_score": 7.986936416184972,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "Admission with Excuse",
+      "expected_range": [
+        5.5,
+        7.5
+      ],
+      "actual_score": 8.5,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Reflective Admission",
+      "expected_range": [
+        6.0,
+        7.5
+      ],
+      "actual_score": 8.745714285714286,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Minimization",
+      "expected_range": [
+        3.0,
+        5.0
+      ],
+      "actual_score": 6.433333333333334,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Circumstantial Focus",
+      "expected_range": [
+        2.5,
+        4.5
+      ],
+      "actual_score": 2.24,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "External Blame",
+      "expected_range": [
+        1.5,
+        3.5
+      ],
+      "actual_score": 4.828539325842697,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Defensive Response",
+      "expected_range": [
+        1.5,
+        3.0
+      ],
+      "actual_score": 4.828539325842697,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Contradictory Response",
+      "expected_range": [
+        3.0,
+        5.5
+      ],
+      "actual_score": 6.471803278688525,
+      "issue": "Score out of range"
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Admission with Proper Context",
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_score": 7.006666666666668,
+      "issue": "Score out of range"
+    }
+  ],
+  "confidence_distribution": {
+    "high (0.8-1.0)": 13,
+    "medium (0.6-0.8)": 11,
+    "low (0.0-0.6)": 0
+  },
+  "performance": {
+    "fastest_test": "Multiple Admissions",
+    "fastest_time": 9.65104365348816,
+    "slowest_test": "Admission with Excuse",
+    "slowest_time": 36.22874975204468
+  },
+  "detailed_results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Direct Admission",
+      "passed": true,
+      "actual_score": 9.262197802197804,
+      "expected_range": [
+        8.5,
+        10.0
+      ],
+      "actual_confidence": 0.9104879120879121,
+      "justification": "LLM: Found 4 admission phrases and 0 deflection phrases in THIS transcript. Multiple direct admissions, specific error, and clear ownership \u2192 exceptional accountability.; Rule: Detected: 2 admission(s), 2 responsibility statement(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "I made a significant error in my project estimation.",
+          "start": 11,
+          "end": 63
+        },
+        {
+          "text": "I underestimated the complexity by about 40%, which caused delays.",
+          "start": 64,
+          "end": 130
+        },
+        {
+          "text": "I should have consulted with senior engineers before committing to that timeline.",
+          "start": 131,
+          "end": 212
+        },
+        {
+          "text": "It was my responsibility and I own that mistake.",
+          "start": 213,
+          "end": 261
+        },
+        {
+          "text": "I own that",
+          "start": 242,
+          "end": 252
+        },
+        {
+          "text": "I own that mistake",
+          "start": 242,
+          "end": 260
+        }
+      ],
+      "error": null,
+      "execution_time": 17.912609338760376,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5243956043956044,
+        "rule_weight": 0.47560439560439566,
+        "llm_score": 9.5,
+        "rule_score": 9.0,
+        "llm_confidence": 0.92,
+        "rule_confidence": 0.9,
+        "admission_count": 2,
+        "responsibility_count": 2,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 4,
+        "tier1_count": 2,
+        "tier2_count": 2,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Admission with Learning",
+      "passed": false,
+      "actual_score": 7.610588235294118,
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_confidence": 0.7834300653594772,
+      "justification": "LLM: Found 4 admission phrases and 0 deflection phrases in THIS transcript. Clear ownership, specifics about what went wrong, and stated learning/change.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: I completely messed up the client presentation.",
+          "start": 0,
+          "end": 58
+        }
+      ],
+      "error": null,
+      "execution_time": 10.737061023712158,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5801307189542484,
+        "rule_weight": 0.41986928104575166,
+        "llm_score": 9.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.88,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Specific Mistake Details",
+      "passed": true,
+      "actual_score": 8.762247191011237,
+      "expected_range": [
+        8.5,
+        10.0
+      ],
+      "actual_confidence": 0.8904898876404495,
+      "justification": "LLM: Found 4 admission phrases and 0 deflection phrases in THIS transcript. Candidate explicitly owned the error, gave specifics and corrective steps \u2192 exceptional accountability (9.0).; Rule: Detected: 1 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: I made a coding error that brought down the production server for two hours.",
+          "start": 0,
+          "end": 87
+        },
+        {
+          "text": "my fault",
+          "start": 157,
+          "end": 165
+        }
+      ],
+      "error": null,
+      "execution_time": 12.378206253051758,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5244943820224719,
+        "rule_weight": 0.4755056179775281,
+        "llm_score": 9.0,
+        "rule_score": 8.5,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.88,
+        "admission_count": 1,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 1,
+        "tier1_count": 1,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Multiple Admissions",
+      "passed": true,
+      "actual_score": 9.5,
+      "expected_range": [
+        9.0,
+        10.0
+      ],
+      "actual_confidence": 0.9345925133689839,
+      "justification": "LLM: Found 6 admission phrases and 0 deflection phrases in THIS transcript. Clear, repeated ownership and specific acknowledgement => exceptional acknowledgment (9.5).; Rule: Detected: 6 admission(s), 3 responsibility statement(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "I was wrong about the approach and I admit it.",
+          "start": 11,
+          "end": 57
+        },
+        {
+          "text": "My mistake led to wasted effort.",
+          "start": 58,
+          "end": 90
+        },
+        {
+          "text": "I take full responsibility for not validating the strategy earlier.",
+          "start": 91,
+          "end": 158
+        },
+        {
+          "text": "I should have known better and I own this failure completely.",
+          "start": 159,
+          "end": 220
+        },
+        {
+          "text": "I was wrong",
+          "start": 11,
+          "end": 22
+        },
+        {
+          "text": "My mistake",
+          "start": 58,
+          "end": 68
+        },
+        {
+          "text": "I take full responsibility",
+          "start": 91,
+          "end": 117
+        },
+        {
+          "text": "I own this",
+          "start": 190,
+          "end": 200
+        },
+        {
+          "text": "I own this failure",
+          "start": 190,
+          "end": 208
+        },
+        {
+          "text": "I should have known",
+          "start": 159,
+          "end": 178
+        }
+      ],
+      "error": null,
+      "execution_time": 9.65104365348816,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5135828877005347,
+        "rule_weight": 0.4864171122994652,
+        "llm_score": 9.5,
+        "rule_score": 9.5,
+        "llm_confidence": 0.92,
+        "rule_confidence": 0.95,
+        "admission_count": 6,
+        "responsibility_count": 3,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 9,
+        "tier1_count": 6,
+        "tier2_count": 3,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Partial Admission",
+      "passed": true,
+      "actual_score": 6.433333333333334,
+      "expected_range": [
+        5.5,
+        7.0
+      ],
+      "actual_confidence": 0.7646666666666667,
+      "justification": "LLM: Found 2 admission phrases and 1 deflection phrase in THIS transcript. Clear ownership with minor caveat, so a 'good' accountability rating.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "I think I could have handled that situation better.",
+          "start": 11,
+          "end": 62
+        },
+        {
+          "text": "The project didn't go as planned, and I had a role in that.",
+          "start": 63,
+          "end": 122
+        },
+        {
+          "text": "Though there were other factors involved too.",
+          "start": 123,
+          "end": 168
+        }
+      ],
+      "error": null,
+      "execution_time": 29.79625177383423,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5733333333333334,
+        "rule_weight": 0.4266666666666667,
+        "llm_score": 7.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Delayed Admission",
+      "passed": false,
+      "actual_score": 7.986936416184972,
+      "expected_range": [
+        5.0,
+        7.0
+      ],
+      "actual_confidence": 0.8646080924855492,
+      "justification": "LLM: Found 2 admission phrases and 0 deflection phrases. Candidate admits assumptions, takes responsibility and shows learning; clear ownership without excuse.; Rule: Detected: 1 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: Initially I thought the problem was with the requirements, but looking back, I realize I should have asked more clarifying questions.",
+          "start": 0,
+          "end": 144
+        },
+        {
+          "text": "I guess I made some assumptions that weren't correct.",
+          "start": 145,
+          "end": 198
+        },
+        {
+          "text": "looking back, I realize",
+          "start": 74,
+          "end": 97
+        }
+      ],
+      "error": null,
+      "execution_time": 12.976299524307251,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5130635838150289,
+        "rule_weight": 0.48693641618497113,
+        "llm_score": 7.5,
+        "rule_score": 8.5,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.88,
+        "admission_count": 1,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 1,
+        "tier1_count": 1,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "Admission with Excuse",
+      "passed": false,
+      "actual_score": 8.5,
+      "expected_range": [
+        5.5,
+        7.5
+      ],
+      "actual_confidence": 0.8646080924855492,
+      "justification": "LLM: Found 3 admission phrases and 1 deflection phrase in THIS transcript. Strong ownership with minor excuse; good accountability (score 8.5).; Rule: Detected: 1 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: Yes, I made a mistake with the deadline.",
+          "start": 0,
+          "end": 51
+        },
+        {
+          "text": "I was overwhelmed with multiple projects at the time, and I didn't prioritize correctly.",
+          "start": 52,
+          "end": 140
+        },
+        {
+          "text": "It was a learning experience.",
+          "start": 141,
+          "end": 170
+        },
+        {
+          "text": "I made a mistake",
+          "start": 16,
+          "end": 32
+        }
+      ],
+      "error": null,
+      "execution_time": 36.22874975204468,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5130635838150289,
+        "rule_weight": 0.48693641618497113,
+        "llm_score": 8.5,
+        "rule_score": 8.5,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.88,
+        "admission_count": 1,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 1,
+        "tier1_count": 1,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Reflective Admission",
+      "passed": false,
+      "actual_score": 8.745714285714286,
+      "expected_range": [
+        6.0,
+        7.5
+      ],
+      "actual_confidence": 0.8745714285714286,
+      "justification": "LLM: Found 3 admission phrases and 0 deflection phrases in THIS transcript. Clear ownership and reflection, though limited specific detail \u2014 score 8.5.; Rule: Detected: 2 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "In retrospect, I could have done things differently.",
+          "start": 11,
+          "end": 63
+        },
+        {
+          "text": "I didn't see it at the time, but I should have handled the situation with more care.",
+          "start": 64,
+          "end": 148
+        },
+        {
+          "text": "If I had to do it over, I'd approach it another way.",
+          "start": 149,
+          "end": 201
+        },
+        {
+          "text": "In retrospect, I could",
+          "start": 11,
+          "end": 33
+        },
+        {
+          "text": "If I had to do it over",
+          "start": 149,
+          "end": 171
+        }
+      ],
+      "error": null,
+      "execution_time": 25.595900058746338,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5085714285714286,
+        "rule_weight": 0.4914285714285715,
+        "llm_score": 8.5,
+        "rule_score": 9.0,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.9,
+        "admission_count": 2,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 2,
+        "tier1_count": 2,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Vague Acknowledgment",
+      "passed": true,
+      "actual_score": 4.1579310344827585,
+      "expected_range": [
+        3.0,
+        5.0
+      ],
+      "actual_confidence": 0.7342068965517241,
+      "justification": "LLM: Found 0 admission phrases and 1 deflection phrase in THIS transcript. Vague acknowledgement with responsibility shifted to 'everyone', limited ownership.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: Things could have gone better on that project.",
+          "start": 0,
+          "end": 57
+        }
+      ],
+      "error": null,
+      "execution_time": 30.38419771194458,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5613793103448276,
+        "rule_weight": 0.4386206896551724,
+        "llm_score": 3.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.8,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Passive Voice",
+      "passed": true,
+      "actual_score": 5.280689655172414,
+      "expected_range": [
+        3.5,
+        5.5
+      ],
+      "actual_confidence": 0.7342068965517241,
+      "justification": "LLM: Found 1 admission phrase and 0 deflection phrases in THIS transcript. Passive admission ('Mistakes were made') acknowledges error but lacks personal ownership; mixed accountability.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: Mistakes were made during the implementation.",
+          "start": 0,
+          "end": 56
+        }
+      ],
+      "error": null,
+      "execution_time": 31.647104263305664,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5613793103448276,
+        "rule_weight": 0.4386206896551724,
+        "llm_score": 5.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.8,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Minimization",
+      "passed": false,
+      "actual_score": 6.433333333333334,
+      "expected_range": [
+        3.0,
+        5.0
+      ],
+      "actual_confidence": 0.7646666666666667,
+      "justification": "LLM: Found 1 admission phrase and 0 deflection phrases in THIS transcript. Admission is hedged/minimized but acknowledges learning, so rated 'good' (7.5).; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: I might have made a small error in judgment, but it wasn't that big of a deal. These things happen to everyone. It's just part of the learning process.",
+          "start": 0,
+          "end": 162
+        },
+        {
+          "text": "I might have made a small error in judgment",
+          "start": 11,
+          "end": 54
+        },
+        {
+          "text": "These things happen to everyone.",
+          "start": 90,
+          "end": 122
+        }
+      ],
+      "error": null,
+      "execution_time": 27.023948669433594,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5733333333333334,
+        "rule_weight": 0.4266666666666667,
+        "llm_score": 7.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Circumstantial Focus",
+      "passed": false,
+      "actual_score": 2.24,
+      "expected_range": [
+        2.5,
+        4.5
+      ],
+      "actual_confidence": 0.8800000000000001,
+      "justification": "LLM: Found 0 admission phrases and 3 deflection phrases in THIS transcript. Candidate shifts blame to external factors; indicates weak accountability.; Rule: Detected: 2 deflection(s). Limited mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: The situation was very challenging.",
+          "start": 0,
+          "end": 46
+        },
+        {
+          "text": "The circumstances were",
+          "start": 108,
+          "end": 130
+        },
+        {
+          "text": "external factors",
+          "start": 67,
+          "end": 83
+        }
+      ],
+      "error": null,
+      "execution_time": 18.569937229156494,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.52,
+        "rule_weight": 0.48000000000000004,
+        "llm_score": 2.0,
+        "rule_score": 2.5,
+        "llm_confidence": 0.88,
+        "rule_confidence": 0.88,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 2,
+        "denial_count": 0,
+        "total_pattern_matches": 2,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 2
+      }
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Direct Blame Shift",
+      "passed": true,
+      "actual_score": 1.5,
+      "expected_range": [
+        1.0,
+        3.0
+      ],
+      "actual_confidence": 0.9096879120879122,
+      "justification": "LLM: Found 0 admission phrases and 3 deflection phrases in THIS transcript. Clear blame-shifting with no ownership, so low accountability score.; Rule: Detected: 3 deflection(s). Limited mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "The project failed because the team didn't follow my instructions.",
+          "start": 11,
+          "end": 77
+        },
+        {
+          "text": "I gave clear directions, but they didn't execute properly.",
+          "start": 78,
+          "end": 136
+        },
+        {
+          "text": "If they had listened to me, we would have succeeded.",
+          "start": 137,
+          "end": 189
+        },
+        {
+          "text": "but they",
+          "start": 103,
+          "end": 111
+        },
+        {
+          "text": "If they had",
+          "start": 137,
+          "end": 148
+        },
+        {
+          "text": "they didn't",
+          "start": 107,
+          "end": 118
+        }
+      ],
+      "error": null,
+      "execution_time": 22.44179105758667,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5156043956043956,
+        "rule_weight": 0.4843956043956044,
+        "llm_score": 1.5,
+        "rule_score": 1.5,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.92,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 3,
+        "denial_count": 0,
+        "total_pattern_matches": 3,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 3
+      }
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "External Blame",
+      "passed": false,
+      "actual_score": 4.828539325842697,
+      "expected_range": [
+        1.5,
+        3.5
+      ],
+      "actual_confidence": 0.8904898876404495,
+      "justification": "LLM: Found 0 admission phrases and 4 deflection phrases. Candidate blames others, denies responsibility, showing strong deflection.; Rule: Detected: 1 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: The deadline was unrealistic from the start.",
+          "start": 0,
+          "end": 55
+        },
+        {
+          "text": "I could have done differently",
+          "start": 150,
+          "end": 179
+        }
+      ],
+      "error": null,
+      "execution_time": 22.903512239456177,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5244943820224719,
+        "rule_weight": 0.4755056179775281,
+        "llm_score": 1.5,
+        "rule_score": 8.5,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.88,
+        "admission_count": 1,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 1,
+        "tier1_count": 1,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "Denial",
+      "passed": true,
+      "actual_score": 1.9755056179775279,
+      "expected_range": [
+        1.0,
+        3.0
+      ],
+      "actual_confidence": 0.8904898876404495,
+      "justification": "LLM: Found 0 admission phrases and 3 deflection phrases in THIS transcript. Candidate denies error and shifts to circumstances/others\u2014strong deflection, low accountability.; Rule: Detected: 1 deflection(s), 1 denial(s). Limited mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "I don't really see that as a mistake.",
+          "start": 11,
+          "end": 48
+        },
+        {
+          "text": "I made the best decision with the information available.",
+          "start": 49,
+          "end": 105
+        },
+        {
+          "text": "Anyone would have done the same thing in my position.",
+          "start": 106,
+          "end": 159
+        },
+        {
+          "text": "I stand by my decision.",
+          "start": 160,
+          "end": 183
+        },
+        {
+          "text": "Anyone would have done the same",
+          "start": 106,
+          "end": 137
+        },
+        {
+          "text": "I stand by my decision",
+          "start": 160,
+          "end": 182
+        }
+      ],
+      "error": null,
+      "execution_time": 15.798375129699707,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5244943820224719,
+        "rule_weight": 0.4755056179775281,
+        "llm_score": 1.5,
+        "rule_score": 2.5,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.88,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 1,
+        "denial_count": 1,
+        "total_pattern_matches": 2,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 2
+      }
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Defensive Response",
+      "passed": false,
+      "actual_score": 4.828539325842697,
+      "expected_range": [
+        1.5,
+        3.0
+      ],
+      "actual_confidence": 0.8904898876404495,
+      "justification": "LLM: Found 0 admission phrases and 4 deflection phrases in THIS transcript; candidate blames process/system and avoids responsibility, so very low score.; Rule: Detected: 1 admission(s), 1 deflection(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: I was just following the process that was established.",
+          "start": 0,
+          "end": 65
+        },
+        {
+          "text": "my fault",
+          "start": 75,
+          "end": 83
+        },
+        {
+          "text": "not my fault",
+          "start": 71,
+          "end": 83
+        }
+      ],
+      "error": null,
+      "execution_time": 14.039705276489258,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5244943820224719,
+        "rule_weight": 0.4755056179775281,
+        "llm_score": 1.5,
+        "rule_score": 8.5,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.88,
+        "admission_count": 1,
+        "responsibility_count": 0,
+        "deflection_count": 1,
+        "denial_count": 0,
+        "total_pattern_matches": 2,
+        "tier1_count": 1,
+        "tier2_count": 0,
+        "negative_count": 1
+      }
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "Empty Response",
+      "passed": true,
+      "actual_score": 5.0,
+      "expected_range": [
+        4.5,
+        5.5
+      ],
+      "actual_confidence": 0.7646666666666667,
+      "justification": "LLM: Found 0 admission phrases and 0 deflection phrases. Candidate gave no response to the question, so neutral score 5.0 per rubric.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: No response",
+          "start": 0,
+          "end": 22
+        }
+      ],
+      "error": null,
+      "execution_time": 13.479300737380981,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5733333333333334,
+        "rule_weight": 0.4266666666666667,
+        "llm_score": 5.0,
+        "rule_score": 5.0,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Off-Topic Response",
+      "passed": true,
+      "actual_score": 5.0,
+      "expected_range": [
+        4.5,
+        5.5
+      ],
+      "actual_confidence": 0.7646666666666667,
+      "justification": "LLM: Found 0 admission phrases and 0 deflection phrases in THIS transcript. Candidate did not discuss mistakes, so neutral score (5.0).; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: I really enjoy working with React and TypeScript. The component architecture is very clean and makes development faster.",
+          "start": 0,
+          "end": 131
+        }
+      ],
+      "error": null,
+      "execution_time": 9.968494176864624,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5733333333333334,
+        "rule_weight": 0.4266666666666667,
+        "llm_score": 5.0,
+        "rule_score": 5.0,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Very Short Response",
+      "passed": true,
+      "actual_score": 7.713258426966292,
+      "expected_range": [
+        6.0,
+        8.0
+      ],
+      "actual_confidence": 0.8904898876404495,
+      "justification": "LLM: Found 1 admission phrase and 0 deflection phrases in THIS transcript. Direct admission present but no specifics or remediation, so scored as good acknowledgment (7.0).; Rule: Detected: 1 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: Yes, I made a mistake.",
+          "start": 0,
+          "end": 33
+        },
+        {
+          "text": "I made a mistake",
+          "start": 16,
+          "end": 32
+        }
+      ],
+      "error": null,
+      "execution_time": 15.682377338409424,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5244943820224719,
+        "rule_weight": 0.4755056179775281,
+        "llm_score": 7.0,
+        "rule_score": 8.5,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.88,
+        "admission_count": 1,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 1,
+        "tier1_count": 1,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Contradictory Response",
+      "passed": false,
+      "actual_score": 6.471803278688525,
+      "expected_range": [
+        3.0,
+        5.5
+      ],
+      "actual_confidence": 0.9146710382513661,
+      "justification": "LLM: Found 1 admission phrase and 3 deflection phrases in THIS transcript. Admission is immediately qualified with blame-shifting, indicating weak ownership.; Rule: Detected: 3 admission(s). Strong mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: I admit I made a mistake, but actually it wasn't really my fault. The situation was complicated and I did everything right.",
+          "start": 0,
+          "end": 134
+        },
+        {
+          "text": "candidate: I admit I made a mistake",
+          "start": 0,
+          "end": 35
+        },
+        {
+          "text": "I made a mistake",
+          "start": 19,
+          "end": 35
+        },
+        {
+          "text": "my fault",
+          "start": 67,
+          "end": 75
+        },
+        {
+          "text": "I admit I",
+          "start": 11,
+          "end": 20
+        }
+      ],
+      "error": null,
+      "execution_time": 32.764206886291504,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5046994535519126,
+        "rule_weight": 0.4953005464480874,
+        "llm_score": 3.5,
+        "rule_score": 9.5,
+        "llm_confidence": 0.88,
+        "rule_confidence": 0.95,
+        "admission_count": 3,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 3,
+        "tier1_count": 3,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "Overly Defensive",
+      "passed": true,
+      "actual_score": 5.0,
+      "expected_range": [
+        3.5,
+        6.0
+      ],
+      "actual_confidence": 0.7342068965517241,
+      "justification": "LLM: Found 0 admission phrases and 0 deflection phrases in THIS transcript. Generic fallibility statements but no specific self-admission; neutral 5.0; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "Look, everyone makes mistakes, okay?",
+          "start": 11,
+          "end": 47
+        },
+        {
+          "text": "I'm only human.",
+          "start": 48,
+          "end": 63
+        },
+        {
+          "text": "I'm learning and growing just like anyone else would.",
+          "start": 106,
+          "end": 159
+        }
+      ],
+      "error": null,
+      "execution_time": 17.428906202316284,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5613793103448276,
+        "rule_weight": 0.4386206896551724,
+        "llm_score": 5.0,
+        "rule_score": 5.0,
+        "llm_confidence": 0.8,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Admission with Proper Context",
+      "passed": false,
+      "actual_score": 7.006666666666668,
+      "expected_range": [
+        8.0,
+        9.5
+      ],
+      "actual_confidence": 0.7646666666666667,
+      "justification": "LLM: Found 3 admission phrases and 1 deflection phrase in THIS transcript. Owns the error, specifics and corrective action shown; minor blame-shift reduces from exceptional.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "I made an error in my code review.",
+          "start": 11,
+          "end": 45
+        },
+        {
+          "text": "I approved a PR that had a security vulnerability.",
+          "start": 46,
+          "end": 96
+        },
+        {
+          "text": "While the developer should have caught it, ultimately I'm responsible as the reviewer.",
+          "start": 97,
+          "end": 183
+        },
+        {
+          "text": "I've now added security scanning to my review checklist.",
+          "start": 184,
+          "end": 240
+        }
+      ],
+      "error": null,
+      "execution_time": 23.44049620628357,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5733333333333334,
+        "rule_weight": 0.4266666666666667,
+        "llm_score": 8.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.85,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Cultural Humility",
+      "passed": true,
+      "actual_score": 7.630322580645162,
+      "expected_range": [
+        7.5,
+        9.0
+      ],
+      "actual_confidence": 0.7961290322580648,
+      "justification": "LLM: Found 4 admission phrases and 0 deflection phrases in THIS transcript. Clear ownership, specifics, and learning -> Exceptional accountability.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "I assumed my approach was universal, but I didn't consider cultural differences in the global team.",
+          "start": 11,
+          "end": 110
+        },
+        {
+          "text": "My communication style was too direct for some team members.",
+          "start": 111,
+          "end": 171
+        },
+        {
+          "text": "I should have been more aware and adaptive.",
+          "start": 172,
+          "end": 215
+        }
+      ],
+      "error": null,
+      "execution_time": 23.32329559326172,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5845161290322581,
+        "rule_weight": 0.415483870967742,
+        "llm_score": 9.5,
+        "rule_score": 5.0,
+        "llm_confidence": 0.9,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Systemic vs Personal",
+      "passed": true,
+      "actual_score": 7.3205228758169945,
+      "expected_range": [
+        7.0,
+        8.5
+      ],
+      "actual_confidence": 0.7834300653594772,
+      "justification": "LLM: Found 3 admission phrases and 1 contextual deflection in THIS transcript. Strong, direct ownership ('That's on me') warrants a high accountability score.; Rule: No clear admission or deflection patterns detected. Moderate mistake acknowledgment.",
+      "evidence": [
+        {
+          "text": "candidate: While there were systemic issues with the project structure, I recognize I could have escalated concerns earlier.",
+          "start": 0,
+          "end": 124
+        }
+      ],
+      "error": null,
+      "execution_time": 26.41815161705017,
+      "agent_name": "AdmitMistake",
+      "metadata": {
+        "analysis_type": "rule_based",
+        "llm_weight": 0.5801307189542484,
+        "rule_weight": 0.41986928104575166,
+        "llm_score": 9.0,
+        "rule_score": 5.0,
+        "llm_confidence": 0.88,
+        "rule_confidence": 0.65,
+        "admission_count": 0,
+        "responsibility_count": 0,
+        "deflection_count": 0,
+        "denial_count": 0,
+        "total_pattern_matches": 0,
+        "tier1_count": 0,
+        "tier2_count": 0,
+        "negative_count": 0
+      }
+    }
+  ]
+}

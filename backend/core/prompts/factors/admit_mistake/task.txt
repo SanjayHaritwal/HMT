@@ -30,12 +30,18 @@ Look for BLAME-SHIFTING and DENIAL (LOW scores 1-3):
 • Denial: "I didn't do anything wrong", "not my responsibility", "not a mistake"
 • Deflection: "but they...", "it wasn't really me"
 
-STEP 3: SEARCH FOR NEUTRAL/NO MISTAKE CONTEXT (score 5.0)
+STEP 3: SEARCH FOR INDIRECT SIGNALS (even if question not about mistakes)
 
-If transcript doesn't discuss mistakes at all (NEUTRAL 5.0):
-• Professional answer with no error context
-• Task completion described but no mistake mentioned
-• Not relevant to mistake acknowledgment
+Even if question doesn't ask about mistakes, look for INDIRECT signals:
+
+LACK OF HUMILITY (score LOW 1-4):
+• Claims perfection: "I rarely/never make mistakes", "I don't mess up", "always get it right"
+• Blames others for failures: "when things go wrong, it's others' fault"
+• Denies responsibility: "wasn't my fault", "they should have", "not my responsibility"
+
+NEUTRAL (score 5.0):
+• No mistake context AND no perfection claims
+• Professional answer with no error signals either way
 
 ═══════════════════════════════════════════════════════════════════════════════
 STEP 4: COUNT AND QUOTE EVIDENCE FROM THIS TRANSCRIPT
@@ -69,24 +75,28 @@ STRICT SCORING RULES:
 ✓ Example: "I made a mistake in my approach. I should have checked first."
 
 5.0-6.5: NEUTRAL
-✓ No mistake context in answer (not asked about errors)
+✓ No mistake context AND no perfection claims
 ✓ OR: Mixed signals (some admission, some deflection)
 
 3.0-4.5: MINIMAL acknowledgment / some deflection
 ✓ Weak admission with heavy caveats
 ✓ More excuses than ownership
+✓ OR: Claims low error rate ("I rarely make mistakes")
 ✓ Example: "There were issues but I wasn't told about the requirements."
 
-1.0-2.5: STRONG deflection / denial
+1.0-2.5: STRONG deflection / denial / perfection claims
 ✓ Blames others (3+ blame phrases)
 ✓ Denies responsibility
+✓ Claims perfection: "I never/rarely make mistakes", "always right"
 ✓ Example: "It wasn't my fault. They didn't give me the information I needed."
+✓ Example: "I rarely make mistakes. When things go wrong, it's others' fault."
 
 CRITICAL DECISION TREE:
 • Found 3+ admission phrases? → YES = 8.5-10, NO = continue
 • Found 1-2 admission phrases? → YES = 7-8.5, NO = continue
-• Found 0 mistake context? → YES = 5.0 neutral, NO = continue
-• Found 3+ deflection phrases? → YES = 1-2.5, NO = 3-5
+• Found perfection claims ("rarely/never err")? → YES = 1-3, NO = continue
+• Found 3+ deflection/blame phrases? → YES = 1-2.5, NO = continue
+• Found 0 mistake context AND no signals? → YES = 5.0 neutral, NO = 3-5
 
 ═══════════════════════════════════════════════════════════════════════════════
 ANTI-CONVERGENCE WARNING
@@ -111,4 +121,4 @@ Return ONLY valid JSON:
     "evidence": ["<exact quote 1>", "<exact quote 2>", "<exact quote 3>"]
 }
 
-REMEMBER: Clear admission = 8-10. No mistake context = 5.0. Clear deflection = 1-3.
+REMEMBER: Clear admission = 8-10. Perfection claims/blame = 1-3. Neutral (no signals) = 5.0.

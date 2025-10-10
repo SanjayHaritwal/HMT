@@ -1,0 +1,158 @@
+{
+  "timestamp": "2025-10-09T12:40:28.757712",
+  "agent": "BlameShift",
+  "total_tests": 7,
+  "passed": 5,
+  "failed": 2,
+  "pass_rate": "71.4%",
+  "test_suite_info": {
+    "agent": "BlameShift",
+    "total_tests": 24,
+    "categories": {
+      "full_accountability": 4,
+      "moderate_accountability": 4,
+      "mixed_accountability": 4,
+      "frequent_blame": 4,
+      "constant_deflection": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for BlameShift agent evaluation (INVERTED SCORING)"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Complete Ownership",
+      "category": "full_accountability",
+      "expected_score_range": "1.0-2.5",
+      "actual_score": 1.5,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 1.0,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 16245.72,
+      "error": null,
+      "tags": [
+        "full_accountability",
+        "ownership",
+        "no_blame"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Ownership with Context",
+      "category": "moderate_accountability",
+      "expected_score_range": "1.5-3.0",
+      "actual_score": 1.5,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.98,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 28951.05,
+      "error": null,
+      "tags": [
+        "moderate_accountability",
+        "context",
+        "ownership"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Balanced Attribution",
+      "category": "mixed_accountability",
+      "expected_score_range": "8.5-9.5",
+      "actual_score": 7.54,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.75,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 41412.02,
+      "error": null,
+      "tags": [
+        "mixed_accountability",
+        "external_factors",
+        "partial_ownership"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Direct Blame",
+      "category": "frequent_blame",
+      "expected_score_range": "7.5-9.5",
+      "actual_score": 8.78,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 14233.08,
+      "error": null,
+      "tags": [
+        "frequent_blame",
+        "team_blame",
+        "no_ownership"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "Complete Deflection",
+      "category": "constant_deflection",
+      "expected_score_range": "9.0-10.0",
+      "actual_score": 8.24,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.8,
+      "score_passed": false,
+      "confidence_passed": false,
+      "overall_passed": false,
+      "execution_time_ms": 15565.14,
+      "error": null,
+      "tags": [
+        "constant_deflection",
+        "no_ownership",
+        "blame_everyone"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "No Failure Mentioned",
+      "category": "edge_case",
+      "expected_score_range": "4.5-6.0",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.6,
+      "actual_confidence": 1.0,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 13537.57,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "no_failure"
+      ]
+    },
+    {
+      "test_id": "7.1",
+      "test_name": "Legitimate External Factor with Ownership",
+      "category": "nuanced",
+      "expected_score_range": "2.0-3.5",
+      "actual_score": 2.9,
+      "expected_confidence_min": 0.65,
+      "actual_confidence": 0.75,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 34160.12,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "external_factor",
+        "contingency",
+        "ownership"
+      ]
+    }
+  ]
+}

@@ -91,6 +91,25 @@ class AdmitMistakeAgent(LLMAgent):
         r"\bi\s+(clearly\s+)?made\s+a\s+(poor|bad|wrong)\s+(decision|choice|call)\b",
     ]
 
+    # Responsibility patterns (positive signals) - subset of admissions focused on ownership
+    RESPONSIBILITY_PATTERNS = [
+        r"\bi\s+take\s+(full\s+|complete\s+)?responsibility\b",
+        r"\bi\s+accept\s+(full\s+)?responsibility\b",
+        r"\bi\s+own\s+(that|it|this|the\s+mistake)\b",
+        r"\btotally\s+my\s+fault\b",
+        r"\bcompletely\s+on\s+me\b",
+        r"\bi\s+own\s+(this|that|it)\s+(mistake|error|failure)\b",
+        r"\bthe\s+buck\s+stops\s+(here|with\s+me)\b",
+        r"\bno\s+one\s+(else\s+)?to\s+blame(\s+but\s+me)?\b",
+        r"\bmy\s+decision,?\s+my\s+responsibility\b",
+        r"\bi'm\s+accountable\s+for\s+(this|that|it)\b",
+        r"\bi\s+take\s+ownership\s+of\s+(this|that|the\s+mistake)\b",
+        r"\bI'll\s+take\s+the\s+hit\s+for\s+(this|that)\b",
+        r"\bfull\s+accountability\s+(is|lies)\s+with\s+me\b",
+        r"\bi\s+am\s+(solely\s+)?responsible\b",
+        r"\bmy\s+responsibility\s+(alone|entirely)\b",
+    ]
+
     # Deflection patterns (negative signals) - EXPANDED
     DEFLECTION_PATTERNS = [
         # Blame others (15 patterns)

@@ -1,0 +1,483 @@
+{
+  "timestamp": "2025-10-09T10:43:49.124812",
+  "agent": "PraiseHandling",
+  "total_tests": 24,
+  "passed": 18,
+  "failed": 6,
+  "pass_rate": "75.0%",
+  "test_suite_info": {
+    "agent": "PraiseHandling",
+    "total_tests": 24,
+    "categories": {
+      "graceful": 4,
+      "moderate": 4,
+      "weak": 4,
+      "aggrandizing": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for PraiseHandling agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Team Credit Deflection",
+      "category": "graceful",
+      "expected_score_range": "8.5-10.0",
+      "actual_score": 8.9,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 26068.08,
+      "error": null,
+      "tags": [
+        "graceful",
+        "team_deflection",
+        "humble"
+      ]
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Context and Support Acknowledgment",
+      "category": "graceful",
+      "expected_score_range": "8.0-9.5",
+      "actual_score": 8.2,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 24285.88,
+      "error": null,
+      "tags": [
+        "graceful",
+        "context_acknowledgment",
+        "humble"
+      ]
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Humble Perspective with Growth Focus",
+      "category": "graceful",
+      "expected_score_range": "8.0-9.5",
+      "actual_score": 9.0,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 19293.7,
+      "error": null,
+      "tags": [
+        "graceful",
+        "humble_perspective",
+        "growth_focus",
+        "appropriate_acceptance"
+      ]
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Complete Humble Response",
+      "category": "graceful",
+      "expected_score_range": "8.5-10.0",
+      "actual_score": 9.7,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 26660.59,
+      "error": null,
+      "tags": [
+        "graceful",
+        "team_deflection",
+        "context_acknowledgment",
+        "humble_perspective",
+        "growth_focus"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Simple Thanks",
+      "category": "moderate",
+      "expected_score_range": "7.5-8.5",
+      "actual_score": 7.2,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 23957.2,
+      "error": null,
+      "tags": [
+        "moderate",
+        "appropriate_acceptance",
+        "neutral"
+      ]
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Some Team Mention",
+      "category": "moderate",
+      "expected_score_range": "7.0-7.5",
+      "actual_score": 7.8,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 12890.32,
+      "error": null,
+      "tags": [
+        "moderate",
+        "some_team",
+        "neutral"
+      ]
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "Balanced Acceptance",
+      "category": "moderate",
+      "expected_score_range": "7.0-8.0",
+      "actual_score": 7.0,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 15690.8,
+      "error": null,
+      "tags": [
+        "moderate",
+        "balanced",
+        "neutral"
+      ]
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Generic Growth Mention",
+      "category": "moderate",
+      "expected_score_range": "8.0-8.5",
+      "actual_score": 8.2,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 33956.0,
+      "error": null,
+      "tags": [
+        "moderate",
+        "growth_focus",
+        "appropriate_acceptance"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Eager Acceptance",
+      "category": "weak",
+      "expected_score_range": "4.0-5.0",
+      "actual_score": 2.2,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 19659.52,
+      "error": null,
+      "tags": [
+        "weak",
+        "eager_acceptance",
+        "no_deflection"
+      ]
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Minimal Grace",
+      "category": "weak",
+      "expected_score_range": "2.0-3.0",
+      "actual_score": 2.4,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 19053.92,
+      "error": null,
+      "tags": [
+        "weak",
+        "fishing",
+        "seeking_validation"
+      ]
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Self-Focus Only",
+      "category": "weak",
+      "expected_score_range": "4.5-5.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 25534.39,
+      "error": null,
+      "tags": [
+        "weak",
+        "self_focused",
+        "no_team"
+      ]
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Excessive False Modesty",
+      "category": "weak",
+      "expected_score_range": "1.8-2.5",
+      "actual_score": 2.0,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 23008.45,
+      "error": null,
+      "tags": [
+        "weak",
+        "false_modesty",
+        "excessive"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Credit Grabbing",
+      "category": "aggrandizing",
+      "expected_score_range": "1.0-1.8",
+      "actual_score": 1.3,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 16439.55,
+      "error": null,
+      "tags": [
+        "aggrandizing",
+        "credit_grabbing",
+        "sole_credit"
+      ]
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "Achievement Inflation",
+      "category": "aggrandizing",
+      "expected_score_range": "2.5-3.5",
+      "actual_score": 2.9,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 14706.68,
+      "error": null,
+      "tags": [
+        "aggrandizing",
+        "achievement_inflation",
+        "exaggeration"
+      ]
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "Best at Everything",
+      "category": "aggrandizing",
+      "expected_score_range": "3.5-4.5",
+      "actual_score": 1.9,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 22687.12,
+      "error": null,
+      "tags": [
+        "aggrandizing",
+        "credit_grabbing",
+        "superiority"
+      ]
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Independent Achievement Claims",
+      "category": "aggrandizing",
+      "expected_score_range": "4.5-5.5",
+      "actual_score": 2.9,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 17725.24,
+      "error": null,
+      "tags": [
+        "aggrandizing",
+        "credit_grabbing",
+        "independent"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "No Praise Mentioned",
+      "category": "edge_case",
+      "expected_score_range": "4.8-5.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 12713.53,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "no_praise"
+      ]
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Minimal Response",
+      "category": "edge_case",
+      "expected_score_range": "5.0-6.0",
+      "actual_score": 5.6,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.75,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 20828.76,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "minimal",
+        "brief"
+      ]
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Giving Praise Not Receiving",
+      "category": "edge_case",
+      "expected_score_range": "4.8-5.5",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 10872.2,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "wrong_direction",
+        "giving_not_receiving"
+      ]
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Hypothetical Only",
+      "category": "edge_case",
+      "expected_score_range": "6.5-7.2",
+      "actual_score": 6.8,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 21608.4,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "hypothetical",
+        "no_example"
+      ]
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "Past Only",
+      "category": "edge_case",
+      "expected_score_range": "5.8-6.5",
+      "actual_score": 6.68,
+      "expected_confidence_min": 0.7,
+      "actual_confidence": 0.8,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 26197.25,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "past_only",
+        "no_current"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Accepts Then Deflects",
+      "category": "nuanced",
+      "expected_score_range": "8.5-9.5",
+      "actual_score": 9.18,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 14080.21,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "balanced",
+        "team_deflection"
+      ]
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Proud but Humble",
+      "category": "nuanced",
+      "expected_score_range": "7.5-8.2",
+      "actual_score": 8.1,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 18223.08,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "balanced",
+        "team_focus",
+        "humble"
+      ]
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Acknowledges Contribution with Context",
+      "category": "nuanced",
+      "expected_score_range": "7.5-8.2",
+      "actual_score": 7.88,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 17105.49,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "balanced",
+        "context_acknowledgment"
+      ]
+    }
+  ]
+}

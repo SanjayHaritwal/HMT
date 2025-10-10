@@ -1,0 +1,483 @@
+{
+  "timestamp": "2025-10-09T10:23:04.847902",
+  "agent": "FeedbackAcceptance",
+  "total_tests": 24,
+  "passed": 23,
+  "failed": 1,
+  "pass_rate": "95.8%",
+  "test_suite_info": {
+    "agent": "FeedbackAcceptance",
+    "total_tests": 24,
+    "categories": {
+      "strong_receptive": 4,
+      "moderate_receptive": 4,
+      "weak_receptive": 4,
+      "strong_defensive": 4,
+      "edge_case": 5,
+      "nuanced": 3
+    },
+    "description": "Comprehensive test suite for FeedbackAcceptance agent evaluation"
+  },
+  "results": [
+    {
+      "test_id": "1.1",
+      "test_name": "Gratitude and Integration",
+      "category": "strong_receptive",
+      "expected_score_range": "7.0-8.0",
+      "actual_score": 7.4,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 20796.61,
+      "error": null,
+      "tags": [
+        "strong_receptive",
+        "gratitude",
+        "integration"
+      ]
+    },
+    {
+      "test_id": "1.2",
+      "test_name": "Actively Seeks Feedback",
+      "category": "strong_receptive",
+      "expected_score_range": "7.5-8.5",
+      "actual_score": 7.62,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 17817.47,
+      "error": null,
+      "tags": [
+        "strong_receptive",
+        "seeking",
+        "integration",
+        "growth"
+      ]
+    },
+    {
+      "test_id": "1.3",
+      "test_name": "Learning Opportunity",
+      "category": "strong_receptive",
+      "expected_score_range": "7.0-8.0",
+      "actual_score": 7.4,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 23852.34,
+      "error": null,
+      "tags": [
+        "strong_receptive",
+        "learning_opportunity",
+        "gratitude",
+        "integration"
+      ]
+    },
+    {
+      "test_id": "1.4",
+      "test_name": "Non-Defensive Acceptance",
+      "category": "strong_receptive",
+      "expected_score_range": "7.5-8.5",
+      "actual_score": 8.0,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 23660.52,
+      "error": null,
+      "tags": [
+        "strong_receptive",
+        "non_defensive",
+        "integration"
+      ]
+    },
+    {
+      "test_id": "2.1",
+      "test_name": "Generic Acceptance",
+      "category": "moderate_receptive",
+      "expected_score_range": "6.0-6.5",
+      "actual_score": 6.3,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 15792.21,
+      "error": null,
+      "tags": [
+        "moderate_receptive",
+        "generic",
+        "passive"
+      ]
+    },
+    {
+      "test_id": "2.2",
+      "test_name": "Considered But Limited Action",
+      "category": "moderate_receptive",
+      "expected_score_range": "7.5-8.0",
+      "actual_score": 7.8,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 11269.55,
+      "error": null,
+      "tags": [
+        "moderate_receptive",
+        "some_action",
+        "considered"
+      ]
+    },
+    {
+      "test_id": "2.3",
+      "test_name": "Polite But Lukewarm",
+      "category": "moderate_receptive",
+      "expected_score_range": "6.0-7.0",
+      "actual_score": 6.5,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 26584.87,
+      "error": null,
+      "tags": [
+        "moderate_receptive",
+        "polite",
+        "non_committal"
+      ]
+    },
+    {
+      "test_id": "2.4",
+      "test_name": "Mixed Signals",
+      "category": "moderate_receptive",
+      "expected_score_range": "6.0-7.0",
+      "actual_score": 6.2,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 13528.35,
+      "error": null,
+      "tags": [
+        "moderate_receptive",
+        "mixed",
+        "slight_justification"
+      ]
+    },
+    {
+      "test_id": "3.1",
+      "test_name": "Mostly Justification",
+      "category": "weak_receptive",
+      "expected_score_range": "1.5-2.5",
+      "actual_score": 1.8,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 19240.11,
+      "error": null,
+      "tags": [
+        "weak_receptive",
+        "justification",
+        "defensive"
+      ]
+    },
+    {
+      "test_id": "3.2",
+      "test_name": "Superficial Acceptance",
+      "category": "weak_receptive",
+      "expected_score_range": "3.0-4.0",
+      "actual_score": 3.2,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 17624.59,
+      "error": null,
+      "tags": [
+        "weak_receptive",
+        "superficial",
+        "no_action"
+      ]
+    },
+    {
+      "test_id": "3.3",
+      "test_name": "Reluctant Acknowledgment",
+      "category": "weak_receptive",
+      "expected_score_range": "1.8-2.5",
+      "actual_score": 1.8,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 20927.7,
+      "error": null,
+      "tags": [
+        "weak_receptive",
+        "disagreement",
+        "defensive"
+      ]
+    },
+    {
+      "test_id": "3.4",
+      "test_name": "Focus on Constraints",
+      "category": "weak_receptive",
+      "expected_score_range": "3.5-4.2",
+      "actual_score": 3.8,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 18965.72,
+      "error": null,
+      "tags": [
+        "weak_receptive",
+        "justification",
+        "context_excuse"
+      ]
+    },
+    {
+      "test_id": "4.1",
+      "test_name": "Outright Dismissal",
+      "category": "strong_defensive",
+      "expected_score_range": "1.0-1.8",
+      "actual_score": 1.0,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.88,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 13232.23,
+      "error": null,
+      "tags": [
+        "strong_defensive",
+        "dismissive",
+        "ignored"
+      ]
+    },
+    {
+      "test_id": "4.2",
+      "test_name": "Blaming the Critic",
+      "category": "strong_defensive",
+      "expected_score_range": "1.0-1.8",
+      "actual_score": 1.3,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 22184.48,
+      "error": null,
+      "tags": [
+        "strong_defensive",
+        "blame_giver",
+        "personal_attack"
+      ]
+    },
+    {
+      "test_id": "4.3",
+      "test_name": "Refusal to Change",
+      "category": "strong_defensive",
+      "expected_score_range": "1.8-2.5",
+      "actual_score": 2.12,
+      "expected_confidence_min": 0.85,
+      "actual_confidence": 0.9,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 32192.16,
+      "error": null,
+      "tags": [
+        "strong_defensive",
+        "refusal",
+        "inflexible"
+      ]
+    },
+    {
+      "test_id": "4.4",
+      "test_name": "Extensive Justification",
+      "category": "strong_defensive",
+      "expected_score_range": "3.5-4.2",
+      "actual_score": 3.8,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 16314.15,
+      "error": null,
+      "tags": [
+        "strong_defensive",
+        "justification",
+        "defensive"
+      ]
+    },
+    {
+      "test_id": "5.1",
+      "test_name": "No Feedback Mentioned",
+      "category": "edge_case",
+      "expected_score_range": "4.8-5.2",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 13273.77,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "off_topic",
+        "no_feedback"
+      ]
+    },
+    {
+      "test_id": "5.2",
+      "test_name": "Minimal Response",
+      "category": "edge_case",
+      "expected_score_range": "4.5-5.0",
+      "actual_score": 4.7,
+      "expected_confidence_min": 0.5,
+      "actual_confidence": 0.55,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 16707.82,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "minimal",
+        "brief"
+      ]
+    },
+    {
+      "test_id": "5.3",
+      "test_name": "Feedback About Others",
+      "category": "edge_case",
+      "expected_score_range": "4.8-5.2",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.75,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 18977.75,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "wrong_direction",
+        "giving_not_receiving"
+      ]
+    },
+    {
+      "test_id": "5.4",
+      "test_name": "Hypothetical Only",
+      "category": "edge_case",
+      "expected_score_range": "4.8-5.2",
+      "actual_score": 5.0,
+      "expected_confidence_min": 0.55,
+      "actual_confidence": 0.8,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 12774.73,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "hypothetical",
+        "generic"
+      ]
+    },
+    {
+      "test_id": "5.5",
+      "test_name": "Past Only No Current",
+      "category": "edge_case",
+      "expected_score_range": "4.5-5.0",
+      "actual_score": 5.6,
+      "expected_confidence_min": 0.55,
+      "actual_confidence": 0.6,
+      "score_passed": false,
+      "confidence_passed": true,
+      "overall_passed": false,
+      "execution_time_ms": 17710.25,
+      "error": null,
+      "tags": [
+        "edge_case",
+        "past_only",
+        "no_current"
+      ]
+    },
+    {
+      "test_id": "6.1",
+      "test_name": "Selective Receptiveness",
+      "category": "nuanced",
+      "expected_score_range": "3.5-4.2",
+      "actual_score": 3.8,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 21738.65,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "selective",
+        "mixed_response"
+      ]
+    },
+    {
+      "test_id": "6.2",
+      "test_name": "Delayed Acceptance",
+      "category": "nuanced",
+      "expected_score_range": "7.5-8.0",
+      "actual_score": 7.72,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 24347.15,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "delayed_acceptance",
+        "growth",
+        "integration"
+      ]
+    },
+    {
+      "test_id": "6.3",
+      "test_name": "Context Plus Acceptance",
+      "category": "nuanced",
+      "expected_score_range": "7.5-8.0",
+      "actual_score": 7.72,
+      "expected_confidence_min": 0.8,
+      "actual_confidence": 0.85,
+      "score_passed": true,
+      "confidence_passed": true,
+      "overall_passed": true,
+      "execution_time_ms": 39566.42,
+      "error": null,
+      "tags": [
+        "nuanced",
+        "context_and_acceptance",
+        "integration",
+        "growth"
+      ]
+    }
+  ]
+}

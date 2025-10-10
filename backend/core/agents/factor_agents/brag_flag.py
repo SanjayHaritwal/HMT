@@ -248,44 +248,53 @@ class BragFlagAgent(LLMAgent):
         question_text: str
     ) -> FactorScore:
         """
-        Apply rule-based bragging detection with INVERTED scoring.
+        Apply rule-based bragging detection with DETECTION scoring.
 
         Args:
             transcript_text: Full transcript text
             question_text: Question text (unused, for consistency)
 
         Returns:
-            FactorScore with rule-based analysis (INVERTED - high bragging = low score)
+            FactorScore with rule-based analysis (DETECTION - high bragging = high score)
         """
         # Detect bragging patterns
         evidence_spans, metadata = self._detect_bragging_level(transcript_text)
 
-        # INVERTED SCORING: Start high (humble), reduce for bragging
-        score = 10.0  # Start assuming no bragging (high humility)
+        # DETECTION-BASED SCORING: Start at neutral, increase for bragging detection
+        score = 5.0  # Start at neutral baseline
 
-        # Deduct based on bragging intensity (inverted)
+        # Calculate total bragging signals (increases score)
+        total_brag_signals = (
+            metadata.get('superiority_claims_count', 0) * 2.0 +           # Most severe
+            metadata.get('self_aggrandizement_count', 0) * 1.8 +
+            metadata.get('superlatives_excessive_count', 0) * 1.5 +
+            metadata.get('humble_brags_count', 0) * 1.2 +
+            metadata.get('achievement_showcasing_count', 0) * 1.0
+        )
+
+        # Calculate total modesty signals (decreases score)
+        total_modest_signals = (
+            metadata.get('appropriate_confidence_count', 0) * 1.5 +
+            metadata.get('balanced_self_assessment_count', 0) * 1.2 +
+            metadata.get('contextual_achievement_count', 0) * 1.0 +
+            metadata.get('team_credit_count', 0) * 0.8
+        )
+
+        # Apply bragging detection (increases score from baseline)
         bragging_intensity = metadata.get('bragging_intensity', 0)
-        score -= bragging_intensity  # Direct deduction from intensity
+        if bragging_intensity > 6 or total_brag_signals > 4:
+            score = 8.5 + min((bragging_intensity * 0.15) + (total_brag_signals * 0.2), 1.5)
+        elif bragging_intensity > 3 or total_brag_signals > 2:
+            score = 6.5 + (bragging_intensity * 0.25) + (total_brag_signals * 0.3)
+        elif bragging_intensity > 0 or total_brag_signals > 0:
+            score = 5.0 + (bragging_intensity * 0.3) + (total_brag_signals * 0.4)
 
-        # Additional penalty for specific severe patterns
-        if metadata.get('superiority_claims_count', 0) > 0:
-            score -= 1.0  # Extra penalty for superiority claims
-
-        if metadata.get('self_aggrandizement_count', 0) > 0:
-            score -= 0.5  # Extra penalty for self-aggrandizement
-
-        # Modest behavior increases score (reduces bragging penalty)
-        if metadata.get('appropriate_confidence_count', 0) > 0:
-            score += min(metadata['appropriate_confidence_count'] * 0.5, 1.5)
-
-        if metadata.get('balanced_self_assessment_count', 0) > 0:
-            score += min(metadata['balanced_self_assessment_count'] * 0.5, 1.0)
-
-        if metadata.get('contextual_achievement_count', 0) > 0:
-            score += min(metadata['contextual_achievement_count'] * 0.5, 1.0)
+        # Apply modesty adjustment (decreases score from baseline)
+        if total_modest_signals > 0 and bragging_intensity == 0 and total_brag_signals == 0:
+            score = max(1.0, 5.0 - min(total_modest_signals * 0.8, 3.5))
 
         # Ensure score is in valid range
-        score = max(0.0, min(10.0, score))
+        score = max(1.0, min(10.0, score))
 
         # Build justification
         justification_parts = []
@@ -317,8 +326,19 @@ class BragFlagAgent(LLMAgent):
                 f"Modest statements: {metadata['total_modest_instances']}"
             )
 
+        # Calculate confidence based on evidence strength
+        total_evidence = metadata.get('total_brag_instances', 0) + metadata.get('total_modest_instances', 0)
+        if total_evidence >= 3:
+            confidence = 0.85
+        elif total_evidence >= 2:
+            confidence = 0.75
+        elif total_evidence >= 1:
+            confidence = 0.65
+        else:
+            confidence = 0.55
+
         logger.debug(
-            f"Rule-based BragFlag score: {score:.2f} (INVERTED) "
+            f"Rule-based BragFlag score: {score:.2f} (DETECTION) "
             f"(bragging: {metadata['total_brag_instances']}, "
             f"intensity: {metadata.get('bragging_intensity', 0):.1f})"
         )
@@ -326,7 +346,7 @@ class BragFlagAgent(LLMAgent):
         return FactorScore(
             factor_name=FactorName.BRAG_FLAG,
             score=round(score, 2),
-            confidence=0.7,  # Rule-based confidence
+            confidence=round(confidence, 2),
             justification="; ".join(justification_parts),
             evidence_spans=evidence_spans[:10],
             agent_id=self.agent_id,
@@ -335,14 +355,14 @@ class BragFlagAgent(LLMAgent):
 
     async def analyze(self, request_or_question, transcript: Optional[str] = None) -> AgentResponse:
         """
-        Analyze transcript using hybrid LLM + rule-based approach with INVERTED scoring.
+        Analyze transcript using hybrid LLM + rule-based approach with DETECTION scoring.
 
         Args:
             request_or_question: Either an AnalysisRequest object or a question string
             transcript: Optional transcript string (required if first arg is a question string)
 
         Returns:
-            AgentResponse with hybrid analysis results (INVERTED scores)
+            AgentResponse with hybrid analysis results (DETECTION scores - high bragging = high score)
         """
         # Handle both input formats for backward compatibility
         if isinstance(request_or_question, AnalysisRequest):
