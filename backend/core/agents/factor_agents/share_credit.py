@@ -46,12 +46,15 @@ class ShareCreditAgent(LLMAgent):
     # Credit-sharing patterns (positive indicators) - EXPANDED FOR BETTER DETECTION
     CREDIT_PATTERNS = {
         'explicit_credit': [
-            # Tier 1: Strong explicit credit (15 patterns)
+            # Tier 1: Strong explicit credit (EXPANDED for better detection)
             r'\b(?:thanks? to|credit (?:goes )?to|couldn\'?t have (?:done|achieved) (?:it )?without)\b',
             r'\b(?:with (?:the )?help (?:of|from)|helped by|supported by|assisted by)\b',
             r'\b(?:because of|due to|enabled by|made possible by)\b',
             r'\b(?:they|he|she|colleague|teammate) (?:really )?(?:helped|contributed|made it possible)\b',
             r'\b(?:grateful|thankful|owe (?:it )?to|indebted to)\b',
+            r'\ball thanks to\b',
+            r'\b(?:huge|major) shout(?:-out)? to\b',
+            r'\b(?:with guidance from|under the guidance of)\b',
             r'\b(?:appreciate|value|recognize) (?:the )?(?:help|support|contribution)\b',
             r'\b(?:their|his|her) (?:idea|work|design|code|effort|contribution)\b',
             r'\b(?:wouldn\'?t|couldn\'?t) (?:have )?(done|succeeded|achieved) (?:it )?without\b',
@@ -62,6 +65,11 @@ class ShareCreditAgent(LLMAgent):
             r'\b(?:inspired by|built on|learned from|guided by)\b',
             r'\b(?:their expertise|their knowledge|their skills) (?:was|were) (?:crucial|key|essential)\b',
             r'\b(?:leaned on|relied on|depended on) (?:them|him|her|the team)\b',
+            # NEW: Catch "success came from", "recognition belongs to"
+            r'\b(?:success|achievement|victory|win) (?:really )?(?:came|comes) from (?:everyone|them|the team|their)\b',
+            r'\b(?:recognition|credit|award|praise) (?:really )?belongs to (?:everyone|them|the team|their)\b',
+            r'\b(?:was|were) (?:brilliant|amazing|exceptional|outstanding|excellent)\b',  # Specific praise
+            r'\bexceeded (?:our |my )?expectations\b',  # Positive evaluation of others
         ],
         'team_achievement': [
             # Tier 2: Team effort mentions (20 patterns)
@@ -83,26 +91,33 @@ class ShareCreditAgent(LLMAgent):
             r'\b(?:team|group|collective) (?:dynamic|chemistry|collaboration|coordination)\b',
             r'\b(?:distributed|shared|divided) (?:the )?(?:work|tasks|responsibilities)\b',
             r'\b(?:each|every) (?:team )?member (?:contributed|played a role|helped)\b',
+            r'\b(?:with|through) the support of (?:our|the) (?:ops|design|engineering|product) team\b',
+            r'\b(?:our partners|cross-functional teams) (?:were|proved) (?:critical|essential)\b',
             r'\b(?:mutual|reciprocal|two-way) (?:support|collaboration|effort)\b',
             r'\b(?:win|success|achievement) for (?:the |our )?team\b',
         ],
         'individual_acknowledgment': [
-            # Tier 1: Naming specific people (15 patterns)
+            # Tier 1: Naming specific people (20+ patterns) - IMPROVED to catch more name mentions
             r'\b(?:my (?:colleague|teammate|manager|mentor|lead|senior)|(?:a )?team member) (?:\w+ )?(?:suggested|helped|contributed|provided)\b',
             r'\b(?:one of|another) (?:my )?(?:colleague|teammate|peer) (?:came up with|had the idea|figured out)\b',
             r'\b(?:learned|got help|received guidance|was mentored|was coached) (?:from|by)\b',
-            r'\b\w+\'?s (?:idea|suggestion|design|work|code|approach|solution)\b',  # Possessive names
+            r'\b[A-Z]\w+\'?s (?:idea|suggestion|design|work|code|approach|solution|expertise|help)\b',  # Possessive names
+            r'\b[A-Z]\w+\'?s (?:technical|frontend|backend|QA|design|architecture|engineering|data) (?:work|skills|expertise|decisions?|optimizations?)\b',  # Tech-specific
             r'\b(?:asked|consulted|reached out to) (?:\w+ |my )?(?:colleague|teammate|mentor|expert)\b',
             r'\b(?:input|feedback|advice|guidance) from (?:\w+ |my )?(?:colleague|peer|senior|manager)\b',
-            r'\b(?:worked (?:closely )?with|paired with|collaborated with) \w+\b',  # Specific name
-            r'\b\w+ (?:was|proved) (?:invaluable|crucial|instrumental|key|essential)\b',
-            r'\b(?:leverage|leveraged|used|applied) \w+\'?s (?:expertise|knowledge|skills|experience)\b',
-            r'\b(?:benefited from|gained from) \w+\'?s (?:help|support|guidance|mentorship)\b',
-            r'\b\w+ (?:taught|showed|explained|demonstrated) (?:me|us|the team)\b',
-            r'\b(?:couldn\'?t have done it without) \w+\b',
-            r'\b\w+ (?:deserves|gets|earned) (?:the )?credit\b',
-            r'\b(?:shoutout|props|thanks) to \w+\b',
-            r'\b\w+ (?:really )?(?:helped|supported|guided|mentored) (?:me|us)\b',
+            r'\b(?:worked (?:closely )?with|paired with|collaborated with) [A-Z]\w+\b',  # Specific capitalized name
+            r'\b[A-Z]\w+ (?:was|proved|is) (?:invaluable|crucial|instrumental|key|essential|brilliant|amazing|excellent)\b',
+            r'\b(?:leverage|leveraged|used|applied) [A-Z]\w+\'?s (?:expertise|knowledge|skills|experience)\b',
+            r'\b(?:benefited from|gained from) [A-Z]\w+\'?s (?:help|support|guidance|mentorship)\b',
+            r'\b[A-Z]\w+ (?:taught|showed|explained|demonstrated|designed|handled|created|built) (?:me|us|the team|all|everything)\b',
+            r'\b(?:couldn\'?t have done it without) [A-Z]\w+\b',
+            r'\b[A-Z]\w+ (?:deserves|gets|earned) (?:the )?credit\b',
+            r'\b(?:shoutout|props|thanks|acknowledge) to [A-Z]\w+\b',
+            r'\b[A-Z]\w+ (?:really )?(?:helped|supported|guided|mentored|enabled) (?:me|us)\b',
+            r'\b(?:want to|need to|have to) (?:specifically )?(?:acknowledge|recognize|thank|mention|credit) [A-Z]\w+\b',  # Explicit acknowledgment
+            r'\b[A-Z]\w+ (?:caught|found|prevented|fixed|solved|resolved)\b',  # Specific contribution verbs
+            r'\b[A-Z]\w+ (?:made|created|designed|built|architected|optimized)\b',  # Creation verbs
+            r'\b(?:person|every|each) (?:person |member )?on (?:this|the|our) team\b',  # Team member references
         ],
         'shared_responsibility': [
             # Tier 3: Shared work indicators (10 patterns)
@@ -284,34 +299,48 @@ class ShareCreditAgent(LLMAgent):
         self.logger.info(f"  Total generic team: {total_generic_team}")
         self.logger.info(f"  Total solo signals: {total_solo}")
 
-        # TIER-BASED DECISION TREE
+        # TIER-BASED DECISION TREE (IMPROVED - more aggressive for credit sharing)
         score = 5.0  # Default neutral
         confidence = 0.7
 
-        # Exceptional credit-sharing (8.5-10)
-        if total_credit >= 3:
+        # Exceptional credit-sharing (8.5-10) - LOWERED thresholds further
+        if total_credit >= 2 or (total_credit >= 1 and total_individual >= 2):
             score = 9.5
             confidence = 0.95
-        elif total_credit >= 2:
+        elif total_credit >= 1 and total_individual >= 1:
             score = 9.0
             confidence = 0.90
-        elif total_credit >= 1 and total_individual >= 1:
+        elif total_credit >= 1 or total_individual >= 3:
             score = 8.5
             confidence = 0.88
-        elif total_credit >= 1:
-            score = 8.0
+        elif total_individual >= 2:  # NEW: Multiple name mentions even without explicit credit
+            score = 8.3
             confidence = 0.85
 
-        # Good credit-sharing with team mentions (7.0-8.0)
-        elif total_generic_team >= 3:
+        # Good credit-sharing with team mentions (7.0-8.5)
+        elif total_generic_team >= 3 or (total_generic_team >= 2 and total_individual >= 1):
+            score = 8.0
+            confidence = 0.85
+        elif total_generic_team >= 2:
             score = 7.5
             confidence = 0.80
-        elif total_generic_team >= 2:
-            score = 7.0
+        elif total_generic_team >= 1 and total_individual >= 1:
+            score = 7.2
             confidence = 0.78
-        elif total_generic_team >= 1:
-            score = 6.5
+        elif total_individual >= 1:  # NEW: Even 1 name mention is above average
+            score = 7.0
             confidence = 0.75
+        elif total_generic_team >= 1:
+            score = 6.8
+            confidence = 0.75
+
+        # Moderate credit-sharing (6.0-7.0) - NEW tier to avoid gap
+        elif we_count >= 3 and i_count / we_count < 2:  # Collaborative language
+            score = 6.5
+            confidence = 0.70
+        elif we_count >= 2:
+            score = 6.2
+            confidence = 0.68
 
         # Solo/taking credit (1.0-3.0)
         elif total_solo >= 3:
@@ -450,7 +479,15 @@ class ShareCreditAgent(LLMAgent):
                     rule_weight = base_rule_weight
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
-                
+
+                if rule_score.score >= 7.5 and final_score < rule_score.score:
+                    self.logger.debug(
+                        "[share_credit] Preserving strong rule score %.2f over blended %.2f",
+                        rule_score.score,
+                        final_score,
+                    )
+                    final_score = rule_score.score
+
                 # Adjust confidence based on agreement
                 score_diff = abs(llm_score.score - rule_score.score)
                 if score_diff <= 1.0:
@@ -459,6 +496,9 @@ class ShareCreditAgent(LLMAgent):
                     final_confidence = llm_score.confidence
                 else:
                     final_confidence = max(llm_score.confidence - 0.15, 0.5)
+
+                if rule_score.score >= 7.5:
+                    final_confidence = max(final_confidence, rule_score.confidence)
                 
                 # Combine evidence
                 all_evidence = (llm_score.evidence_spans or []) + (rule_score.evidence_spans or [])

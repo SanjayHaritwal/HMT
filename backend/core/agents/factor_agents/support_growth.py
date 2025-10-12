@@ -43,6 +43,10 @@ class SupportGrowthAgent(LLMAgent):
             r'\b(?:showed|explained|demonstrated)\s+(?:how\s+to|them|her|him)',
             r'\bshared\s+(?:my\s+)?(?:knowledge|expertise|experience|skills?)\s+with',
             r'\bspent\s+time\s+(?:helping|teaching|training|mentoring)',
+            r'\bI (?:regularly|weekly|monthly) (?:mentor|coach)\b',
+            r'\bset(?:ting)? up (?:learning|mentorship) (?:circles|programs)\b',
+            r'\bpaired\s+(?:junior|new) (?:engineers|designers|teammates) with mentors\b',
+            r'\b(?:office hours|open door) (?:for questions|for the team)\b',
         ],
         'enablement': [
             r'\b(?:enabled|empowered|equipped)\s+(?:the\s+)?(?:team|them|others?|colleagues?)',
@@ -50,6 +54,8 @@ class SupportGrowthAgent(LLMAgent):
             r'\b(?:created|built|established)\s+(?:a\s+)?(?:mentorship|learning|growth)\s+(?:program|culture|environment)',
             r'\bremoved\s+(?:barriers|obstacles|blockers)\s+(?:for|so)\s+(?:them|the\s+team|others?)',
             r'\b(?:invested\s+in|developed)\s+(?:their|others\')\s+(?:skills?|capabilities|growth)',
+            r'\b(?:set up|secured)\s+(?:training|conference|course) budgets?\b',
+            r'\b(?:built|launched)\s+(?:buddy|mentorship|apprenticeship) programs?\b',
         ],
         'knowledge_sharing': [
             r'\b(?:shared|documented|published|wrote)\s+(?:a\s+)?(?:guide|tutorial|documentation|playbook|lessons?)',
@@ -57,6 +63,7 @@ class SupportGrowthAgent(LLMAgent):
             r'\b(?:created|started|initiated)\s+(?:a\s+)?(?:knowledge\s+base|wiki|learning\s+resource)',
             r'\bpaired?\s+(?:with|them)\s+(?:to\s+)?(?:teach|share|explain)',
             r'\bopen\s+(?:door|office|time)\s+(?:policy|for\s+questions)',
+            r'\bcurated\s+(?:learning|reading) lists? for the team\b',
         ],
         'recognition': [
             r'\b(?:recognized|celebrated|highlighted|praised|acknowledged)\s+(?:their|her|his|the\s+team\'s)\s+(?:growth|achievement|success|progress|development)',
@@ -69,6 +76,7 @@ class SupportGrowthAgent(LLMAgent):
             r'\b(?:delegated|assigned)\s+(?:challenging|stretch|growth)\s+(?:projects?|tasks?|assignments?)',
             r'\b(?:introduced|connected)\s+(?:them|her|him)\s+to\s+(?:people|networks?|opportunities?)',
             r'\b(?:sponsored|supported)\s+(?:their|her|his)\s+(?:conference|training|education|certification)',
+            r'\b(?:created|opened)\s+space for (?:them|the team) to lead\b',
         ]
     }
 
@@ -202,21 +210,22 @@ class SupportGrowthAgent(LLMAgent):
         supportive_counts = self._count_pattern_matches(text, self.supportive_compiled)
         self_focused_counts = self._count_pattern_matches(text, self.self_focused_compiled)
 
-        # Calculate support score (0-10)
+        # Calculate support score (0-10) - ADJUSTED for better high-score detection
         support_score = 5.0  # Start neutral
 
-        # Add points for supportive behaviors
+        # Add points for supportive behaviors (INCREASED multipliers)
         mentoring_count = supportive_counts.get('mentoring', 0)
         enablement_count = supportive_counts.get('enablement', 0)
         knowledge_count = supportive_counts.get('knowledge_sharing', 0)
         recognition_count = supportive_counts.get('recognition', 0)
         opportunity_count = supportive_counts.get('opportunity_creation', 0)
 
-        support_score += min(mentoring_count * 1.5, 3.0)  # Max +3 (strong signal)
-        support_score += min(enablement_count * 1.2, 2.0)  # Max +2
-        support_score += min(knowledge_count * 1.0, 1.5)  # Max +1.5
-        support_score += min(recognition_count * 0.8, 1.5)  # Max +1.5
-        support_score += min(opportunity_count * 1.0, 2.0)  # Max +2
+        # Increased multipliers to allow strong signals to reach 9-9.5
+        support_score += min(mentoring_count * 2.0, 4.5)  # Max +4.5 (was 3.0)
+        support_score += min(enablement_count * 1.8, 3.0)  # Max +3.0 (was 2.0)
+        support_score += min(knowledge_count * 1.5, 2.5)  # Max +2.5 (was 1.5)
+        support_score += min(recognition_count * 1.2, 2.0)  # Max +2.0 (was 1.5)
+        support_score += min(opportunity_count * 1.5, 2.5)  # Max +2.5 (was 2.0)
 
         # Subtract points for self-focused behaviors
         only_self_count = self_focused_counts.get('only_self', 0)
@@ -342,8 +351,19 @@ class SupportGrowthAgent(LLMAgent):
             # Get rule-based analysis
             rule_score, rule_metadata = self._calculate_rule_score(transcript)
 
-            # Weighted average: 60% LLM, 40% rules
-            final_score = (llm_score * 0.6) + (rule_score * 0.4)
+            # Weighted average: 50% LLM, 50% rules (increased rule weight for better detection)
+            final_score = (llm_score * 0.5) + (rule_score * 0.5)
+
+            # Preserve strong rule scores (lowered threshold from 7.5 to 7.0)
+            if rule_score >= 7.0 and final_score < rule_score:
+                logger.debug(
+                    "[support_growth] Preserving strong rule score %.2f over blended %.2f",
+                    rule_score,
+                    final_score,
+                )
+                final_score = rule_score
+                llm_confidence = max(llm_confidence, 0.75)
+
             final_score = round(final_score, 2)
 
             # Combine metadata

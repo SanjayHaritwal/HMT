@@ -717,12 +717,29 @@ class MindChangeAgent(LLMAgent):
             (evolution_score.score * evolution_weight)
         )
 
+        strong_rule_signal = rule_score.score >= 7.5
+        strong_evo_signal = evolution_score.score >= 7.5
+        if (strong_rule_signal or strong_evo_signal) and merged_score < max(rule_score.score, evolution_score.score):
+            dominant = max(rule_score.score, evolution_score.score)
+            self.logger.debug(
+                "MindChange strong signal %.2f preserved over blended score %.2f",
+                dominant,
+                merged_score,
+            )
+            merged_score = dominant
+
         # Weighted average for confidence
         merged_confidence = (
             (llm_score.confidence * llm_weight) +
             (rule_score.confidence * rule_weight) +
             (evolution_score.confidence * evolution_weight)
         )
+        if strong_rule_signal or strong_evo_signal:
+            merged_confidence = max(
+                merged_confidence,
+                rule_score.confidence if strong_rule_signal else 0.0,
+                evolution_score.confidence if strong_evo_signal else 0.0,
+            )
 
         # Merge justifications - ensure total length < 500
         llm_part = llm_score.justification[:150] if llm_score else "No LLM"

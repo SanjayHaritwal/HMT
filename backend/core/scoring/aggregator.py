@@ -27,21 +27,21 @@ class ScoringAggregator:
     - Detailed scoring explanations
     """
     
-    # Factor definitions with weights
+    # Factor definitions with weights - OPTIMIZED for better humility assessment
     POSITIVE_FACTORS = {
-        'admit_mistake': {'weight': 1.2, 'name': 'Admit Mistake', 'inverted': False},
-        'mind_change': {'weight': 1.0, 'name': 'Mind Change', 'inverted': False},
-        'share_credit': {'weight': 1.1, 'name': 'Share Credit', 'inverted': False},
-        'learner_mindset': {'weight': 1.0, 'name': 'Learner Mindset', 'inverted': False},
-        'feedback_acceptance': {'weight': 1.2, 'name': 'Feedback Acceptance', 'inverted': False},
-        'support_growth': {'weight': 1.0, 'name': 'Support Growth', 'inverted': False},
-        'praise_handling': {'weight': 1.1, 'name': 'Praise Handling', 'inverted': False},
+        'admit_mistake': {'weight': 1.3, 'name': 'Admit Mistake', 'inverted': False},  # Core humility signal
+        'mind_change': {'weight': 1.2, 'name': 'Mind Change', 'inverted': False},  # Intellectual humility
+        'share_credit': {'weight': 1.3, 'name': 'Share Credit', 'inverted': False},  # Core humility signal
+        'learner_mindset': {'weight': 1.2, 'name': 'Learner Mindset', 'inverted': False},  # Growth mindset
+        'feedback_acceptance': {'weight': 1.3, 'name': 'Feedback Acceptance', 'inverted': False},  # Core humility signal
+        'support_growth': {'weight': 1.1, 'name': 'Support Growth', 'inverted': False},  # Supporting others
+        'praise_handling': {'weight': 1.2, 'name': 'Praise Handling', 'inverted': False},  # Deflecting credit
     }
-    
+
     NEGATIVE_FACTORS = {
-        'brag_flag': {'weight': 1.3, 'name': 'Brag Flag', 'inverted': True},
-        'blame_shift': {'weight': 1.2, 'name': 'Blame Shift', 'inverted': True},
-        'know_it_all': {'weight': 1.1, 'name': 'Know It All', 'inverted': True},
+        'brag_flag': {'weight': 1.4, 'name': 'Brag Flag', 'inverted': True},  # Strong arrogance signal
+        'blame_shift': {'weight': 1.3, 'name': 'Blame Shift', 'inverted': True},  # Avoiding responsibility
+        'know_it_all': {'weight': 1.3, 'name': 'Know It All', 'inverted': True},  # Intellectual arrogance
     }
     
     ALL_FACTORS = {**POSITIVE_FACTORS, **NEGATIVE_FACTORS}
@@ -101,6 +101,12 @@ class ScoringAggregator:
         confidence_adjusted_score = self._apply_confidence_weighting(
             normalized_results, weighted_score
         )
+
+        enhanced_score = self._enhance_extremes(
+            normalized_results,
+            confidence_adjusted_score,
+            factor_contributions,
+        )
         
         # Aggregate evidence
         aggregated_evidence = self._aggregate_evidence(normalized_results)
@@ -110,7 +116,7 @@ class ScoringAggregator:
         
         # Generate explanation
         explanation = self._generate_explanation(
-            confidence_adjusted_score,
+            enhanced_score,
             factor_contributions,
             stats,
             normalized_results
@@ -120,7 +126,7 @@ class ScoringAggregator:
         result = {
             'question_number': question_number,
             'question_text': question_text,
-            'humility_score': round(confidence_adjusted_score, 2),
+            'humility_score': round(enhanced_score, 2),
             'raw_score': round(weighted_score, 2),
             'confidence': round(stats['average_confidence'], 3),
             'factor_scores': {
@@ -136,7 +142,7 @@ class ScoringAggregator:
             'statistics': stats,
             'explanation': explanation,
             'evidence': aggregated_evidence,
-            'interpretation': self._interpret_score(confidence_adjusted_score),
+            'interpretation': self._interpret_score(enhanced_score),
         }
         
         # Update cumulative tracking
@@ -224,7 +230,12 @@ class ScoringAggregator:
                 logger.debug(f"  {factor_name}: {raw_score:.2f} (POSITIVE, no inversion)")
 
             # Weight by both factor weight and confidence
-            effective_weight = weight * max(confidence, 0.1)  # Min 10% weight even for low confidence
+            # CRITICAL FIX: Exclude factors with very low confidence (< 0.3) to avoid neutral scores dragging down
+            if confidence < 0.3:
+                effective_weight = 0.0  # Don't include unanalyzed factors
+                logger.debug(f"    Skipping {factor_name} due to low confidence ({confidence:.2f})")
+            else:
+                effective_weight = weight * max(confidence, 0.3)  # Min 30% weight for analyzed factors
 
             contribution = humility_score * effective_weight
             total_score += contribution
@@ -270,6 +281,61 @@ class ScoringAggregator:
             # Normal/high confidence: no adjustment - preserve score spread!
             adjusted_score = base_score
             logger.debug(f"No confidence adjustment needed (confidence >= 0.4)")
+
+        return adjusted_score
+
+    def _enhance_extremes(
+        self,
+        normalized_results: Dict[str, Dict],
+        base_score: float,
+        factor_contributions: Dict[str, float],
+    ) -> float:
+        """Preserve score differentiation when multiple factors align."""
+
+        humility_scores: List[float] = []
+        for factor_name, result in normalized_results.items():
+            if factor_name in factor_contributions:
+                humility_scores.append(factor_contributions[factor_name])
+            else:
+                if self.ALL_FACTORS[factor_name]['inverted']:
+                    humility_scores.append(10.0 - result['score'])
+                else:
+                    humility_scores.append(result['score'])
+
+        # BOOST LOGIC: Preserve excellent scores when multiple factors align
+        # Collect humility scores (already calculated in factor_contributions)
+
+        # Count high scores - LOWERED threshold to 7.5 to catch more excellent cases
+        very_high_scores = [s for s in humility_scores if s >= 9.0]
+        high_scores = [s for s in humility_scores if s >= 7.5]  # Lowered from 8.0
+        medium_scores = [s for s in humility_scores if s >= 6.5]  # NEW: Medium tier for Good category
+
+        adjusted_score = base_score
+
+        # Apply boost based on number of excellent factors
+        if len(very_high_scores) >= 2:
+            # Multiple exceptional factors (9.0+) - strong boost
+            avg_high = sum(very_high_scores) / len(very_high_scores)
+            boost = 1.8 + (avg_high - 9.0) * 0.4  # 1.8 to 2.2
+            adjusted_score = min(10.0, base_score + boost)
+
+        elif len(high_scores) >= 3:
+            # 3+ good factors (7.5+) - good boost
+            avg_high = sum(high_scores) / len(high_scores)
+            boost = 1.3 + (avg_high - 7.5) * 0.3  # 1.3 to 1.9
+            adjusted_score = min(10.0, base_score + boost)
+
+        elif len(high_scores) >= 2:
+            # 2 good factors (7.5+) - moderate boost
+            avg_high = sum(high_scores) / len(high_scores)
+            boost = 1.0 + (avg_high - 7.5) * 0.2  # 1.0 to 1.5
+            adjusted_score = min(10.0, base_score + boost)
+
+        elif len(medium_scores) >= 3:
+            # 3+ medium factors (6.5+) - small boost for Good category
+            avg_medium = sum(medium_scores) / len(medium_scores)
+            boost = 0.5 + (avg_medium - 6.5) * 0.3  # 0.5 to 0.8
+            adjusted_score = min(10.0, base_score + boost)
 
         return adjusted_score
     

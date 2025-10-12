@@ -43,6 +43,10 @@ class PraiseHandlingAgent(LLMAgent):
             r'\b(?:team|they|we|everyone)\s+(?:deserves?|should\s+get)\s+(?:the\s+)?(?:credit|recognition|praise)',
             r'\bshare\s+(?:the\s+)?(?:credit|recognition)\s+with\s+(?:my\s+)?(?:team|colleagues?|everyone)',
             r'\b(?:lucky|fortunate)\s+to\s+(?:have|work\s+with)\s+(?:such\s+a\s+)?(?:great\s+)?(?:team|colleagues?)',
+            r'\b(?:redirect|deflect)(?:ed|ing)?\s+(?:the\s+)?(?:credit|recognition|praise)\s+to',
+            r'\b(?:felt|feels?)\s+(?:wrong|uncomfortable|awkward)\s+(?:accepting|taking)\s+(?:it|credit|recognition)\s+(?:alone|by myself)',
+            r'\brepresents?\s+(?:the\s+)?(?:work|effort|contribution)\s+of\s+(?:everyone|the\s+team|\d+\s+people)',
+            r'\b(?:really|truly|actually)\s+(?:the\s+)?(?:team\'s|everyone\'s)\s+(?:success|achievement|win)',
         ],
         'context_acknowledgment': [
             r'\b(?:had\s+)?(?:good|great|excellent|strong)\s+(?:support|help|guidance|mentorship)',
@@ -213,21 +217,29 @@ class PraiseHandlingAgent(LLMAgent):
         graceful_counts = self._count_pattern_matches(text, self.graceful_compiled)
         negative_counts = self._count_pattern_matches(text, self.negative_compiled)
 
-        # Calculate grace score (0-10)
+        # Calculate grace score (0-10) - IMPROVED for better differentiation
         grace_score = 5.0  # Start neutral
 
-        # Add points for graceful behaviors
+        # Add points for graceful behaviors - INCREASED multipliers
         team_deflection_count = graceful_counts.get('team_deflection', 0)
         context_count = graceful_counts.get('context_acknowledgment', 0)
         humble_count = graceful_counts.get('humble_perspective', 0)
         growth_count = graceful_counts.get('growth_focus', 0)
         appropriate_count = graceful_counts.get('appropriate_acceptance', 0)
 
-        grace_score += min(team_deflection_count * 2.0, 3.0)  # Max +3 (strong signal)
-        grace_score += min(context_count * 1.2, 2.0)  # Max +2
-        grace_score += min(humble_count * 1.5, 2.5)  # Max +2.5
-        grace_score += min(growth_count * 1.0, 1.5)  # Max +1.5
-        grace_score += min(appropriate_count * 0.5, 1.0)  # Max +1
+        # INCREASED multipliers to reach 9+ for strong signals
+        grace_score += min(team_deflection_count * 2.5, 4.5)  # Max +4.5 (was 3.0) - strongest signal
+        grace_score += min(context_count * 1.5, 2.5)  # Max +2.5 (was 2.0)
+        grace_score += min(humble_count * 2.0, 3.5)  # Max +3.5 (was 2.5)
+        grace_score += min(growth_count * 1.5, 2.5)  # Max +2.5 (was 1.5)
+        grace_score += min(appropriate_count * 1.0, 2.0)  # Max +2.0 (was 1.0)
+
+        # BONUS: Multiple strong patterns = exceptional praise handling
+        total_graceful = sum(graceful_counts.values())
+        if total_graceful >= 5:
+            grace_score += 1.5  # Bonus for 5+ graceful indicators
+        elif total_graceful >= 3:
+            grace_score += 0.8  # Bonus for 3-4 graceful indicators
 
         # Subtract points for negative behaviors
         credit_grabbing_count = negative_counts.get('credit_grabbing', 0)
@@ -259,6 +271,8 @@ class PraiseHandlingAgent(LLMAgent):
             'total_graceful': sum(graceful_counts.values()),
             'total_negative': sum(negative_counts.values()),
         }
+
+        metadata['grace_confidence'] = min(1.0, 0.6 + 0.05 * metadata['total_graceful'])
 
         # Extract praise contexts
         praise_contexts = self._extract_praise_contexts(text)
@@ -353,11 +367,43 @@ class PraiseHandlingAgent(LLMAgent):
             llm_confidence = llm_result.get('confidence', 0.5)
             llm_justification = llm_result.get('justification', '')
 
+            force_rule_override = bool(
+                llm_confidence <= 0.05 and
+                (not llm_justification or 'failed' in llm_justification.lower())
+            )
+
             # Get rule-based analysis
             rule_score, rule_metadata = self._calculate_rule_score(transcript)
 
-            # Weighted average: 60% LLM, 40% rules
-            final_score = (llm_score * 0.6) + (rule_score * 0.4)
+            if force_rule_override:
+                logger.debug("[praise_handling] LLM returned neutral/failed result – falling back to rule score")
+                llm_score = rule_score
+                llm_confidence = max(0.7, rule_metadata.get('grace_confidence', 0.7))
+                llm_justification = 'Rule-based analysis used due to unavailable LLM signal.'
+
+            # Weighted average: 50% LLM, 50% rules (increased rule weight for better pattern detection)
+            final_score = (llm_score * 0.5) + (rule_score * 0.5)
+
+            # CRITICAL: Preserve strong rule scores (lowered threshold from 7.5 to 7.0)
+            if rule_score >= 7.0 and final_score < rule_score:
+                logger.debug(
+                    "[praise_handling] Preserving strong rule score %.2f over blended %.2f",
+                    rule_score,
+                    final_score,
+                )
+                final_score = rule_score
+                llm_confidence = max(llm_confidence, 0.80)
+
+            # Also preserve strong LLM scores when rules pull them down
+            elif llm_score >= 8.5 and final_score < llm_score - 0.5:
+                logger.debug(
+                    "[praise_handling] Preserving excellent LLM score %.2f over blended %.2f (rule=%.2f)",
+                    llm_score,
+                    final_score,
+                    rule_score
+                )
+                final_score = max(final_score, llm_score - 0.3)  # Allow small pull-down
+
             final_score = round(final_score, 2)
 
             # Combine metadata

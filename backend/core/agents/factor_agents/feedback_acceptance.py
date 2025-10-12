@@ -358,6 +358,16 @@ class FeedbackAcceptanceAgent(LLMAgent):
 
             # Weighted average: 60% LLM, 40% rules
             final_score = (llm_score * 0.6) + (rule_score * 0.4)
+
+            if rule_score >= 7.5 and final_score < rule_score:
+                logger.debug(
+                    "[feedback_acceptance] Preserving strong rule score %.2f over blended %.2f",
+                    rule_score,
+                    final_score,
+                )
+                final_score = rule_score
+                llm_confidence = max(llm_confidence, 0.75)
+
             final_score = round(final_score, 2)
 
             # Combine metadata

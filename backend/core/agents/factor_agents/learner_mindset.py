@@ -286,51 +286,70 @@ class LearnerMindsetAgent(LLMAgent):
         skills_count = metadata.get('skills_count', 0)
         learning_actions = metadata.get('learning_actions_count', 0)
 
-        # AGGRESSIVE SCORING LOGIC - Return extremes when patterns match
+        # DIFFERENTIATED SCORING LOGIC - Fixed to properly detect absence
         score = 5.0
         confidence = 0.50  # Default low confidence for neutral
 
-        # EXCEPTIONAL learning mindset (9.0-10.0)
-        if learning_actions >= 2 or (total_growth >= 4 and skills_count >= 2):
-            score = 9.0
+        # FIXED MINDSET DETECTION FIRST (prevents being overridden)
+        # TERRIBLE fixed mindset (1.5-2.5) - Strong resistance
+        if total_fixed >= 3:
+            score = 1.5
             confidence = 0.90
-            justification = f"Exceptional learning: {learning_actions} actions, {total_growth} indicators, {skills_count} skills"
+            justification = f"Terrible: {total_fixed} fixed mindset indicators, {total_growth} growth signals"
 
-        # STRONG learning mindset (8.0-8.5)
-        elif learning_actions >= 1 or (total_growth >= 3 and skills_count >= 1):
-            score = 8.0
-            confidence = 0.85
-            justification = f"Strong learning: {learning_actions} actions, {total_growth} indicators"
-
-        # GOOD learning signals (7.0-7.5)
-        elif total_growth >= 2 or skills_count >= 2:
-            score = 7.0
-            confidence = 0.80
-            justification = f"Good learning signals: {total_growth} indicators"
-
-        # SOME learning mentioned (6.0-6.5)
-        elif total_growth >= 1:
-            score = 6.0
-            confidence = 0.70
-            justification = f"Moderate learning: {total_growth} indicators"
-
-        # FIXED MINDSET - penalize heavily (2.0-3.0)
+        # POOR fixed mindset (2.5-3.5) - Clear resistance
         elif total_fixed >= 2:
             score = 2.5
             confidence = 0.85
-            justification = f"Fixed mindset: {total_fixed} resistance indicators"
+            justification = f"Poor: {total_fixed} fixed mindset indicators, {total_growth} growth signals"
 
-        # SOME FIXED MINDSET (3.5-4.0)
+        # SOME FIXED MINDSET (3.5-4.5)
         elif total_fixed >= 1:
             score = 3.5
             confidence = 0.75
-            justification = f"Some fixed mindset: {total_fixed} indicators"
+            justification = f"Below average: {total_fixed} fixed mindset indicator(s)"
 
-        # TRUE NEUTRAL - no patterns detected
+        # OUTSTANDING learning mindset (9.0-10.0) - Multiple concrete actions
+        elif learning_actions >= 3 or (total_growth >= 5 and skills_count >= 2):
+            score = 9.5
+            confidence = 0.95
+            justification = f"Outstanding: {learning_actions} learning actions, {total_growth} indicators, {skills_count} skills"
+
+        # EXCEPTIONAL learning mindset (8.5-9.0) - Clear concrete examples
+        elif learning_actions >= 2 or (total_growth >= 4 and skills_count >= 2):
+            score = 9.0
+            confidence = 0.90
+            justification = f"Exceptional: {learning_actions} learning actions, {total_growth} indicators"
+
+        # STRONG learning mindset (8.0-8.5) - Good evidence
+        elif learning_actions >= 1 or (total_growth >= 3 and skills_count >= 1):
+            score = 8.3
+            confidence = 0.85
+            justification = f"Excellent: {learning_actions} learning action(s), {total_growth} indicators"
+
+        # GOOD learning signals (7.0-8.0) - Multiple indicators
+        elif total_growth >= 3 or skills_count >= 2:
+            score = 7.5
+            confidence = 0.80
+            justification = f"Good: {total_growth} learning indicators, {skills_count} skills"
+
+        # MODERATE learning signals (6.0-7.0) - Some indicators
+        elif total_growth >= 2:
+            score = 6.5
+            confidence = 0.70
+            justification = f"Above average: {total_growth} learning indicators"
+
+        # WEAK learning signals (5.0-6.0) - Minimal mention
+        elif total_growth >= 1:
+            score = 5.5
+            confidence = 0.60
+            justification = f"Average: {total_growth} learning indicator (minimal)"
+
+        # TRUE NEUTRAL - no patterns detected at all
         else:
-            score = 5.0
+            score = 4.5
             confidence = 0.50
-            justification = "No learning discussion"
+            justification = "Below average: No learning discussion or mindset indicators"
 
         # Store metadata
         metadata['total_growth_indicators'] = total_growth
@@ -423,11 +442,30 @@ class LearnerMindsetAgent(LLMAgent):
 
             # 3. Merge analyses
             if llm_score:
-                # Weighted average: 65% LLM, 35% rules (slightly more weight to LLM for nuanced learning assessment)
-                llm_weight = 0.65
-                rule_weight = 0.35
+                # Weighted average: 75% LLM, 25% rules (trust LLM more for nuanced learning assessment)
+                llm_weight = 0.75
+                rule_weight = 0.25
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
+
+                # Preserve strong rule scores when they're higher
+                if rule_score.score >= 7.5 and final_score < rule_score.score:
+                    self.logger.debug(
+                        "[learner_mindset] Preserving strong rule score %.2f over blended %.2f",
+                        rule_score.score,
+                        final_score,
+                    )
+                    final_score = rule_score.score
+
+                # CRITICAL FIX: Also preserve strong LLM scores when rules pull them down
+                elif llm_score.score >= 8.5 and final_score < llm_score.score - 0.5:
+                    self.logger.debug(
+                        "[learner_mindset] Preserving excellent LLM score %.2f over blended %.2f (rule=%.2f)",
+                        llm_score.score,
+                        final_score,
+                        rule_score.score
+                    )
+                    final_score = max(final_score, llm_score.score - 0.3)  # Allow small pull-down
 
                 # Adjust confidence based on agreement
                 score_diff = abs(llm_score.score - rule_score.score)
@@ -437,6 +475,9 @@ class LearnerMindsetAgent(LLMAgent):
                     final_confidence = llm_score.confidence
                 else:
                     final_confidence = max(llm_score.confidence - 0.15, 0.5)
+
+                if rule_score.score >= 7.5:
+                    final_confidence = max(final_confidence, rule_score.confidence)
 
                 # Combine evidence
                 all_evidence = (llm_score.evidence_spans or []) + (rule_score.evidence_spans or [])

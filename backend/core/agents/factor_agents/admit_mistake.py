@@ -603,8 +603,19 @@ class AdmitMistakeAgent(LLMAgent):
         # Weighted average for score
         merged_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
 
+        # Preserve strong rule signals when they clearly indicate high humility
+        if rule_score.score >= 7.5 and merged_score < rule_score.score:
+            self.logger.debug(
+                "Rule score %.2f exceeds blended score %.2f – preserving rule outcome",
+                rule_score.score,
+                merged_score,
+            )
+            merged_score = rule_score.score
+
         # Weighted average for confidence
         merged_confidence = (llm_score.confidence * llm_weight) + (rule_score.confidence * rule_weight)
+        if rule_score.score >= 7.5:
+            merged_confidence = max(merged_confidence, rule_score.confidence)
 
         # Merge justifications - ensure total length < 500
         llm_part = llm_score.justification[:200] if llm_score else "No LLM analysis"
