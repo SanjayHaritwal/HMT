@@ -82,6 +82,15 @@ class FeedbackAcceptanceAgent(LLMAgent):
             r'\bthey\s+(?:were\s+)?(?:wrong|mistaken|off\s+base|didn\'t\s+understand)',
             r'\b(?:not\s+)?helpful\s+(?:feedback|criticism|at\s+all)',
         ],
+        'implicit_resistance': [
+            # Indirect/subtle resistance to learning and feedback (lighter penalty)
+            r'\b(?:training|courses?|learning|development)\s+(?:are|is)\s+(?:really\s+)?for\s+(?:people\s+who|those\s+who|others)',
+            r'\bI\'?m\s+past\s+that\s+stage\b',
+            r'\b(?:don\'t|doesn\'t)\s+need\s+(?:training|courses?|coaching|mentoring|feedback|advice)\b',
+            r'\b(?:already\s+)?(?:know|learned)\s+(?:everything|all\s+(?:I|there\s+is)\s+(?:to\s+)?know)',
+            r'\bnothing\s+(?:left\s+)?to\s+learn\b',
+            r'\b(?:beyond|above)\s+(?:that|needing)\s+(?:training|courses?|feedback)\b',
+        ],
         'justification': [
             r'\b(?:but|however|though)\s+(?:I|we)\s+(?:had\s+to|needed\s+to|were\s+forced)',
             r'\bthey\s+(?:don\'t|didn\'t)\s+(?:understand|know|see|realize)\s+(?:the\s+)?(?:context|situation|constraints?)',
@@ -232,11 +241,13 @@ class FeedbackAcceptanceAgent(LLMAgent):
 
         # Subtract points for defensive behaviors
         dismissive_count = defensive_counts.get('dismissive', 0)
+        implicit_resistance_count = defensive_counts.get('implicit_resistance', 0)
         justification_count = defensive_counts.get('justification', 0)
         blame_giver_count = defensive_counts.get('blame_giver', 0)
         refusal_count = defensive_counts.get('refusal', 0)
 
-        receptive_score -= min(dismissive_count * 2.0, 4.0)  # Max -4
+        receptive_score -= min(dismissive_count * 2.0, 4.0)  # Max -4 (explicit dismissal)
+        receptive_score -= min(implicit_resistance_count * 1.2, 2.5)  # Max -2.5 (implicit/subtle)
         receptive_score -= min(justification_count * 1.5, 3.0)  # Max -3
         receptive_score -= min(blame_giver_count * 2.5, 4.0)  # Max -4 (very negative)
         receptive_score -= min(refusal_count * 2.0, 3.0)  # Max -3
@@ -254,6 +265,7 @@ class FeedbackAcceptanceAgent(LLMAgent):
             'learning_opportunity_count': learning_count,
             'non_defensive_count': non_defensive_count,
             'dismissive_count': dismissive_count,
+            'implicit_resistance_count': implicit_resistance_count,
             'justification_count': justification_count,
             'blame_giver_count': blame_giver_count,
             'refusal_count': refusal_count,
@@ -401,6 +413,8 @@ class FeedbackAcceptanceAgent(LLMAgent):
                 justification += f"Actively seeks feedback ({combined_metadata['seeking_count']} instance(s)). "
             if combined_metadata.get('dismissive_count', 0) > 0:
                 justification += f"WARNING: {combined_metadata['dismissive_count']} dismissive response(s) detected. "
+            if combined_metadata.get('implicit_resistance_count', 0) > 0:
+                justification += f"NOTE: {combined_metadata['implicit_resistance_count']} implicit resistance signal(s) detected. "
             if combined_metadata.get('blame_giver_count', 0) > 0:
                 justification += f"WARNING: {combined_metadata['blame_giver_count']} instance(s) of blaming feedback giver. "
 

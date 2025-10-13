@@ -341,7 +341,7 @@ class BragFlagAgent(LLMAgent):
             score = 9.0
             logger.info(f"[brag_flag] EXTREME BRAGGING: {extreme_count} extreme patterns → score={score:.2f}")
         elif extreme_count >= 1:
-            score = 8.5
+            score = 8.8  # Increased from 8.5 to ensure blended score reaches 7.5+ threshold
             logger.info(f"[brag_flag] EXTREME BRAGGING: {extreme_count} extreme pattern → score={score:.2f}")
 
         # PRIORITY 2: High bragging intensity or signals
@@ -497,8 +497,8 @@ class BragFlagAgent(LLMAgent):
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
 
-                # CRITICAL FIX: Preserve strong EXTREME rule scores (detection >= 8.0)
-                if rule_score.score >= 8.0 and final_score < rule_score.score:
+                # CRITICAL FIX: Preserve strong EXTREME rule scores (detection >= 7.5)
+                if rule_score.score >= 7.5 and final_score < rule_score.score:
                     self.logger.info(
                         f"[brag_flag] Preserving strong EXTREME rule score {rule_score.score:.2f} over blended {final_score:.2f}"
                     )
