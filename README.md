@@ -179,9 +179,57 @@ pytest tests/integration/test_full_pipeline.py -v
 ### 4. Run Full Application
 
 ```bash
-python frontend/gradio_app.py
-# Open browser to http://localhost:7860
+# Live Interview System (with real-time recording)
+python frontend/interview_app_v2.py
+# Open browser to http://localhost:7863
+
+# OR
+
+# Batch Recording Analysis (upload pre-recorded files)
+python frontend/recording_analysis.py
+# Open browser to http://localhost:7871
 ```
+
+## 🎙️ Batch Recording Analysis (NEW)
+
+The system now includes a **batch processing interface** for analyzing pre-recorded interview answers:
+
+### Features
+- **Upload 5 pre-recorded audio files** - One for each interview question
+- **Identical analysis pipeline** - Uses the same STT, Agent Analysis, Scoring, and Reporting as the live system
+- **Professional PDF reports** - Same format as live interviews
+- **Convenient for HR** - Process candidate recordings anytime, anywhere
+
+### Usage
+
+1. **Start the batch analysis interface:**
+   ```bash
+   python frontend/recording_analysis.py
+   # Access at http://localhost:7871
+   ```
+
+2. **Upload recordings:**
+   - Enter candidate name
+   - Upload 5 audio files (WAV, MP3, M4A, WEBM)
+   - One file per question (questions displayed on interface)
+
+3. **Generate report:**
+   - Click "Analyze Interview"
+   - System transcribes → analyzes → scores → generates PDF
+   - Download report from interface
+
+### File Location
+- **Script:** `frontend/recording_analysis.py`
+- **Reports:** `reports/CandidateName_YYYYMMDD_HHMMSS.pdf`
+
+### Code Reuse
+All backend components are imported from `interview_app_v2.py`:
+- ✅ Same questions (`INTERVIEW_QUESTIONS`)
+- ✅ Same STT service (`STTServiceV2`)
+- ✅ Same agent analysis (`AgentManager`)
+- ✅ Same scoring (`ScoringAggregator`)
+- ✅ Same report generation (`ReportGeneratorV2`)
+- ✅ Zero code duplication
 
 ## 📊 Agent Analysis Results
 

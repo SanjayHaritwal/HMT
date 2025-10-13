@@ -214,7 +214,8 @@ class FeedbackAcceptanceAgent(LLMAgent):
         defensive_counts = self._count_pattern_matches(text, self.defensive_compiled)
 
         # Calculate receptive score (0-10)
-        receptive_score = 5.0  # Start neutral
+        # Start slightly below neutral (4.5) - no signals = slightly negative for humility
+        receptive_score = 4.5
 
         # Add points for receptive behaviors
         gratitude_count = receptive_counts.get('gratitude', 0)
@@ -359,14 +360,22 @@ class FeedbackAcceptanceAgent(LLMAgent):
             # Weighted average: 60% LLM, 40% rules
             final_score = (llm_score * 0.6) + (rule_score * 0.4)
 
+            # Preserve strong POSITIVE rule scores (excellent receptiveness)
             if rule_score >= 7.5 and final_score < rule_score:
                 logger.debug(
-                    "[feedback_acceptance] Preserving strong rule score %.2f over blended %.2f",
+                    "[feedback_acceptance] Preserving strong POSITIVE rule score %.2f over blended %.2f",
                     rule_score,
                     final_score,
                 )
                 final_score = rule_score
                 llm_confidence = max(llm_confidence, 0.75)
+
+            # CRITICAL FIX: Preserve strong TERRIBLE rule scores (resistance detection)
+            elif rule_score <= 3.5 and final_score > rule_score:
+                logger.info(
+                    f"[feedback_acceptance] Preserving strong TERRIBLE rule score {rule_score:.2f} over blended {final_score:.2f}"
+                )
+                final_score = rule_score
 
             final_score = round(final_score, 2)
 

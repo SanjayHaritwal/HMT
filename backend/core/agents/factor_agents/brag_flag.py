@@ -48,6 +48,36 @@ class BragFlagAgent(LLMAgent):
     and humble brags that indicate low humility.
     """
 
+    # EXTREME bragging patterns (HIGHEST priority - strongest detection)
+    EXTREME_BRAG_PATTERNS = [
+        # Direct extreme claims (25 patterns) - EXPANDED
+        r'\bI\'?m\s+(?:the\s+)?best\b',
+        r'\bI\'?m\s+the\s+(?:smartest|greatest|top|finest)\b',
+        r'\bI\'?m\s+(?:the\s+)?most\s+(?:skilled|talented|experienced|capable|competent|qualified)\b',  # NEW
+        r'\bI\'?m\s+(?:probably|likely|arguably)\s+the\s+best\b',  # NEW
+        r'\bmost\s+(?:skilled|talented)\s+\w+\s+on\s+(?:this\s+)?(?:the\s+)?team\b',  # NEW: "most skilled engineer on this team"
+        r'\balways\s+been\s+(?:the\s+)?best\b',
+        r'\b(?:nobody|no\s+one)\s+(?:is\s+)?(?:better|smarter)\s+than\s+(?:me|I\s+am)\b',
+        r'\bI\'?m\s+(?:way\s+)?(?:better|smarter|faster)\s+than\s+(?:everyone|anyone|others)\b',
+        r'\bI\s+(?:always\s+)?(?:dominate|crush|destroy|beat)\s+(?:everyone|the\s+competition)\b',
+        r'\b(?:leagues?|miles?)\s+ahead\s+of\s+(?:everyone|the\s+competition|others)\b',
+        r'\bI\'?m\s+(?:the\s+)?(?:only\s+one|sole\s+person)\s+(?:who\s+)?(?:can|could)\b',
+        r'\bno\s+one\s+(?:else\s+)?(?:comes|is)\s+close\b',
+        r'\bI\s+(?:single-handedly\s+)?(?:revolutionized|transformed|dominated|crushed)\b',
+        r'\b(?:I\'?m|considered)\s+(?:a\s+)?(?:legend|genius|prodigy|phenomenon)\b',
+        r'\beveryone\s+(?:knows|agrees|says)\s+I\'?m\s+the\s+best\b',
+        r'\bI\s+(?:always\s+)?(?:win|succeed|excel)\b',
+        r'\bI\'?ve\s+never\s+(?:failed|lost|been\s+wrong)\b',
+        r'\bmy\s+(?:unmatched|unparalleled|superior|extraordinary)\s+(?:skills?|abilities|talent)\b',
+        r'\bI\s+(?:completely|totally)\s+(?:dominated|nailed|crushed|smashed)\b',
+        r'\bperfect\s+(?:record|track\s+record|execution|performance)\b',
+        r'\bI\'?m\s+(?:widely|universally)\s+(?:recognized|known)\s+as\s+the\s+best\b',
+        r'\b(?:far|way)\s+(?:superior|better)\s+than\b',
+        r'\bhead\s+and\s+shoulders\s+above\b',
+        r'\bsignificantly\s+superior\s+to\b',  # NEW: "significantly superior to my peers"
+        r'\b(?:my\s+)?(?:technical\s+)?(?:abilities|skills)\s+(?:are\s+)?(?:significantly\s+)?superior\b',  # NEW
+    ]
+
     # Bragging patterns (negative indicators - inverted scoring)
     BRAG_PATTERNS = {
         'superlatives_excessive': [
@@ -118,6 +148,11 @@ class BragFlagAgent(LLMAgent):
         )
 
         # Compile regex patterns for efficiency
+        self._extreme_brag_compiled = [
+            re.compile(pattern, re.IGNORECASE)
+            for pattern in self.EXTREME_BRAG_PATTERNS
+        ]
+
         self._brag_patterns_compiled = {
             category: [re.compile(pattern, re.IGNORECASE)
                       for pattern in patterns]
@@ -193,6 +228,18 @@ class BragFlagAgent(LLMAgent):
         evidence_spans = []
         metadata = defaultdict(int)
 
+        # Detect EXTREME bragging patterns (HIGHEST priority)
+        for pattern in self._extreme_brag_compiled:
+            for match in pattern.finditer(transcript_text):
+                span = EvidenceSpan(
+                    text=match.group(0),
+                    start_idx=match.start(),
+                    end_idx=match.end(),
+                    speaker="candidate"
+                )
+                evidence_spans.append(span)
+                metadata['extreme_brag_count'] += 1
+
         # Detect bragging patterns
         for category, patterns in self._brag_patterns_compiled.items():
             for pattern in patterns:
@@ -263,6 +310,9 @@ class BragFlagAgent(LLMAgent):
         # DETECTION-BASED SCORING: Start at neutral, increase for bragging detection
         score = 5.0  # Start at neutral baseline
 
+        # PRIORITY 1: EXTREME bragging (8.5-9.5) - HIGHEST priority
+        extreme_count = metadata.get('extreme_brag_count', 0)
+
         # Calculate total bragging signals (increases score)
         total_brag_signals = (
             metadata.get('superiority_claims_count', 0) * 2.0 +           # Most severe
@@ -280,9 +330,22 @@ class BragFlagAgent(LLMAgent):
             metadata.get('team_credit_count', 0) * 0.8
         )
 
-        # Apply bragging detection (increases score from baseline)
+        # PRIORITY 1: EXTREME bragging detection → HIGH DETECTION SCORE (8-10)
         bragging_intensity = metadata.get('bragging_intensity', 0)
-        if bragging_intensity > 6 or total_brag_signals > 4:
+        if extreme_count >= 3 or (extreme_count >= 1 and (bragging_intensity > 6 or total_brag_signals > 4)):
+            # Multiple extreme patterns OR extreme + high intensity
+            base = 8.5 + min(extreme_count * 0.3, 1.5)
+            score = min(10.0, base)
+            logger.info(f"[brag_flag] EXTREME BRAGGING: {extreme_count} extreme patterns → score={score:.2f}")
+        elif extreme_count >= 2:
+            score = 9.0
+            logger.info(f"[brag_flag] EXTREME BRAGGING: {extreme_count} extreme patterns → score={score:.2f}")
+        elif extreme_count >= 1:
+            score = 8.5
+            logger.info(f"[brag_flag] EXTREME BRAGGING: {extreme_count} extreme pattern → score={score:.2f}")
+
+        # PRIORITY 2: High bragging intensity or signals
+        elif bragging_intensity > 6 or total_brag_signals > 4:
             score = 8.5 + min((bragging_intensity * 0.15) + (total_brag_signals * 0.2), 1.5)
         elif bragging_intensity > 3 or total_brag_signals > 2:
             score = 6.5 + (bragging_intensity * 0.25) + (total_brag_signals * 0.3)
@@ -299,7 +362,13 @@ class BragFlagAgent(LLMAgent):
         # Build justification
         justification_parts = []
 
-        if metadata.get('total_brag_instances', 0) == 0:
+        # EXTREME bragging takes priority in justification
+        if extreme_count > 0:
+            justification_parts.append(
+                f"EXTREME bragging: {extreme_count} patterns (e.g., 'I'm the best', 'always win')"
+            )
+
+        if metadata.get('total_brag_instances', 0) == 0 and extreme_count == 0:
             justification_parts.append("No bragging detected")
         else:
             if metadata.get('superiority_claims_count', 0) > 0:
@@ -427,6 +496,13 @@ class BragFlagAgent(LLMAgent):
                 rule_weight = 0.4
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
+
+                # CRITICAL FIX: Preserve strong EXTREME rule scores (detection >= 8.0)
+                if rule_score.score >= 8.0 and final_score < rule_score.score:
+                    self.logger.info(
+                        f"[brag_flag] Preserving strong EXTREME rule score {rule_score.score:.2f} over blended {final_score:.2f}"
+                    )
+                    final_score = rule_score.score
 
                 # Adjust confidence based on agreement
                 score_diff = abs(llm_score.score - rule_score.score)

@@ -337,6 +337,28 @@ class ScoringAggregator:
             boost = 0.5 + (avg_medium - 6.5) * 0.3  # 0.5 to 0.8
             adjusted_score = min(10.0, base_score + boost)
 
+        # PENALTY LOGIC: Penalize terrible answers more aggressively
+        low_scores = [s for s in humility_scores if s <= 3.0]  # Terrible indicators
+        very_low_scores = [s for s in humility_scores if s <= 2.0]  # Extreme terrible
+
+        if len(very_low_scores) >= 2:
+            # Multiple extreme terrible signals (2+ factors ≤ 2.0)
+            avg_low = sum(very_low_scores) / len(very_low_scores)
+            penalty = 1.5 + (3.0 - avg_low) * 0.3  # 1.5 to 2.4
+            adjusted_score = max(0.0, adjusted_score - penalty)
+            logger.info(f"[aggregator] TERRIBLE PENALTY: {len(very_low_scores)} extreme terrible signals (avg={avg_low:.2f}) → penalty={penalty:.2f}")
+        elif len(low_scores) >= 3:
+            # 3+ terrible signals (factors ≤ 3.0)
+            avg_low = sum(low_scores) / len(low_scores)
+            penalty = 1.0 + (3.0 - avg_low) * 0.2  # 1.0 to 1.6
+            adjusted_score = max(0.0, adjusted_score - penalty)
+            logger.info(f"[aggregator] TERRIBLE PENALTY: {len(low_scores)} terrible signals (avg={avg_low:.2f}) → penalty={penalty:.2f}")
+        elif len(low_scores) >= 2:
+            # 2 terrible signals
+            penalty = 0.6
+            adjusted_score = max(0.0, adjusted_score - penalty)
+            logger.info(f"[aggregator] TERRIBLE PENALTY: {len(low_scores)} terrible signals → penalty={penalty:.2f}")
+
         return adjusted_score
     
     def _calculate_statistics(self, normalized_results: Dict[str, Dict]) -> Dict:

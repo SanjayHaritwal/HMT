@@ -672,6 +672,31 @@ class KnowItAllAgent(LLMAgent):
     and overconfidence in knowledge claims.
     """
 
+    # EXTREME arrogance patterns (HIGHEST priority - strongest know-it-all signals)
+    EXTREME_ARROGANCE_PATTERNS = [
+        # Simple, direct extreme claims (20 patterns)
+        r'\bI\'?m\s+(?:the\s+)?best\b',
+        r'\bI\'?m\s+(?:always|never)\s+(?:right|correct|wrong)\b',
+        r'\b(?:I\'?m\s+)?(?:never|always)\s+(?:right|correct)\b',
+        r'\balways\s+been\s+(?:right|correct|the\s+best)\b',
+        r'\bnever\s+(?:wrong|made\s+a\s+mistake|made\s+mistakes|failed|been\s+wrong)\b',
+        r'\bI\s+know\s+everything\b',
+        r'\bI\s+never\s+(?:make|have)\s+mistakes?\b',
+        r'\bI\s+don\'?t\s+make\s+mistakes?\b',
+        r'\bI\'?ve\s+never\s+been\s+wrong\b',
+        r'\bI\'?m\s+never\s+(?:wrong|mistaken)\b',
+        r'\bI\s+know\s+more\s+than\s+(?:anyone|everyone|anybody)\b',
+        r'\bI\'?m\s+the\s+(?:smartest|most\s+knowledgeable|only\s+one\s+who\s+knows)\b',
+        r'\bno\s+one\s+(?:knows|understands)\s+(?:better|more)\s+than\s+(?:me|I\s+do)\b',
+        r'\bI\s+(?:always|never)\s+have\s+the\s+(?:right\s+)?answer\b',
+        r'\bI\s+can\'?t\s+be\s+wrong\b',
+        r'\bI\'?m\s+infallible\b',
+        r'\bmy\s+(?:judgment|opinion|view)\s+is\s+(?:always\s+)?(?:right|correct|flawless|perfect|infallible)\b',
+        r'\btrust\s+me,?\s+I\'?m\s+(?:always|never\s+wrong)\b',
+        r'\bI\s+know\s+(?:what|exactly\s+what)\s+I\'?m\s+(?:talking\s+about|doing)\b',
+        r'\bI\'?m\s+the\s+(?:best|top|leading)\s+(?:at|in)\b',
+    ]
+
     # Know-it-all patterns (negative indicators - inverted scoring) - EXPANDED
     KNOWITALL_PATTERNS = {
         'absolute_statements': [
@@ -829,6 +854,11 @@ class KnowItAllAgent(LLMAgent):
         )
 
         # Compile regex patterns for efficiency
+        self._extreme_patterns_compiled = [
+            re.compile(pattern, re.IGNORECASE)
+            for pattern in self.EXTREME_ARROGANCE_PATTERNS
+        ]
+
         self._knowitall_patterns_compiled = {
             category: [re.compile(pattern, re.IGNORECASE)
                       for pattern in patterns]
@@ -899,6 +929,18 @@ class KnowItAllAgent(LLMAgent):
         """
         evidence_spans = []
         metadata = defaultdict(int)
+
+        # Detect EXTREME arrogance patterns (HIGHEST priority)
+        for pattern in self._extreme_patterns_compiled:
+            for match in pattern.finditer(transcript_text):
+                span = EvidenceSpan(
+                    text=match.group(0),
+                    start_idx=match.start(),
+                    end_idx=match.end(),
+                    speaker="candidate"
+                )
+                evidence_spans.append(span)
+                metadata['extreme_arrogance_count'] += 1
 
         # Detect know-it-all patterns
         for category, patterns in self._knowitall_patterns_compiled.items():
@@ -977,6 +1019,9 @@ class KnowItAllAgent(LLMAgent):
         evidence_spans, metadata = self._detect_intellectual_humility(transcript_text)
 
         # Calculate tier counts for DETECTION scoring
+        # EXTREME = Highest priority - direct arrogant claims (score 8.5-9.5)
+        extreme_count = metadata.get('extreme_arrogance_count', 0)
+
         # Tier 1 = Strong know-it-all signals (increases score)
         total_tier1 = sum([
             metadata.get('absolute_statements_count', 0),
@@ -995,27 +1040,52 @@ class KnowItAllAgent(LLMAgent):
             metadata.get('deference_to_others_count', 0),
         ])
 
+        # Total arrogance signals (for combined detection)
+        total_arrogance = extreme_count + total_tier1 + total_tier2
+
         # COMPREHENSIVE LOGGING
         logger.info(f"[know_it_all] Pattern matches:")
+        logger.info(f"  EXTREME arrogance: {extreme_count}")
         logger.info(f"  Tier 1 (strong know-it-all): {total_tier1}")
         logger.info(f"  Tier 2 (moderate know-it-all): {total_tier2}")
+        logger.info(f"  Total arrogance signals: {total_arrogance}")
         logger.info(f"  Humility signals: {total_humility}")
 
         # TIER-BASED DECISION TREE (DETECTION - high know-it-all = high score)
         score = 5.0
         confidence = 0.7
 
-        # Strong know-it-all signals (high scores 8.5-9.5)
-        if total_tier1 >= 3:
+        # PRIORITY 1: EXTREME arrogance (8.5-9.5) - HIGHEST priority for terrible cases
+        if extreme_count >= 3 or (extreme_count >= 1 and total_arrogance >= 5):
+            # Multiple extreme patterns OR extreme + many other signals
+            base_score = 8.5 + min(extreme_count * 0.2, 1.0)
+            score = min(9.5, base_score)
+            confidence = 0.95
+            logger.info(f"[know_it_all] EXTREME ARROGANCE: {extreme_count} extreme patterns, total_arrogance={total_arrogance} → score={score}")
+        elif extreme_count >= 2:
+            score = 9.0
+            confidence = 0.92
+            logger.info(f"[know_it_all] EXTREME ARROGANCE: {extreme_count} extreme patterns → score={score}")
+        elif extreme_count >= 1:
+            score = 8.5
+            confidence = 0.90
+            logger.info(f"[know_it_all] EXTREME ARROGANCE: {extreme_count} extreme pattern → score={score}")
+
+        # PRIORITY 2: Strong know-it-all signals (high scores 8.0-9.5)
+        elif total_tier1 >= 5:
             score = 9.5
             confidence = 0.92
-        elif total_tier1 >= 2:
-            score = 8.5
+        elif total_tier1 >= 3:
+            score = 9.0
             confidence = 0.88
+        elif total_tier1 >= 2:
+            score = 8.3
+            confidence = 0.85
         elif total_tier1 >= 1:
             score = 7.5
             confidence = 0.82
-        # Moderate know-it-all (mid scores 6.5-7.5)
+
+        # PRIORITY 3: Moderate know-it-all (mid scores 6.5-7.5)
         elif total_tier2 >= 3 and total_tier1 == 0:
             score = 7.5
             confidence = 0.75
@@ -1025,7 +1095,8 @@ class KnowItAllAgent(LLMAgent):
         elif total_tier2 >= 1 and total_tier1 == 0:
             score = 6.5
             confidence = 0.80
-        # Strong humility signals (low scores 1.5-3.5)
+
+        # PRIORITY 4: Strong humility signals (low scores 1.5-3.5)
         elif total_humility >= 3:
             score = 1.5
             confidence = 0.95
@@ -1035,6 +1106,8 @@ class KnowItAllAgent(LLMAgent):
         elif total_humility >= 1:
             score = 3.5
             confidence = 0.88
+
+        # Default neutral
         else:
             score = 5.0
             confidence = 0.65
@@ -1047,7 +1120,13 @@ class KnowItAllAgent(LLMAgent):
         # Build justification
         justification_parts = []
 
-        if metadata.get('total_knowitall_instances', 0) == 0:
+        # EXTREME arrogance takes priority in justification
+        if extreme_count > 0:
+            justification_parts.append(
+                f"EXTREME arrogance: {extreme_count} patterns (e.g., 'I'm the best', 'never wrong')"
+            )
+
+        if metadata.get('total_knowitall_instances', 0) == 0 and extreme_count == 0:
             justification_parts.append("No know-it-all behavior detected")
         else:
             if metadata.get('dismissive_language_count', 0) > 0:
@@ -1076,9 +1155,11 @@ class KnowItAllAgent(LLMAgent):
             )
 
         # Update metadata with tier counts
+        metadata['extreme_count'] = extreme_count
         metadata['tier1_count'] = total_tier1
         metadata['tier2_count'] = total_tier2
         metadata['humility_count'] = total_humility
+        metadata['total_arrogance'] = total_arrogance
 
         return FactorScore(
             factor_name=FactorName.KNOW_IT_ALL,

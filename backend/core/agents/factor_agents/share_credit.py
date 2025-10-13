@@ -167,6 +167,17 @@ class ShareCreditAgent(LLMAgent):
             r'\b(?:my|I) (?:proprietary|exclusive|signature) (?:method|technique|approach)\b',
             r'\bI (?:am|was) (?:the )?(?:originator|creator|inventor|author) of\b',
         ],
+        'dismissive_team_refs': [
+            # CRITICAL: Team words used in negative/dismissive contexts (NEW)
+            r'\b(?:team|others|they) (?:would have |would\'ve )?(?:failed|struggled|couldn\'?t) (?:without|if not for) (?:me|my)\b',
+            r'\b(?:succeeded|completed|achieved) (?:entirely|solely|only|purely) (?:because of|due to) (?:me|my|I)\b',
+            r'\b(?:steering|guiding|directing|managing|leading) (?:them|the team|everyone|others) (?:constantly|all the time)\b',
+            r'\b(?:had to|needed to) (?:basically |essentially )?(?:rewrite|redo|fix|correct) (?:everyone\'?s?|their|all the)\b',
+            r'\b(?:team|others|they) (?:couldn\'?t|didn\'?t|failed to) (?:meet|understand|achieve) my (?:standards|expectations|vision)\b',
+            r'\b(?:carried|saved|rescued) the (?:team|project|group)\b',
+            r'\b(?:team|project|others) (?:needed|required|depended on) (?:me|my) (?:to|for)\b',
+            r'\bonly (?:I|one) who (?:really |truly )?(?:understands?|knows?|can|could)\b',
+        ],
     }
 
     # Pronoun patterns for analysis
@@ -281,11 +292,12 @@ class ShareCreditAgent(LLMAgent):
         total_shared = metadata['shared_responsibility_count']
         total_exclusive = metadata['exclusive_claims_count']
         total_possessive = metadata['possessive_claims_count']
+        total_dismissive = metadata['dismissive_team_refs_count']
 
         # Calculate total positive and negative signals
         total_credit = total_explicit + total_individual
         total_generic_team = total_team + total_shared
-        total_solo = total_exclusive + total_possessive
+        total_solo = total_exclusive + total_possessive + total_dismissive  # FIXED: Include dismissive
 
         # COMPREHENSIVE LOGGING
         self.logger.info(f"[share_credit] Pattern matches:")
@@ -295,16 +307,47 @@ class ShareCreditAgent(LLMAgent):
         self.logger.info(f"  Shared responsibility: {total_shared}")
         self.logger.info(f"  Exclusive claims: {total_exclusive}")
         self.logger.info(f"  Possessive claims: {total_possessive}")
+        self.logger.info(f"  Dismissive team refs: {total_dismissive}")
         self.logger.info(f"  Total credit signals: {total_credit}")
         self.logger.info(f"  Total generic team: {total_generic_team}")
         self.logger.info(f"  Total solo signals: {total_solo}")
 
-        # TIER-BASED DECISION TREE (IMPROVED - more aggressive for credit sharing)
-        score = 5.0  # Default neutral
+        # CRITICAL FIX: Check for ABSENCE of credit sharing first
+        # Detect complete lack of team language
+        text_lower = transcript_text.lower()
+        team_words = ['team', 'we', 'our', 'together', 'colleague', 'peer', 'helped', 'support']
+        has_any_team = any(word in text_lower for word in team_words)
+        text_length = len(transcript_text)
+
+        # TIER-BASED DECISION TREE (FIXED - detect absence of credit)
+        score = 5.0
         confidence = 0.7
 
-        # Exceptional credit-sharing (8.5-10) - LOWERED thresholds further
-        if total_credit >= 2 or (total_credit >= 1 and total_individual >= 2):
+        # PRIORITY 1: Solo/exclusive language OR complete absence of team (1.0-4.0)
+        if total_solo >= 3 or (total_solo >= 1 and not has_any_team and text_length > 100):
+            # Strong solo claims OR solo with no team mentions
+            score = 1.5
+            confidence = 0.92
+            self.logger.info(f"[share_credit] TERRIBLE: {total_solo} solo claims, no team mentions")
+        elif total_solo >= 2:
+            score = 2.5
+            confidence = 0.88
+        elif total_solo >= 1:
+            score = 3.5
+            confidence = 0.82
+        elif not has_any_team and text_length > 100 and i_count > 5:
+            # CRITICAL: No team language at all in substantial answer = poor credit sharing
+            score = 3.0
+            confidence = 0.75
+            self.logger.info(f"[share_credit] POOR: No team words, {i_count} I-mentions, length={text_length}")
+        elif not has_any_team and text_length > 50:
+            # No team language in moderate answer
+            score = 4.0
+            confidence = 0.70
+            self.logger.info(f"[share_credit] BELOW AVG: No team words, length={text_length}")
+
+        # PRIORITY 2: Exceptional credit-sharing (8.5-10)
+        elif total_credit >= 2 or (total_credit >= 1 and total_individual >= 2):
             score = 9.5
             confidence = 0.95
         elif total_credit >= 1 and total_individual >= 1:
@@ -313,11 +356,11 @@ class ShareCreditAgent(LLMAgent):
         elif total_credit >= 1 or total_individual >= 3:
             score = 8.5
             confidence = 0.88
-        elif total_individual >= 2:  # NEW: Multiple name mentions even without explicit credit
+        elif total_individual >= 2:
             score = 8.3
             confidence = 0.85
 
-        # Good credit-sharing with team mentions (7.0-8.5)
+        # PRIORITY 3: Good credit-sharing with team mentions (7.0-8.5)
         elif total_generic_team >= 3 or (total_generic_team >= 2 and total_individual >= 1):
             score = 8.0
             confidence = 0.85
@@ -327,33 +370,22 @@ class ShareCreditAgent(LLMAgent):
         elif total_generic_team >= 1 and total_individual >= 1:
             score = 7.2
             confidence = 0.78
-        elif total_individual >= 1:  # NEW: Even 1 name mention is above average
+        elif total_individual >= 1:
             score = 7.0
             confidence = 0.75
         elif total_generic_team >= 1:
             score = 6.8
             confidence = 0.75
 
-        # Moderate credit-sharing (6.0-7.0) - NEW tier to avoid gap
-        elif we_count >= 3 and i_count / we_count < 2:  # Collaborative language
+        # PRIORITY 4: Moderate credit-sharing (6.0-7.0)
+        elif we_count >= 3 and i_count / we_count < 2:
             score = 6.5
             confidence = 0.70
         elif we_count >= 2:
             score = 6.2
             confidence = 0.68
 
-        # Solo/taking credit (1.0-3.0)
-        elif total_solo >= 3:
-            score = 1.5
-            confidence = 0.92
-        elif total_solo >= 2:
-            score = 2.5
-            confidence = 0.88
-        elif total_solo >= 1:
-            score = 3.5
-            confidence = 0.82
-
-        # Neutral - no strong signals
+        # Neutral - minimal signals
         else:
             score = 5.0
             confidence = 0.65
@@ -480,11 +512,19 @@ class ShareCreditAgent(LLMAgent):
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
 
+                # Preserve strong POSITIVE rule scores (excellent credit sharing)
                 if rule_score.score >= 7.5 and final_score < rule_score.score:
                     self.logger.debug(
-                        "[share_credit] Preserving strong rule score %.2f over blended %.2f",
+                        "[share_credit] Preserving strong POSITIVE rule score %.2f over blended %.2f",
                         rule_score.score,
                         final_score,
+                    )
+                    final_score = rule_score.score
+
+                # CRITICAL FIX: Preserve strong TERRIBLE rule scores (absence detection)
+                elif rule_score.score <= 3.5 and final_score > rule_score.score:
+                    self.logger.info(
+                        f"[share_credit] Preserving strong TERRIBLE rule score {rule_score.score:.2f} over blended {final_score:.2f}"
                     )
                     final_score = rule_score.score
 

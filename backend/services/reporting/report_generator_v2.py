@@ -236,56 +236,56 @@ class ReportGeneratorV2:
             'Title': ParagraphStyle(
                 'Title',
                 parent=base['Heading1'],
-                fontSize=24,
-                leading=28,
+                fontSize=26,  # Increased from 24
+                leading=30,   # Increased from 28
                 textColor=colors['header'],
-                spaceAfter=4,
+                spaceAfter=6,  # Increased from 4
                 alignment=TA_LEFT,
                 fontName='Helvetica-Bold',
             ),
             'Subtitle': ParagraphStyle(
                 'Subtitle',
                 parent=base['Normal'],
-                fontSize=11,
-                leading=14,
+                fontSize=12,  # Increased from 11
+                leading=16,   # Increased from 14
                 textColor=colors['text_muted'],
-                spaceAfter=18,
+                spaceAfter=20,  # Increased from 18
             ),
             'SectionHeader': ParagraphStyle(
                 'SectionHeader',
                 parent=base['Heading2'],
-                fontSize=18,
-                leading=22,
+                fontSize=20,  # Increased from 18
+                leading=24,   # Increased from 22
                 textColor=colors['accent'],
-                spaceBefore=6,
-                spaceAfter=12,
+                spaceBefore=8,   # Increased from 6
+                spaceAfter=14,   # Increased from 12
                 fontName='Helvetica-Bold',
             ),
             'SubsectionHeader': ParagraphStyle(
                 'SubsectionHeader',
                 parent=base['Heading3'],
-                fontSize=14,
-                leading=18,
+                fontSize=15,  # Increased from 14
+                leading=20,   # Increased from 18
                 textColor=colors['text_secondary'],
-                spaceBefore=12,
-                spaceAfter=6,
+                spaceBefore=14,  # Increased from 12
+                spaceAfter=8,    # Increased from 6
                 fontName='Helvetica-Bold',
             ),
             'BodyText': ParagraphStyle(
                 'BodyText',
                 parent=base['BodyText'],
-                fontSize=11,
-                leading=16,
+                fontSize=11,  # Keep at 11
+                leading=17,   # Increased from 16
                 textColor=colors['text_secondary'],
-                spaceAfter=6,
+                spaceAfter=8,  # Increased from 6
             ),
             'BodyMuted': ParagraphStyle(
                 'BodyMuted',
                 parent=base['BodyText'],
                 fontSize=10,
-                leading=14,
+                leading=15,   # Increased from 14
                 textColor=colors['text_muted'],
-                spaceAfter=4,
+                spaceAfter=6,  # Increased from 4
             ),
             'MetricValue': ParagraphStyle(
                 'MetricValue',
@@ -307,8 +307,8 @@ class ReportGeneratorV2:
             'TableLabel': ParagraphStyle(
                 'TableLabel',
                 parent=base['Normal'],
-                fontSize=10,
-                leading=12,
+                fontSize=11,  # Increased from 10
+                leading=14,   # Increased from 12
                 textColor=colors['text_secondary'],
                 fontName='Helvetica-Bold',
             ),
@@ -316,14 +316,14 @@ class ReportGeneratorV2:
                 'TableValue',
                 parent=base['Normal'],
                 fontSize=10,
-                leading=14,
+                leading=15,   # Increased from 14
                 textColor=colors['text_secondary'],
             ),
             'QuoteContext': ParagraphStyle(
                 'QuoteContext',
                 parent=base['Normal'],
                 fontSize=10,
-                leading=14,
+                leading=15,   # Increased from 14
                 textColor=colors['accent'],
                 fontName='Helvetica-Bold',
                 spaceAfter=4,
@@ -332,7 +332,7 @@ class ReportGeneratorV2:
                 'QuoteText',
                 parent=base['Normal'],
                 fontSize=10,
-                leading=14,
+                leading=15,   # Increased from 14
                 textColor=colors['text_secondary'],
                 leftIndent=6,
                 rightIndent=6,
@@ -343,7 +343,7 @@ class ReportGeneratorV2:
                 'Bullet',
                 parent=base['Normal'],
                 fontSize=10,
-                leading=14,
+                leading=15,   # Increased from 14
                 textColor=colors['text_secondary'],
                 leftIndent=10,
             ),
@@ -499,6 +499,7 @@ class ReportGeneratorV2:
     def _build_header(self, session_data: Dict[str, Any]) -> List[Any]:
         elements: List[Any] = []
         styles = self.styles
+        colors = self.COLORS
 
         title = Paragraph('Humility Interview Report', styles['Title'])
         elements.append(title)
@@ -516,6 +517,73 @@ class ReportGeneratorV2:
 
         subtitle = Paragraph(f'{candidate} · {formatted}', styles['Subtitle'])
         elements.append(subtitle)
+
+        # Add speedometer gauge at the top
+        elements.append(Spacer(1, 0.15 * inch))
+
+        # Calculate overall score (must call _calculate_overall_score with factor_summary)
+        # Note: factor_summary is not available yet in header, so we need to pass session_data
+        # and recalculate if needed
+        overall = session_data.get('overall_score')
+        if overall is None:
+            overall = session_data.get('overall_humility_score')
+
+        # If still None, calculate from cumulative scores as fallback
+        if overall is None:
+            cumulative_scores = session_data.get('cumulative_scores', {})
+            if cumulative_scores:
+                scores = []
+                for factor_name, score_data in cumulative_scores.items():
+                    if isinstance(score_data, dict):
+                        score = score_data.get('average_score', 0.0)
+                    else:
+                        score = float(score_data or 0.0)
+                    # Adjust detection factors
+                    if factor_name in self.DETECTION_FACTORS:
+                        score = 10.0 - score
+                    scores.append(score)
+                overall = round(sum(scores) / len(scores), 1) if scores else 5.0
+            else:
+                overall = 5.0  # Last resort fallback
+
+        overall = round(float(overall), 1)
+
+        # Create and center the gauge
+        gauge = self._create_score_gauge(overall)
+        cat_label, cat_color = self._score_category(overall)
+
+        # Create a centered table for the gauge
+        gauge_table = Table([[gauge]], colWidths=[3.0 * inch])
+        gauge_table.setStyle(
+            TableStyle([
+                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ('LEFTPADDING', (0, 0), (-1, -1), 0),
+                ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+                ('TOPPADDING', (0, 0), (-1, -1), 10),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+            ])
+        )
+
+        elements.append(gauge_table)
+        elements.append(Spacer(1, 0.1 * inch))
+
+        # Add category description
+        elements.append(
+            Paragraph(
+                f'<para align="center"><font size="12"><b>{cat_label} Profile</b></font></para>',
+                styles['BodyText']
+            )
+        )
+        elements.append(Spacer(1, 0.05 * inch))
+        elements.append(
+            Paragraph(
+                f'<para align="center">{cat_label} humility demonstrated across 10 behavioral factors.</para>',
+                styles['BodyMuted']
+            )
+        )
+        elements.append(Spacer(1, 0.2 * inch))
+
         return elements
 
     def _build_executive_summary(
@@ -530,44 +598,32 @@ class ReportGeneratorV2:
 
         elements.append(Paragraph('Executive Summary', styles['SectionHeader']))
 
-        overall = session_data.get('overall_score')
-        if overall is None:
-            scores = [info['score'] for info in factor_summary.values()]
-            overall = round(sum(scores) / len(scores), 1) if scores else 0.0
-        else:
-            overall = round(float(overall), 1)
-
-        cat_label, cat_color = self._score_category(overall)
-
-        factor_names = [self.FACTOR_INFO.get(f, {}).get('name', f.title()) for f in factor_summary.keys()]
+        # Create radar chart (gauge has been moved to header)
+        factor_names = [
+            self.FACTOR_INFO.get(f, {}).get('name', f.title())
+            for f in factor_summary.keys()
+        ]
         factor_scores = [info['score'] for info in factor_summary.values()]
-
         radar_chart = self._create_radar_chart(factor_names, factor_scores)
-        gauge = self._create_score_gauge(overall)
-        summary_stack: List[Any] = [gauge, Spacer(1, 0.1 * inch)]
-        summary_stack.append(Paragraph(f'<font color="{cat_color.hexval()}"><b>{overall:.1f}/10 Overall Humility</b></font>', styles['TableValue']))
-        summary_stack.append(Paragraph(f'{cat_label} profile across humility factors.', styles['BodyMuted']))
-        summary_stack.append(Paragraph(
-            'Derived from behavioural evidence scored by 10 humility indicators (green = strengths, red = risk).',
-            styles['BodyMuted'],
-        ))
 
-        score_panel = Table([[summary_stack, radar_chart]], colWidths=[3.3 * inch, 3.2 * inch])
-        score_panel.setStyle(
-            TableStyle(
-                [
-                    ('BACKGROUND', (0, 0), (-1, -1), colors['bg_panel']),
-                    ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-                    ('LEFTPADDING', (0, 0), (-1, -1), 14),
-                    ('RIGHTPADDING', (0, 0), (-1, -1), 14),
-                    ('TOPPADDING', (0, 0), (-1, -1), 12),
-                    ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
-                    ('INNERGRID', (0, 0), (-1, -1), 0.25, colors['border']),
-                    ('BOX', (0, 0), (-1, -1), 0.75, colors['border']),
-                ]
-            )
+        # Center the radar chart
+        radar_panel = Table(
+            [[radar_chart]],
+            colWidths=[6.5 * inch]
         )
-        elements.append(score_panel)
+        radar_panel.setStyle(
+            TableStyle([
+                ('BACKGROUND', (0, 0), (-1, -1), colors['bg_panel']),
+                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+                ('LEFTPADDING', (0, 0), (-1, -1), 16),
+                ('RIGHTPADDING', (0, 0), (-1, -1), 16),
+                ('TOPPADDING', (0, 0), (-1, -1), 16),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 16),
+                ('BOX', (0, 0), (-1, -1), 0.75, colors['border']),
+            ])
+        )
+        elements.append(radar_panel)
         elements.append(Spacer(1, 0.2 * inch))
 
         classification_rows: List[List[Any]] = []
@@ -697,12 +753,13 @@ class ReportGeneratorV2:
                 )
                 continue
 
-            factor_reason_text = next((j for j in data.get('justifications', []) if j), '')
-            if not factor_reason_text:
-                factor_reason_text = next((entry.get('justification') for entry in entries if entry.get('justification')), '')
-            if not factor_reason_text:
-                factor_reason_text = self._generate_fallback_reason(factor_name, entries)
-            reason_snippet = html.escape(self._truncate_text(factor_reason_text, 220))
+            # Generate intelligent reasoning (NEW)
+            factor_reason_text = self._generate_intelligent_reason(
+                factor_name=factor_name,
+                score=score,
+                entries=entries
+            )
+            reason_snippet = html.escape(self._truncate_text(factor_reason_text, 250))
 
             first_row = True
             for entry in entries:
@@ -773,10 +830,12 @@ class ReportGeneratorV2:
                     ('BACKGROUND', (0, 1), (-1, -1), colors['bg_panel']),
                     ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors['bg_panel'], colors['bg_panel_alt']]),
                     ('GRID', (0, 0), (-1, -1), 0.5, colors['border']),
-                    ('LEFTPADDING', (0, 0), (-1, -1), 8),
-                    ('RIGHTPADDING', (0, 0), (-1, -1), 8),
-                    ('TOPPADDING', (0, 0), (-1, -1), 6),
-                    ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+                    ('LEFTPADDING', (0, 0), (-1, -1), 10),   # Increased from 8
+                    ('RIGHTPADDING', (0, 0), (-1, -1), 10),  # Increased from 8
+                    ('TOPPADDING', (0, 0), (-1, -1), 8),     # Increased from 6
+                    ('BOTTOMPADDING', (0, 0), (-1, -1), 8),  # Increased from 6
+                    ('FONTSIZE', (0, 0), (-1, -1), 10),      # Added explicit font size
+                    ('LEADING', (0, 0), (-1, -1), 14),       # Added line height
                 ]
             )
         )
@@ -1146,6 +1205,127 @@ class ReportGeneratorV2:
         if confidence is None:
             return '—'
         return f'{confidence:.0%}'
+
+    def _generate_intelligent_reason(
+        self,
+        factor_name: str,
+        score: float,
+        entries: List[Dict[str, Any]]
+    ) -> str:
+        """
+        Generate intelligent reasoning for factor score based on behavioral analysis.
+
+        Args:
+            factor_name: Name of the humility factor
+            score: Final adjusted score (1-10)
+            entries: List of evidence entries for this factor
+
+        Returns:
+            Professional reasoning sentence explaining the score
+        """
+
+        factor_label = self.FACTOR_INFO.get(factor_name, {}).get('name', factor_name.title())
+
+        # Determine score category
+        if score >= 8.0:
+            strength = "strong"
+            behavior = "consistently demonstrated"
+        elif score >= 6.5:
+            strength = "good"
+            behavior = "showed"
+        elif score >= 5.0:
+            strength = "moderate"
+            behavior = "displayed some"
+        elif score >= 3.0:
+            strength = "limited"
+            behavior = "showed minimal"
+        else:
+            strength = "weak"
+            behavior = "lacked clear"
+
+        # Count evidence types
+        positive_signals = sum(
+            1 for e in entries
+            for span in (e.get('evidence_spans') or [])
+            if span and span.get('strength') in ['strong', 'moderate']
+        )
+
+        neutral_signals = sum(
+            1 for e in entries
+            for span in (e.get('evidence_spans') or [])
+            if span and span.get('strength') == 'weak'
+        )
+
+        # If no signals, use entry count
+        if positive_signals == 0 and neutral_signals == 0:
+            positive_signals = len(entries)
+
+        # Factor-specific reasoning templates
+        reasoning_templates = {
+            'admit_mistake': {
+                'high': f"Candidate {behavior} clear accountability by explicitly acknowledging errors and outlining corrective actions across {positive_signals} instance(s).",
+                'medium': f"Candidate {behavior} ownership of mistakes with {positive_signals} acknowledgment(s), though detail on corrective action was limited.",
+                'low': f"Candidate {behavior} direct admission of mistakes, with responses focusing more on context than personal accountability."
+            },
+            'mind_change': {
+                'high': f"Candidate {behavior} intellectual flexibility by describing {positive_signals} specific instance(s) of changing approach based on new information.",
+                'medium': f"Candidate {behavior} willingness to adapt with {positive_signals} mention(s) of reconsidering decisions, though lacking detail on the evolution process.",
+                'low': f"Candidate {behavior} evidence of changing perspective based on feedback or new data."
+            },
+            'share_credit': {
+                'high': f"Candidate {behavior} generous credit attribution by naming specific team members and their contributions in {positive_signals} response(s).",
+                'medium': f"Candidate {behavior} team acknowledgment with {positive_signals} reference(s) to others, though specifics on individual contributions were limited.",
+                'low': f"Candidate {behavior} credit sharing, with responses focused primarily on personal contributions."
+            },
+            'learner_mindset': {
+                'high': f"Candidate {behavior} active learning orientation by detailing {positive_signals} specific growth example(s) with clear learning outcomes.",
+                'medium': f"Candidate {behavior} learning mindset with {positive_signals} mention(s) of development, though depth on growth process was limited.",
+                'low': f"Candidate {behavior} learning references, with minimal detail on how knowledge gaps were addressed."
+            },
+            'feedback_acceptance': {
+                'high': f"Candidate {behavior} openness to feedback by describing {positive_signals} concrete action(s) taken in response to criticism.",
+                'medium': f"Candidate {behavior} receptiveness to input with {positive_signals} acknowledgment(s), though follow-through actions were less detailed.",
+                'low': f"Candidate {behavior} feedback acceptance, with responses suggesting more defensive than receptive stance."
+            },
+            'support_growth': {
+                'high': f"Candidate {behavior} investment in others' development by detailing {positive_signals} mentoring or enablement example(s).",
+                'medium': f"Candidate {behavior} support for colleagues with {positive_signals} reference(s), though depth on development activities was limited.",
+                'low': f"Candidate {behavior} focus on enabling others, with minimal evidence of active mentoring or skill-building."
+            },
+            'praise_handling': {
+                'high': f"Candidate {behavior} humble praise handling by deflecting {positive_signals} time(s) to team or shared factors.",
+                'medium': f"Candidate {behavior} balanced praise response with {positive_signals} acknowledgment(s) of others, though some self-focus remained.",
+                'low': f"Candidate {behavior} humility when praised, with responses emphasizing personal achievement."
+            },
+            'brag_flag': {
+                'high': f"Candidate {behavior} minimal self-promotion, maintaining focus on outcomes and collaboration rather than personal accolades.",
+                'medium': f"Candidate {behavior} self-promotion with {neutral_signals or positive_signals} instance(s) of emphasis on personal achievement, balanced with team context.",
+                'low': f"Response contained {neutral_signals or positive_signals} instance(s) of excessive self-focus or superlatives suggesting over-confidence."
+            },
+            'blame_shift': {
+                'high': f"Candidate {behavior} accountability without deflection, taking ownership in {positive_signals} situation(s) rather than externalizing.",
+                'medium': f"Candidate {behavior} personal responsibility with {neutral_signals or positive_signals} instance(s) of partial deflection or context-setting.",
+                'low': f"Response contained {neutral_signals or positive_signals} instance(s) of blame deflection or excuse-making rather than ownership."
+            },
+            'know_it_all': {
+                'high': f"Candidate {behavior} intellectual humility by acknowledging knowledge gaps in {positive_signals} response(s) and seeking input.",
+                'medium': f"Candidate {behavior} openness to learning, though {neutral_signals or positive_signals} instance(s) suggested some certainty in their approach.",
+                'low': f"Response contained {neutral_signals or positive_signals} instance(s) of closed-minded or dismissive language suggesting overconfidence."
+            }
+        }
+
+        # Select appropriate template based on score and factor
+        if factor_name not in reasoning_templates:
+            return f"{factor_label} score reflects overall pattern of responses with {positive_signals} relevant behavioral signals detected."
+
+        templates = reasoning_templates[factor_name]
+
+        if score >= 7.0:
+            return templates['high']
+        elif score >= 5.0:
+            return templates['medium']
+        else:
+            return templates['low']
 
     def _generate_fallback_reason(self, factor_name: str, entries: List[Dict[str, Any]]) -> str:
         if not entries:

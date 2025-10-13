@@ -420,8 +420,10 @@ class AdmitMistakeAgent(LLMAgent):
             score = 3.5
             confidence = 0.82
         else:
-            score = 5.0
-            confidence = 0.65
+            # No clear signals - slightly below neutral (not definitively low or high)
+            score = 4.5
+            confidence = 0.60
+            self.logger.info(f"[admit_mistake] No clear admission/deflection patterns found → default 4.5")
 
         score = max(0.0, min(10.0, score))
 
