@@ -128,42 +128,6 @@ class LLMClient:
                 "is_reasoning_model": True,  # Uses hidden reasoning tokens
                 "max_tokens_limit": 16000,  # PRODUCTION: Optimal limit for reasoning models
             },
-            "gpt-4o-mini": {
-                "supports_custom_temperature": True,
-                "default_temperature": 0.7,
-                "supports_response_format": True,
-                "supports_json_mode": True,
-                "requires_beta_header": False,
-                "is_reasoning_model": False,
-                "max_tokens_limit": 16000,
-            },
-            "gpt-4o": {
-                "supports_custom_temperature": True,
-                "default_temperature": 0.7,
-                "supports_response_format": True,
-                "supports_json_mode": True,
-                "requires_beta_header": False,
-                "is_reasoning_model": False,
-                "max_tokens_limit": 16000,
-            },
-            "gpt-4-turbo": {
-                "supports_custom_temperature": True,
-                "default_temperature": 0.7,
-                "supports_response_format": True,
-                "supports_json_mode": True,
-                "requires_beta_header": False,
-                "is_reasoning_model": False,
-                "max_tokens_limit": 16000,
-            },
-            "gpt-3.5-turbo": {
-                "supports_custom_temperature": True,
-                "default_temperature": 0.7,
-                "supports_response_format": True,
-                "supports_json_mode": True,
-                "requires_beta_header": False,
-                "is_reasoning_model": False,
-                "max_tokens_limit": 16000,
-            },
         }
 
         # Default configuration for unknown models
