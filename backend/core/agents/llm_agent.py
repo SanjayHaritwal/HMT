@@ -478,6 +478,21 @@ FACTOR-SPECIFIC INSTRUCTIONS:
                 }
             )
 
+            # Validate score-evidence consistency
+            is_valid = self._validate_score_evidence_consistency(
+                score=score,
+                evidence_texts=evidence_texts,
+                factor=factor
+            )
+
+            if not is_valid:
+                self.logger.warning(
+                    f"Score-evidence mismatch detected for {factor.value}: "
+                    f"score={score:.2f} but evidence doesn't support it"
+                )
+                # Optionally adjust confidence down when mismatch detected
+                factor_score.confidence = max(0.3, factor_score.confidence - 0.2)
+
             return factor_score
 
         except KeyError as e:
@@ -485,6 +500,136 @@ FACTOR-SPECIFIC INSTRUCTIONS:
 
         except (TypeError, ValueError) as e:
             raise ValueError(f"Invalid LLM response format: {e}")
+
+    def _validate_score_evidence_consistency(
+        self,
+        score: float,
+        evidence_texts: List[str],
+        factor: FactorName
+    ) -> bool:
+        """
+        Validate that score matches evidence sentiment.
+
+        Checks if the provided evidence supports the given score. For example,
+        high scores should have positive evidence, inverted factors should have
+        appropriate negative/positive indicators.
+
+        Args:
+            score: The score assigned (0-10)
+            evidence_texts: List of evidence quotes
+            factor: The factor being scored
+
+        Returns:
+            True if score matches evidence, False if mismatch detected
+        """
+        if not evidence_texts:
+            # No evidence - can't validate, assume valid but log
+            self.logger.debug(f"No evidence provided for {factor.value}, cannot validate")
+            return True
+
+        # Combine all evidence into one text for analysis
+        evidence_combined = " ".join(evidence_texts).lower()
+
+        # Define inverted factors (HIGH score = negative trait)
+        inverted_factors = [
+            FactorName.BLAME_SHIFT,
+            FactorName.BRAG_FLAG,
+            FactorName.KNOW_IT_ALL
+        ]
+
+        is_inverted = factor in inverted_factors
+
+        # Define positive and negative keywords
+        if is_inverted:
+            # For inverted factors:
+            # HIGH score (7-10) should have NEGATIVE keywords (arrogance indicators)
+            # LOW score (1-4) should have POSITIVE keywords (humility indicators)
+
+            negative_keywords = [
+                # Blame shift indicators
+                "fault", "blame", "their", "they didn't", "not my", "wasn't told",
+                "impossible", "unfair", "beyond my control",
+                # Bragging indicators
+                "best", "greatest", "top", "perfect", "exceptional", "amazing",
+                "outperformed", "superior", "only one", "single-handedly",
+                # Know-it-all indicators
+                "obviously", "clearly", "of course", "never wrong", "already knew",
+                "simple", "basic", "trivial", "everyone knows"
+            ]
+
+            positive_keywords = [
+                # Humility/accountability indicators
+                "my mistake", "my fault", "I was wrong", "I should have", "my responsibility",
+                "team", "we", "together", "helped by", "thanks to",
+                "learned", "don't know", "not sure", "need to learn"
+            ]
+
+            # Count keyword matches
+            negative_count = sum(1 for kw in negative_keywords if kw in evidence_combined)
+            positive_count = sum(1 for kw in positive_keywords if kw in evidence_combined)
+
+            # For high scores (7-10), expect more negative keywords
+            if score >= 7.0:
+                if positive_count > negative_count:
+                    self.logger.warning(
+                        f"Inverted factor {factor.value}: High score {score:.2f} but "
+                        f"evidence has more positive ({positive_count}) than negative ({negative_count}) keywords"
+                    )
+                    return False
+
+            # For low scores (1-4), expect more positive keywords
+            elif score <= 4.0:
+                if negative_count > positive_count:
+                    self.logger.warning(
+                        f"Inverted factor {factor.value}: Low score {score:.2f} but "
+                        f"evidence has more negative ({negative_count}) than positive ({positive_count}) keywords"
+                    )
+                    return False
+
+        else:
+            # For normal factors:
+            # HIGH score (7-10) should have POSITIVE keywords (humility indicators)
+            # LOW score (1-4) should have NEGATIVE keywords (arrogance indicators)
+
+            positive_keywords = [
+                "my mistake", "my fault", "I was wrong", "I should have",
+                "learned", "grew from", "taught me", "realized",
+                "team", "we", "together", "thanks to", "helped by",
+                "grateful", "appreciated", "fortunate",
+                "don't know", "not sure", "need to learn", "open to",
+                "changed my mind", "they were right", "good point"
+            ]
+
+            negative_keywords = [
+                "not my fault", "their fault", "they didn't", "blame",
+                "perfect", "best", "always right", "never wrong",
+                "obviously", "of course", "clearly", "everyone knows",
+                "single-handedly", "only I", "all me"
+            ]
+
+            positive_count = sum(1 for kw in positive_keywords if kw in evidence_combined)
+            negative_count = sum(1 for kw in negative_keywords if kw in evidence_combined)
+
+            # For high scores (7-10), expect more positive keywords
+            if score >= 7.0:
+                if negative_count > positive_count:
+                    self.logger.warning(
+                        f"Normal factor {factor.value}: High score {score:.2f} but "
+                        f"evidence has more negative ({negative_count}) than positive ({positive_count}) keywords"
+                    )
+                    return False
+
+            # For low scores (1-4), expect more negative keywords
+            elif score <= 4.0:
+                if positive_count > negative_count:
+                    self.logger.warning(
+                        f"Normal factor {factor.value}: Low score {score:.2f} but "
+                        f"evidence has more positive ({positive_count}) than negative ({negative_count}) keywords"
+                    )
+                    return False
+
+        # Passed validation
+        return True
 
     def _parse_llm_response_fallback(
         self,

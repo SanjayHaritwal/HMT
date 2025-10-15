@@ -352,8 +352,16 @@ class SupportGrowthAgent(LLMAgent):
             # Get rule-based analysis
             rule_score, rule_metadata = self._calculate_rule_score(transcript)
 
-            # Weighted average: 50% LLM, 50% rules (increased rule weight for better detection)
-            final_score = (llm_score * 0.5) + (rule_score * 0.5)
+            # Weighted average with boosted LLM confidence: ~75% LLM, ~25% rules
+            # Boost LLM confidence by 1.5x to trust improved prompts more
+            boosted_llm_conf = min(1.0, llm_confidence * 1.5)
+            # Use fixed rule confidence for pattern matching
+            rule_confidence = 0.6
+            total_confidence = boosted_llm_conf + rule_confidence
+            llm_weight = boosted_llm_conf / total_confidence
+            rule_weight = rule_confidence / total_confidence
+
+            final_score = (llm_score * llm_weight) + (rule_score * rule_weight)
 
             # Preserve strong rule scores (lowered threshold from 7.5 to 7.0)
             if rule_score >= 7.0 and final_score < rule_score:

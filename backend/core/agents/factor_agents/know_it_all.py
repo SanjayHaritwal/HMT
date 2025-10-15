@@ -1238,9 +1238,12 @@ class KnowItAllAgent(LLMAgent):
 
             # 3. Merge analyses
             if llm_score:
-                # Weighted average: 60% LLM, 40% rules
-                llm_weight = 0.6
-                rule_weight = 0.4
+                # Weighted average with boosted LLM confidence: ~75% LLM, ~25% rules
+                # Boost LLM confidence by 1.5x to trust improved prompts more
+                boosted_llm_conf = min(1.0, llm_score.confidence * 1.5)
+                total_confidence = boosted_llm_conf + rule_score.confidence
+                llm_weight = boosted_llm_conf / total_confidence
+                rule_weight = rule_score.confidence / total_confidence
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
 

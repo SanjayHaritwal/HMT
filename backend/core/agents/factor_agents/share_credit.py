@@ -499,21 +499,19 @@ class ShareCreditAgent(LLMAgent):
 
             # 3. Merge analyses
             if llm_score:
-                # DYNAMIC confidence-based weighting
-                base_llm_weight = 0.6
-                base_rule_weight = 0.4
+                # DYNAMIC confidence-based weighting with boosted LLM trust
+                # Boost LLM confidence by 1.5x to trust improved prompts more
+                boosted_llm_conf = min(1.0, llm_score.confidence * 1.5)
 
-                total_conf = llm_score.confidence + rule_score.confidence
+                total_conf = boosted_llm_conf + rule_score.confidence
                 if total_conf > 0.1:
-                    conf_llm_weight = llm_score.confidence / total_conf
-                    conf_rule_weight = rule_score.confidence / total_conf
-
-                    # Blend (80% confidence-based, 20% base)
-                    llm_weight = 0.8 * conf_llm_weight + 0.2 * base_llm_weight
-                    rule_weight = 0.8 * conf_rule_weight + 0.2 * base_rule_weight
+                    # Pure confidence-based weighting (boosted LLM gets ~75%)
+                    llm_weight = boosted_llm_conf / total_conf
+                    rule_weight = rule_score.confidence / total_conf
                 else:
-                    llm_weight = base_llm_weight
-                    rule_weight = base_rule_weight
+                    # Fallback fixed weights
+                    llm_weight = 0.75
+                    rule_weight = 0.25
 
                 final_score = (llm_score.score * llm_weight) + (rule_score.score * rule_weight)
 
