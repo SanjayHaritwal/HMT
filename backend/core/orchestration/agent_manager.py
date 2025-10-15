@@ -368,9 +368,10 @@ class AgentManager:
                 # Record success
                 elapsed = time.time() - start_time
                 self.health_monitor.record_success(agent_name, elapsed)
-                
-                # Log slow agents
-                if elapsed > 5.0:
+
+                # PRODUCTION: Log slow agents (60s threshold for reasoning model)
+                # gpt-5-mini may take 5-10 minutes for complex reasoning
+                if elapsed > 60.0:
                     logger.warning(
                         f"Slow agent detected: {agent_name} took {elapsed:.2f}s"
                     )

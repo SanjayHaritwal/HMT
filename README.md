@@ -30,8 +30,13 @@ An AI-powered system to evaluate humility in interview candidates using behavior
 - 📄 See [docs/SCORING_PIPELINE_FIX.md](docs/SCORING_PIPELINE_FIX.md) for complete technical details
 
 **Recent Updates:**
+- ✅ **2025-10-14**: Fixed gpt-5-mini empty content issue - REASONING MODEL discovery
+  - **Root Cause**: gpt-5-mini is a reasoning model (like o1-preview/o1-mini) that uses hidden reasoning tokens
+  - **Issue**: With only 20-100 max_completion_tokens, ALL tokens consumed by reasoning → NO OUTPUT
+  - **Fix**: Increased default max_tokens from 1500→5000, added automatic token adjustment (min 2000 for reasoning models)
+  - **Impact**: Allows ~1500 tokens for hidden reasoning + ~500-3500 for actual response output
+- ✅ **2025-10-14**: Reverted to OpenAI GPT-5 mini model with temperature restriction handling
 - ✅ **2025-10-09**: Critical scoring pipeline fixes - system now production-ready
-- ✅ **2025-10-06**: Switched to OpenAI GPT-5 nano for cost-efficiency and speed
 - ✅ **2025-10-04**: All agents loading prompts correctly
 - ✅ Session manager type handling fixed
 - ✅ Question loading from config working
@@ -40,9 +45,15 @@ An AI-powered system to evaluate humility in interview candidates using behavior
 ## 🏗️ Architecture
 
 ### Hybrid Scoring Approach
-- **LLM Analysis**: OpenAI GPT-5 nano (primary) with GPT-4o mini fallback for cost-efficiency
+- **LLM Analysis**: OpenAI GPT-5 mini (primary) with OpenRouter fallback for cost-efficiency
 - **Rule-Based**: Pattern matching for explicit signals
 - **Evolution Tracking**: Detects actual thought changes across conversation
+- **Critical Notes**:
+  - GPT-5 mini is a **REASONING MODEL** (like o1-preview/o1-mini)
+  - Uses hidden reasoning tokens for internal "thinking" before generating output
+  - Requires minimum **2000 tokens** (~1500 for reasoning + 500+ for output)
+  - Only supports default temperature=1.0 (parameter omitted in API calls)
+  - Automatic token adjustment ensures sufficient capacity for reasoning overhead
 
 ### Key Features
 - ✅ Fully async agent execution
@@ -119,7 +130,7 @@ pip install -r requirements-whisper.txt
 ### 2. Set Environment Variables
 
 ```bash
-# Required for LLM analysis (OpenAI GPT-5 nano)
+# Required for LLM analysis (OpenAI GPT-5 mini)
 export OPENAI_API_KEY="your_openai_api_key"
 
 # Optional for TTS

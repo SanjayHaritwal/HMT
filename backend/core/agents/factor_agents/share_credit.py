@@ -193,9 +193,9 @@ class ShareCreditAgent(LLMAgent):
             agent_id="share_credit_agent",
             factors=[FactorName.SHARE_CREDIT],
             config={
-                "model": "openai/gpt-5-mini",
-                "temperature": 0.0,
-                "max_tokens": 1000
+                "model": "gpt-5-mini",  # FIXED: OpenAI format, not OpenRouter
+                "temperature": 1.0,  # gpt-5-mini only supports 1.0
+                "max_tokens": 5000  # INCREASED for reasoning model
             }
         )
 
@@ -411,7 +411,12 @@ class ShareCreditAgent(LLMAgent):
             justification_parts.append(f"{total_generic_team} team mentions")
         if total_solo > 0:
             justification_parts.append(f"{total_solo} solo claims")
-        justification_parts.append(f"I/We={metadata['i_to_we_ratio']}")
+        justification_parts.append(f"I/We ratio={metadata['i_to_we_ratio']}")
+
+        # Join and ensure minimum 10 characters for Pydantic validation
+        justification_text = "; ".join(justification_parts)
+        if len(justification_text) < 10:
+            justification_text = f"Analysis: {justification_text}"
 
         self.logger.info(f"[share_credit] Final rule score: {score} (confidence: {confidence})")
 
@@ -419,7 +424,7 @@ class ShareCreditAgent(LLMAgent):
             factor_name=FactorName.SHARE_CREDIT,
             score=round(score, 2),
             confidence=0.7,  # Rule-based confidence
-            justification="; ".join(justification_parts),
+            justification=justification_text,  # Always ≥10 chars
             evidence_spans=evidence_spans[:10],
             agent_id=self.agent_id,
             metadata=dict(metadata)

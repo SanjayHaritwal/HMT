@@ -127,8 +127,9 @@ class FeedbackAcceptanceAgent(LLMAgent):
             "llm_weight": 0.6,
             "rule_weight": 0.4,
             "min_confidence": 0.3,
-            "model": "openai/gpt-5-mini",
-            "temperature": 0.0,
+            "model": "gpt-5-mini",  # FIXED: OpenAI format, not OpenRouter
+            "temperature": 1.0,  # gpt-5-mini only supports 1.0
+                "max_tokens": 5000  # INCREASED for reasoning model
         }
 
         # Merge with provided config

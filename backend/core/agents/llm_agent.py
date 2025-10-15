@@ -73,10 +73,10 @@ class LLMAgent(BaseAgent):
 
         # Initialize or use provided LLM client
         if llm_client is None:
-            model = self.config.get("model", "openai/gpt-5-mini")
-            fallback_model = self.config.get("fallback_model", "openai/gpt-5-mini")
-            temperature = self.config.get("temperature", 0.4)  # Increased from 0.3 to 0.4 for more variance
-            max_tokens = self.config.get("max_tokens", 1500)  # Increased for detailed analysis
+            model = self.config.get("model", "gpt-5-mini")  # FIXED: OpenAI format, not OpenRouter
+            fallback_model = self.config.get("fallback_model", "openai/gpt-5-mini")  # OpenRouter fallback
+            temperature = self.config.get("temperature", 1.0)  # gpt-5-mini only supports 1.0
+            max_tokens = self.config.get("max_tokens", 5000)  # INCREASED for reasoning model
             timeout = self.config.get("timeout", 45)  # Increased for longer responses
 
             self.llm_client = LLMClient(
@@ -274,12 +274,12 @@ class LLMAgent(BaseAgent):
         self.logger.debug(f"Full user prompt:\n{user_prompt[:500]}...")
 
         # Call LLM with JSON response format
-        # Use higher max_tokens (2500) for detailed analysis to prevent truncation
+        # Use higher max_tokens (5000) for reasoning model to prevent truncation
         try:
             response_json = await self.llm_client.complete_json(
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
-                max_tokens=2500
+                max_tokens=5000  # INCREASED for reasoning model overhead
             )
 
             # Log raw LLM response

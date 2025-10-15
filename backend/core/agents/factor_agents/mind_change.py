@@ -152,8 +152,9 @@ class MindChangeAgent(LLMAgent):
             "evolution_boost": 3.0,  # Points per evolution pattern
             "rigidity_penalty": 1.5,  # Points per rigidity pattern
             "min_confidence": 0.3,
-            "model": "openai/gpt-5-mini",  # OpenRouter format
-            "temperature": 0.0,
+            "model": "gpt-5-mini",  # FIXED: OpenAI format, not OpenRouter
+            "temperature": 1.0,  # gpt-5-mini only supports 1.0
+            "max_tokens": 5000,  # INCREASED for reasoning model
         }
 
         # Merge with provided config
