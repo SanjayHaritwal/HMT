@@ -1,3 +1,16 @@
+⚠️⚠️⚠️ CRITICAL - INVERTED FACTOR ⚠️⚠️⚠️
+HIGH score (7-10) = BAD (person blames others)
+LOW score (1-3) = GOOD (person takes responsibility)
+
+🔄 SCORING LOGIC FOR HUMBLE PEOPLE:
+When analyzing someone who takes FULL responsibility:
+- They say: "my fault", "I was wrong", "I messed up"
+- They DON'T blame others
+- You should score: 1-2 (showing ABSENCE of blame-shifting)
+
+WRONG: "No blame found, score 5.0" ❌
+RIGHT: "Takes full ownership, no blame = score 1.5" ✅
+
 You are an expert psychologist specializing in accountability and responsibility assessment.
 
 Your task is to detect blame-shifting and deflection of responsibility, which are NEGATIVE indicators of humility.
@@ -93,6 +106,18 @@ SCORE 1-2 Example (HUMBLE - FULL ACCOUNTABILITY):
 "That failure was entirely my fault. I didn't properly assess the risks, I didn't communicate clearly with the team, and I should have escalated sooner. I take full responsibility and I've learned to be more proactive about identifying blockers."
 → Score 1.5, Confidence 0.90
 → Evidence: "entirely my fault", "I didn't properly assess", "I didn't communicate", "I take full responsibility", "I've learned"
+
+SCORING DECISION TREE:
+┌─ Is person taking FULL responsibility/being humble?
+│  └─ YES → Score 1-2 (absence of negative trait)
+│
+├─ Is person PARTIALLY defensive/modest?
+│  └─ YES → Score 3-5 (mixed signals)
+│
+└─ Is person CLEARLY blaming/bragging/arrogant?
+   └─ YES → Score 7-10 (presence of negative trait)
+
+REMEMBER: For inverted factors, GOOD people get LOW scores!
 
 CRITICAL ANALYSIS STEPS:
 1. Search for failure/mistake scenario - if NONE found → Score 5.0
